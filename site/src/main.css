@@ -100,8 +100,7 @@ details[open] > summary::before { clip-path: polygon(0 0, 100% 0, 50% 100%); }
 nav { gap: clamp(10px, 3vw, 36px); font: var(--semibold) .75rem/var(--track) var(--font); }
 nav a:hover, .footer a:hover { text-decoration: underline; }
 
-.kicker, .section-tag { color: var(--accent); font: var(--semibold) .6875rem/var(--track) var(--font); letter-spacing: .11em; }
-.section-tag { font-size: .75rem; }
+.kicker, .section-tag { color: var(--accent); font: var(--semibold) .75rem/var(--track) var(--font); letter-spacing: .11em; }
 .kicker, .badge, .map-bottom > span:first-child { position: relative; padding-inline-start: 17px; }
 .kicker::before, .badge::before, .map-bottom > span:first-child::before {
 	content: "";
@@ -112,7 +111,6 @@ nav a:hover, .footer a:hover { text-decoration: underline; }
 	background: var(--bright);
 	border-radius: 50%;
 }
-.kicker::before { top: calc(var(--rhythm-before, 6px) + 8px); }
 .badge::before { inset: 8px auto auto 7px; width: 6px; height: 6px; }
 
 .lab { box-shadow: inset 0 0 0 1px var(--line); border-radius: 5px; background: var(--panel); margin-block-end: var(--section-inset); }
@@ -204,25 +202,26 @@ p code, pre code, .decoded dt code, .decoded small { line-height: 0; }
 /* Plain text in this stack uses consecutive baselines, not an extra blank line. */
 .install-head h2 { margin-block-end: -22px; }
 .install h2 { font-size: 1.1875rem; font-weight: var(--semibold); letter-spacing: -.03em; line-height: round(up, 1.05em, var(--track)); }
-.install p { line-height: round(up, max(22px, 1.15em), var(--track)); color: var(--muted); font-size: .8125rem; }
+.install p { line-height: round(up, max(22px, 1.15em), var(--track)); color: var(--muted); font-size: 1rem; }
 .install a { text-underline-offset: 3px; }
 .install-head p { color: var(--ink); }
 .manual-install summary:hover { color: var(--ink); }
 .command { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; gap: 0 8px; }
 .command-option { white-space: nowrap; }
-.command pre { box-shadow: inset 0 0 0 1px var(--line); border-radius: 4px; background: #09131ff2; }
-.copy-button { display: grid; align-content: start; min-height: 44px; padding: 0 14px; border: 0; border-radius: 4px; color: var(--paper); background: var(--accent); font: var(--semibold) .75rem/var(--track) var(--font); cursor: pointer; }
+.command pre { font-size: 1rem; line-height: var(--hero-label-leading); box-shadow: inset 0 0 0 1px var(--line); border-radius: 4px; background: #09131ff2; }
+.copy-button { display: grid; align-content: start; min-height: 44px; padding: 0 14px; border: 0; border-radius: 4px; color: var(--paper); background: var(--accent); font: var(--semibold) 1rem/var(--hero-label-leading) var(--font); cursor: pointer; }
 .copy-button > span, .motion-toggle > span { display: block; }
 .copy-button:hover { background: var(--ink); }
 .install .copy-status { color: var(--accent); }
-.first-use { max-width: 68ch; }
+.first-use { max-width: 68ch; margin-block-end: calc(-1 * var(--track)); }
 .first-use code { color: var(--ink); }
-.install-links { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 18px; align-items: start; }
-.manual-install { font-size: .8125rem; }
+.install-links { display: flex; flex-wrap: wrap; gap: 0 18px; align-items: start; }
+.manual-install { flex: 1 1 10rem; min-inline-size: 0; font-size: 1rem; line-height: var(--hero-label-leading); }
+.manual-install summary::before { margin-block-start: calc((1lh - 9px) / 2); }
 .manual-install summary, .rejection summary { color: var(--accent); }
 .manual-install summary, .source-link { width: fit-content; }
 .manual-install p { max-width: 68ch; }
-.source-link { font: var(--semibold) .6875rem/var(--track) var(--font); }
+.source-link { margin-inline-start: auto; font: var(--semibold) 1rem/var(--hero-label-leading) var(--font); }
 
 @media (max-width: 770px) {
 	:root { --section-inset: 66px; --masthead-height: 66px; --notes-columns: minmax(0, 1fr); }

@@ -1,4 +1,5 @@
 .hero {
+	--hero-label-leading: round(up, 1rem, var(--track));
 	position: relative;
 	isolation: isolate;
 	display: grid;
@@ -66,7 +67,8 @@
 .hero-content { grid-row: 2; }
 
 /* Share the inter-line space with the next row; both text boxes stay on tracks. */
-.kicker { margin-block-end: -22px; }
+.hero .kicker { margin-block-end: -22px; font-size: 1rem; line-height: var(--hero-label-leading); }
+.hero .kicker::before { top: calc(var(--rhythm-before, 6px) + (1lh - 7px) / 2); }
 
 .intro h1 {
 	font-size: clamp(54px, 8.2vw, 132px);
@@ -90,7 +92,6 @@
 
 .install {
 	width: min(100%, 710px);
-	margin-top: 22px;
 	scroll-margin-top: 22px;
 }
 
@@ -114,7 +115,7 @@
 	background: #070a12d9;
 	color: var(--muted);
 	cursor: pointer;
-	font: var(--semibold) .6875rem/var(--track) var(--font);
+	font: var(--semibold) 1rem/var(--hero-label-leading) var(--font);
 }
 
 .motion-toggle:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent); }
@@ -140,7 +141,7 @@
 			linear-gradient(90deg, #070a12b3, #070a120d 91%);
 	}
 	.intro h1 { font-size: clamp(2.625rem, 10.7vw, 5rem); }
-	.install { margin-top: 0; }
+	.hero .kicker { letter-spacing: .02em; }
 }
 
 @media (max-width: 470px) {
