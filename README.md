@@ -10,20 +10,30 @@ fictional workshop trace and inspect each handoff. The demo source is in
 
 ## Install
 
-Clone the repository into a new user skill directory. If that directory
-already holds a skill, review it before replacing anything.
+From the root of a Git project, run this with a signed-in
+[GitHub CLI](https://cli.github.com/) that supports `gh skill install`.
 
 ```sh
-mkdir -p ~/.agents/skills
-git clone https://github.com/ianleon/neuralese-n3.git ~/.agents/skills/neuralese-n3
+gh skill install ianleon/neuralese-n3 neuralese-n3@v1.0.0 --agent codex
 ```
 
-If Codex does not list the skill, restart it. See the
-[skill instructions](SKILL.md) and [Codex invocation policy](agents/openai.yaml).
+This installs the skill into `.agents/skills/neuralese-n3/` for that project.
+For manual setup, [download the skill ZIP](https://github.com/ianleon/neuralese-n3/releases/download/v1.0.0/neuralese-n3.zip)
+and extract its `neuralese-n3` folder into `.agents/skills/` in your project
+(or `~/.agents/skills/` for your user). The
+[release](https://github.com/ianleon/neuralese-n3/releases/tag/v1.0.0) includes a
+SHA-256 checksum. The ZIP contains only the
+[skill instructions](skills/neuralese-n3/SKILL.md) and
+[Codex metadata](skills/neuralese-n3/agents/openai.yaml).
 
 ## Use
 
-In Codex, invoke `$neuralese-n3` and ask it to encode or interpret a handoff.
+Open Codex in the project and mention `$neuralese-n3` in a prompt. If it does
+not appear in the skill picker, restart Codex. Try this first:
+
+> $neuralese-n3 Interpret the fictional N3 XM example from the skill. Explain
+> what evidence is missing and what the receiver should do next.
+
 Send N3 only after the receiving agent confirms it supports N3. If support is
 unknown or the receiver declines, use Agent English (the original plain-English
 handoff). Keep that original and its version available to authorized

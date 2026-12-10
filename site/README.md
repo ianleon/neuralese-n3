@@ -1,8 +1,8 @@
 # Neuralese N3 landing page
 
 [Open the live demo](https://ianleon.github.io/neuralese-n3/). This directory
-builds the static site. It does not install or change the root
-skill. Every agent, event, scope and evidence reference in the trace is
+builds the static site. It does not install or change the
+[skill package](../skills/neuralese-n3/). Every agent, event, scope and evidence reference in the trace is
 invented. There is no analytics, upload, log capture or service integration.
 ForceGraph is bundled locally from the exact lockfile.
 
@@ -24,7 +24,7 @@ native HTML and render without JavaScript. With JavaScript, choosing an agent
 opens its first outgoing handoff, or its first incoming one if it has no
 outgoing handoffs. Choosing a directed edge opens that exact event.
 
-The wire parser follows the root skill spec and keeps raw values as written.
+The wire parser follows the [skill spec](../skills/neuralese-n3/SKILL.md) and keeps raw values as written.
 The demo's separate event envelope uses lowercase identifiers and UTC
 timestamps to seconds. A valid message is not proof of authorization or a
 verified reference.
@@ -40,6 +40,10 @@ Optional `N3_PREVIEW_URL` points the browser tests at an already running
 preview (include the trailing slash). Optional `N3_SCREENSHOTS` is an absolute
 directory outside the checkout where the browser tests save desktop and
 mobile captures.
+
+If the local browser requires `N3_HEADLESS_SINGLE_PROCESS=1`, run each case
+separately with `npm run test:browser -- --grep '<case name>'`. Chromium in
+single-process mode may not survive closing and reopening a browser context.
 
 ## GitHub Pages
 

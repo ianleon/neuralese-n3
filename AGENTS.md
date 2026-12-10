@@ -1,14 +1,15 @@
 # Neuralese N3 repository guide
 
-The root is an installable Codex skill. Treat [SKILL.md](SKILL.md) as the
-authoritative wire spec and keep the Pages demo in its own directory.
+The installable Codex skill lives in `skills/neuralese-n3/`. Treat its
+[SKILL.md](skills/neuralese-n3/SKILL.md) as the authoritative wire spec and keep
+the Pages demo in its own directory.
 
-- `SKILL.md` defines valid N3 and the receiver's obligations.
-- `agents/openai.yaml` declares invocation policy.
+- `skills/neuralese-n3/` holds the wire spec and Codex invocation metadata.
 - `site/src/n3.ts` validates the wire and joins it to a separate event envelope.
 - `site/src/trace.ts` contains only fictional examples.
 - `site/scripts/` renders native HTML and bundles local browser assets.
 - `site/src/main.ts` coordinates list and inspector selection.
+- `site/src/copy-command.ts` handles install command copying and manual selection.
 - `site/src/graph.ts` provides the optional ForceGraph view.
 - `site/tests/` covers parsing and browser behavior.
 
@@ -26,6 +27,23 @@ Run the parser tests, type check, build, and browser tests in
 [site/](site/README.md). Never add actual handoffs to this demo. Compare changes
 to the authoritative spec before altering validation. Review deployment
 separately from preview work.
+
+## Skill release
+
+Validate discovery with `gh skill publish skills --dry-run`. The GitHub CLI
+installs from the tagged source tree. The manual ZIP contains only the skill
+folder, with fixed timestamps for repeat builds. From the repository root, use Git
+with support for `git archive --mtime`:
+
+```sh
+git archive --format=zip --mtime=2000-01-01T00:00:00Z \
+  --prefix=neuralese-n3/ v1.0.0:skills/neuralese-n3 > neuralese-n3.zip
+shasum -a 256 neuralese-n3.zip > neuralese-n3.zip.sha256
+```
+
+Update the pinned tag and release links in the README, site, and browser tests
+together for a new release. Verify the published install from a disposable Git
+project before deploying Pages.
 
 Keep each function focused on one job and group code by responsibility. Follow
 the repository’s EditorConfig rules. Check official package releases before

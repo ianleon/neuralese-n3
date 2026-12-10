@@ -67,7 +67,7 @@ test('joins only unambiguous trace records to known agents', () => {
 });
 
 test('parses the authoritative skill example without rewriting it', () => {
-	const skill = readFileSync(new URL('../../SKILL.md', import.meta.url), 'utf8');
+	const skill = readFileSync(new URL('../../skills/neuralese-n3/SKILL.md', import.meta.url), 'utf8');
 	const [, wire] = /```text\n(N3 XM[\s\S]+?)\n```/.exec(skill);
 	const parsed = parseWire(wire);
 	assert.equal(parsed.route.label, 'Worker escalation to lead');

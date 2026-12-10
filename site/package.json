@@ -6,7 +6,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "node --test --experimental-test-coverage --test-coverage-include=src/n3.ts --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 tests/n3.test.mjs",
+    "test": "node --test --experimental-test-coverage --test-coverage-include=src/n3.ts --test-coverage-include=src/copy-command.ts --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 tests/*.test.mjs",
     "preview": "python3 -m http.server 4173 --bind 127.0.0.1 --directory dist",
     "test:browser": "playwright test"
   },

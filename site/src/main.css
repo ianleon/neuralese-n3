@@ -16,7 +16,7 @@
 body { margin: 0; }
 h1, h2, h3, h4, p, dl, dd, pre { margin: 0; }
 a { color: inherit; }
-a:focus-visible, summary:focus-visible, [tabindex="-1"]:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; }
+a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex="-1"]:focus-visible { outline: 2px solid var(--rust); outline-offset: 4px; }
 [hidden] { display: none !important; }
 .sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip:focus { position: fixed; z-index: 2; top: 10px; left: 10px; background: var(--paper); padding: 12px; }
@@ -123,10 +123,10 @@ code { font-family: var(--mono); }
 }
 
 
-.intro { padding-block: clamp(48px, 8vw, 112px) clamp(40px, 5vw, 74px); }
+.intro { padding-block: clamp(36px, 6vw, 84px) clamp(24px, 3vw, 40px); }
 h1 { font-size: clamp(60px, 9vw, 137px); line-height: .86; font-weight: 520; letter-spacing: -.055em; }
 .intro-copy { align-self: end; padding-bottom: .15rem; }
-.hero-cta { display: inline-flex; align-items: center; gap: 1rem; margin-top: 19px; padding: 10px 0; border-bottom: 1px solid var(--rust); text-decoration: none; color: var(--rust); font: 650 12px var(--mono); }
+.hero-cta { display: inline-flex; align-items: center; gap: 1rem; margin: 12px 0 16px; padding: 10px 0; border-bottom: 1px solid var(--rust); text-decoration: none; color: var(--rust); font: 650 12px var(--mono); }
 .hero-cta:hover { color: var(--ink); border-color: currentColor; }
 .lab { border-color: var(--line); border-radius: 5px; box-shadow: none; }
 .lab-top { background: #151917; color: var(--ink); border-bottom: 1px solid var(--line); }
@@ -136,4 +136,32 @@ h1 { font-size: clamp(60px, 9vw, 137px); line-height: .86; font-weight: 520; let
 pre { background: #101411; }
 .field-notes h2 { font-weight: 550; }
 .decoded dd { color: var(--ink); }
-@media (max-width: 770px) { h1 { font-size: clamp(52px, 12vw, 94px); } .hero-cta { margin-top: 9px; } }
+@media (max-width: 770px) { h1 { font-size: clamp(52px, 12vw, 94px); }  }
+
+
+.install { padding: 16px 20px; border: 1px solid var(--line); border-radius: 5px; background: #151917; }
+.install-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; margin-bottom: 11px; }
+.install h2 { font-size: 20px; font-weight: 650; letter-spacing: -.03em; }
+.install p { color: var(--muted); font-size: 13px; line-height: 1.55; }
+.install a { text-underline-offset: 3px; }
+.install a:hover, .manual-install summary:hover { color: var(--rust); }
+.command { display: flex; align-items: stretch; gap: 8px; }
+.command pre { flex: 1; min-width: 0; display: flex; align-items: center; border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; }
+.command code { min-width: 0; }
+.copy-button { flex: none; min-height: 44px; padding: 0 14px; border: 1px solid transparent; border-radius: 4px; color: var(--paper); background: var(--rust); font: 750 12px var(--mono); cursor: pointer; }
+.copy-button:hover { background: var(--ink); }
+.install .copy-status:not(:empty) { margin-top: 6px; color: var(--rust); }
+.first-use { margin-top: 9px; }
+.first-use code { color: var(--ink); }
+.install-links { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 0 18px; margin-top: 4px; }
+.manual-install { flex: 1 1 150px; font-size: 13px; }
+.manual-install summary, .source-link { width: fit-content; padding-block: 6px; cursor: pointer; }
+.manual-install p { max-width: 68ch; }
+.source-link { color: var(--muted); white-space: nowrap; font: 650 11px/1.5 var(--mono); }
+.footer { flex-wrap: wrap; }
+
+@media (max-width: 470px) {
+	.install { padding: 13px; }
+	.command { flex-direction: column; gap: 6px; }
+	.copy-button { align-self: start; }
+}

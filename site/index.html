@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Neuralese N3 is a readable shorthand for agent handoffs. Follow a fictional trace and inspect each message field by field.">
+  <meta name="description" content="Install Neuralese N3 for Codex and explore a fictional agent handoff, field by field.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
   <meta name="color-scheme" content="dark">
-  <title>Neuralese N3 — Follow the handoff</title>
+  <title>Neuralese N3 — Install the Codex skill</title>
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./assets/main.css">
   <script type="module" src="./assets/main.js"></script>
@@ -16,15 +16,35 @@
   <header class="masthead frame">
     <a class="brand" href="#top"><img src="./mark.svg" width="35" height="35" alt=""> Neuralese<span> N3</span></a>
     <nav aria-label="Page sections">
-      <a href="#trace">Trace</a><a href="#format">Format</a><a href="#cost">Token cost</a>
+      <a href="#install">Install</a><a href="#trace">Trace</a><a href="#format">Format</a>
     </nav>
   </header>
   <main id="top" class="frame">
     <section class="intro" aria-labelledby="title">
       <div class="kicker"><span></span> A TEXT PROTOCOL FOR AGENT HANDOFFS</div>
       <h1 id="title">Every handoff<br> leaves a trace<span>.</span></h1>
-      <div class="intro-copy"><p>Compact messages for agents. A readable trail for people. See who passed work to whom, what they asked for, and where their authority stopped.</p><a class="hero-cta" href="#trace">Explore the trace <span aria-hidden="true">↓</span></a></div>
+      <div class="intro-copy"><p>A Codex skill for compact agent handoffs. See who passed work to whom, what they asked for, and where their authority stopped.</p></div>
     </section>
+    <section class="install" id="install" aria-labelledby="install-heading">
+      <div class="install-head">
+        <h2 id="install-heading">Install for Codex</h2>
+        <p>Run from your Git project with a signed-in <a href="https://cli.github.com/">GitHub CLI</a> that supports <code>gh skill install</code>.</p>
+      </div>
+      <div class="command">
+        <pre><code id="install-command">gh skill install ianleon/neuralese-n3 neuralese-n3@v1.0.0 --agent codex</code></pre>
+        <button class="copy-button" type="button" id="copy-install" hidden>Copy command</button>
+      </div>
+      <p class="copy-status" id="copy-status" role="status"></p>
+      <p class="first-use">Open Codex in that project and mention <code>$neuralese-n3</code>. Try asking it to explain the skill’s fictional <code>N3 XM</code> example. If the skill isn’t listed, restart Codex.</p>
+      <div class="install-links">
+        <details class="manual-install">
+          <summary>Install manually</summary>
+          <p><a href="https://github.com/ianleon/neuralese-n3/releases/download/v1.0.0/neuralese-n3.zip">Download the skill ZIP</a> and extract the <code>neuralese-n3</code> folder into <code>.agents/skills/</code> in your project, or into <code>~/.agents/skills/</code> for all your projects. The <a href="https://github.com/ianleon/neuralese-n3/releases/tag/v1.0.0">release</a> includes a SHA-256 checksum.</p>
+        </details>
+        <a class="source-link" href="https://github.com/ianleon/neuralese-n3">View on GitHub ↗</a>
+      </div>
+    </section>
+    <a class="hero-cta" href="#trace">Try the graph <span aria-hidden="true">↓</span></a>
     <section class="lab" id="trace" aria-labelledby="trace-heading">
       <div class="lab-top">
         <div><span class="index">FIG. 01</span><h2 id="trace-heading">The Lantern Workshop</h2></div>
@@ -75,6 +95,6 @@
       </div>
     </section>
   </main>
-  <footer class="frame footer"><span>NEURALESE N3 / WORKSHOP STUDY</span><a href="#top">BACK TO TOP ↑</a></footer>
+  <footer class="frame footer"><span>NEURALESE N3 / WORKSHOP STUDY</span><a href="#cost">Token cost</a><a href="#top">BACK TO TOP ↑</a></footer>
 </body>
 </html>

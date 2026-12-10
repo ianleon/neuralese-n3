@@ -3,10 +3,27 @@ import { expect, test } from '@playwright/test';
 
 const graph = '#graph[data-ready="true"]';
 const selectedCard = '.handoff:not([hidden])';
+const installCommand = 'gh skill install ianleon/neuralese-n3 neuralese-n3@v1.0.0 --agent codex';
+const release = 'https://github.com/ianleon/neuralese-n3/releases';
+
+async function expectInstallAboveFold(page) {
+	await expect(page.getByRole('heading', { name: 'Install for Codex' })).toBeInViewport({ ratio: 1 });
+	await expect(page.locator('#install-command')).toHaveText(installCommand);
+	await expect(page.locator('#install-command')).toBeInViewport({ ratio: 1 });
+	await expect(page.getByRole('button', { name: 'Copy command' })).toBeInViewport({ ratio: 1 });
+}
+
+async function expectManualInstall(page) {
+	await page.getByText('Install manually', { exact: true }).click();
+	await expect(page.getByRole('link', { name: 'Download the skill ZIP' }))
+		.toHaveAttribute('href', release + '/download/v1.0.0/neuralese-n3.zip');
+	await expect(page.getByRole('link', { name: 'release', exact: true }))
+		.toHaveAttribute('href', release + '/tag/v1.0.0');
+}
 
 async function saveScreenshot(page, name) {
 	if (process.env.N3_SCREENSHOTS) {
-		await page.screenshot({ path: resolve(process.env.N3_SCREENSHOTS, name), fullPage: true });
+		await page.screenshot({ path: resolve(process.env.N3_SCREENSHOTS, name), fullPage: false });
 	}
 }
 
@@ -17,7 +34,7 @@ async function expectSelection(page, id, title, header) {
 	await expect(page.locator(`${selectedCard} pre`)).toContainText(header);
 }
 
-test('desktop canvas and native list stay in sync with only local requests', async ({ page }) => {
+test('desktop canvas and native list stay in sync with only local requests', async ({ page, context }) => {
 	const requests = new Set();
 	const errors = [];
 	page.on('request', (request) => requests.add(new URL(request.url()).origin));
@@ -31,7 +48,15 @@ test('desktop canvas and native list stay in sync with only local requests', asy
 	const frame = () => canvas.evaluate((element) => element.toDataURL());
 	const stillFrame = await frame();
 	await expect.poll(frame).toBe(stillFrame);
+	await expectInstallAboveFold(page);
 	await saveScreenshot(page, 'desktop.png');
+	await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+	await page.getByRole('button', { name: 'Copy command' }).click();
+	await expect(page.locator('#copy-status')).toHaveText('Command copied.');
+	expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(installCommand);
+	await expectManualInstall(page);
+	await page.getByRole('link', { name: 'Try the graph' }).click();
+	await expect(page).toHaveURL(/#trace$/);
 
 	// The desktop layout settles before display. Click the visible Spool disk,
 	// then the curved Fold-to-Gauge edge, without synthetic selection handlers.
@@ -69,11 +94,27 @@ test('desktop canvas and native list stay in sync with only local requests', asy
 test.describe('small touch viewport', () => {
 	test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
 
-	test('fits the screen, links to the inspector and explains malformed wire', async ({ page }) => {
+	test('fits the screen, links to the inspector and explains malformed wire', async ({ page, context }) => {
 		await page.goto('./');
 		await expect(page.locator(graph).locator('canvas')).toBeVisible();
 		await expectSelection(page, '01', 'Bench → Fold', 'N3 LV');
+		await expectInstallAboveFold(page);
 		await saveScreenshot(page, 'mobile.png');
+		await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+		await page.getByRole('button', { name: 'Copy command' }).tap();
+		await expect(page.locator('#copy-status')).toHaveText('Command copied.');
+		expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(installCommand);
+		await page.evaluate(() => {
+			Object.defineProperty(navigator, 'clipboard', {
+				value: { writeText: () => Promise.reject(new Error('Denied for this test')) },
+			});
+		});
+		await page.getByRole('button', { name: 'Copy command' }).tap();
+		await expect(page.locator('#copy-status')).toHaveText('Command selected. Copy it manually.');
+		expect(await page.evaluate(() => getSelection().toString())).toBe(installCommand);
+		await expectManualInstall(page);
+		await page.getByRole('link', { name: 'Try the graph' }).tap();
+		await expect(page).toHaveURL(/#trace$/);
 
 		const { x, y, width, height } = await page.locator(graph).boundingBox();
 		await expect(async () => {
@@ -92,6 +133,8 @@ test.describe('small touch viewport', () => {
 		await expect(page).toHaveURL(/#cost$/);
 		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 		await page.setViewportSize({ width: 320, height: 760 });
+		await page.goto('./');
+		await expectInstallAboveFold(page);
 		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 	});
 });
@@ -101,6 +144,9 @@ test('trace and deep links work without JavaScript', async ({ browser }) => {
 	try {
 		const page = await context.newPage();
 		await page.goto('./');
+		await expect(page.locator('#install-command')).toHaveText(installCommand);
+		await expect(page.locator('#copy-install')).toBeHidden();
+		await expectManualInstall(page);
 		await expect(page.locator('#graph-note')).toBeVisible();
 		await expect(page.locator('.handoff')).toHaveCount(4);
 		await page.locator('[data-event="04"]').click();

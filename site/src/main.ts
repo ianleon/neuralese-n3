@@ -1,4 +1,5 @@
 import './main.css';
+import { copyCommand } from './copy-command.ts';
 import { agentName, eventTitle, firstHandoff, handoffs, type Selection } from './trace.ts';
 
 const eventLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-event]'));
@@ -71,4 +72,21 @@ async function mountGraph() {
 		host.hidden = true;
 		note.textContent = 'The network map could not load. The trace list and handoff inspector still work.';
 	}
+}
+
+
+const installCommand = document.querySelector<HTMLElement>('#install-command')!;
+const copyButton = document.querySelector<HTMLButtonElement>('#copy-install')!;
+const copyStatus = document.querySelector<HTMLElement>('#copy-status')!;
+copyButton.hidden = false;
+copyButton.addEventListener('click', async () => {
+	copyStatus.textContent = await copyCommand(installCommand.textContent!, navigator.clipboard, selectInstallCommand);
+});
+
+function selectInstallCommand() {
+	const range = document.createRange();
+	range.selectNodeContents(installCommand);
+	const highlight = window.getSelection()!;
+	highlight.removeAllRanges();
+	highlight.addRange(range);
 }
