@@ -216,7 +216,7 @@ p code, pre code, .decoded dt code, .decoded small { line-height: 0; }
 .field-notes p { line-height: round(up, 1.15em, var(--track)); max-width: 58ch; color: var(--muted); }
 .note-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
 .note-grid h3 { font-size: 1rem; }
-.rejection { margin-block-start: var(--track); padding-inline: 16px; background: var(--raised); border-radius: 8px; max-width: 38rem; }
+.rejection { margin-block-start: var(--track); max-width: 38rem; }
 .rejection summary { font-size: .875rem; font-weight: var(--semibold); }
 .rejection pre { border-radius: 5px; }
 .rejection p { font-size: .875rem; }
