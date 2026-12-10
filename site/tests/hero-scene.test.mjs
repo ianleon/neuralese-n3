@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { Group, Line, LineSegments, Mesh, PerspectiveCamera, Scene, Vector3 } from 'three';
+import { Group, Line, LineLoop, LineSegments, Mesh, PerspectiveCamera, Scene, Vector3 } from 'three';
 import { createHeroScene } from '../src/hero/scene.ts';
 import { exchangeAt, movingNode, orbits, orbitPoint, revolution, routes, transitPoint } from '../src/hero/orbits.ts';
 
@@ -55,20 +55,39 @@ test('renderer frames use a perspective camera, mesh facets and moving vertex an
 	assert(scene instanceof Scene);
 	assert(camera instanceof PerspectiveCamera);
 	assert.equal(camera.aspect, 4 / 3);
-	const nodes = scene.children.filter((item) => item instanceof Group);
-	assert.equal(nodes.length, 4);
+	const meshes = scene.children.filter((item) => item instanceof Group);
+	assert.equal(meshes.length, 7);
+	const foreground = meshes.slice(0, 3);
+	const nodes = meshes.slice(3);
+	assert(foreground.every((node) => node.position.z > 0.8));
 	assert(nodes.every((node) => node.children[0] instanceof Mesh));
 	const paths = scene.children.filter((item) => item.constructor === Line);
-	const glyphs = scene.children.filter((item) => item instanceof LineSegments);
+	const glyphs = scene.children.filter((item) => item instanceof LineSegments && item.renderOrder === 1);
+	const rings = scene.children.filter((item) => item instanceof LineLoop);
+	const streaks = scene.children.filter((item) => item instanceof LineSegments && !item.frustumCulled);
+	assert.equal(rings.length, 6);
+	assert.equal(streaks.length, 6);
+	const firstSpark = (streak) => new Vector3().fromBufferAttribute(streak.geometry.getAttribute('position'), 0);
+	const initialSparkPositions = streaks.map(firstSpark);
 	const checkPath = (index) => {
 		const { from, to } = routes[index];
 		const line = paths[index].geometry.getAttribute('position');
-		const vertex = (node) => node.localToWorld(new Vector3()
-			.fromBufferAttribute(node.children[0].geometry.getAttribute('position'), 0)).toArray();
-		const source = vertex(nodes[from]);
-		const destination = vertex(nodes[to]);
-		closeTo(new Vector3().fromBufferAttribute(line, 0).toArray(), source);
-		closeTo(new Vector3().fromBufferAttribute(line, line.count - 1).toArray(), destination);
+		const checkVertex = (node, neighbor, end) => {
+			const endpoint = new Vector3().fromBufferAttribute(line, end);
+			const direction = neighbor.position.clone().sub(node.position).normalize();
+			direction.z += 0.32;
+			const vertices = node.children[0].geometry.getAttribute('position');
+			const alignment = (world) => world.clone().sub(node.position).dot(direction);
+			const scores = Array.from({ length: vertices.count }, (_, i) => {
+				const vertex = node.localToWorld(new Vector3().fromBufferAttribute(vertices, i));
+				return { distance: vertex.distanceTo(endpoint), score: alignment(vertex) };
+			});
+			assert(Math.min(...scores.map(({ distance }) => distance)) < 1e-6);
+			closeTo([alignment(endpoint)], [Math.max(...scores.map(({ score }) => score))]);
+			return endpoint.toArray();
+		};
+		const source = checkVertex(nodes[from], nodes[to], 0);
+		const destination = checkVertex(nodes[to], nodes[from], line.count - 1);
 		assert.deepEqual(glyphs.map(({ visible }) => visible), [0, 1, 2, 3].map((i) => i === index));
 		closeTo(glyphs[index].position.toArray(), transitPoint(source, destination, 0.5, routes[index].bend));
 	};
@@ -84,9 +103,23 @@ test('renderer frames use a perspective camera, mesh facets and moving vertex an
 		assert(node.position.distanceTo(initial[i][0]) > 0.2);
 		assert(node.quaternion.angleTo(initial[i][1]) > 0.5);
 	});
+	streaks.forEach((streak, i) => assert(firstSpark(streak).distanceTo(initialSparkPositions[i]) > 0.5));
+
+	for (const [width, height, compact] of [[1440, 734, false], [390, 220, true]]) {
+		engine.resize(width, height, 1);
+		camera.updateMatrixWorld();
+		for (const [index, seconds] of [0.53, 2.63, 4.73, 6.83].entries()) {
+			engine.draw(seconds);
+			const center = nodes[0].position.clone().project(camera);
+			assert(center.x > (compact ? -0.15 : 0.36) && center.x < (compact ? 0.15 : 0.66));
+			const glyph = glyphs[index].position.clone().project(camera);
+			assert(Math.abs(glyph.x) < 0.97 && Math.abs(glyph.y) < 0.92,
+				`route ${index} at ${width}px projects to ${glyph.toArray()}`);
+		}
+	}
 	engine.resize(310, 480, 1);
 	assert.equal(ratio, 1);
-	assert(camera.position.z > 19);
+	assert(camera.position.z > 10);
 	const releases = [];
 	let resources = 0;
 	scene.traverse((child) => {

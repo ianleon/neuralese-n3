@@ -30,14 +30,20 @@ async function inspectPixels(page) {
 		gl.readPixels(0, 0, element.width, element.height, gl.RGBA, gl.UNSIGNED_BYTE, data);
 		let cyan = 0;
 		let amber = 0;
+		let cutEdge = 0;
+		const pixelCount = element.width * element.height;
 		for (let i = 0; i < data.length; i += 4) {
 			const [r, g, b, a] = [data[i], data[i + 1], data[i + 2], data[i + 3]];
-			if (a > 96 && b > 90 && g > r + 36) cyan++;
+			if (a > 96 && b > 90 && g > r + 36) {
+				cyan++;
+				if (i / 4 % element.width > element.width * 0.97) cutEdge++;
+			}
 			if (a > 96 && r > 110 && r > b + 36) amber++;
 		}
-		return { cyan, amber, ratio: element.width / element.clientWidth };
+		return { cyan: cyan / pixelCount, cutEdge: cutEdge / pixelCount, amber, ratio: element.width / element.clientWidth };
 	});
-	expect(pixels.cyan).toBeGreaterThan(750);
+	expect(pixels.cyan).toBeGreaterThan(0.08);
+	expect(pixels.cutEdge).toBeGreaterThan(0.001);
 	expect(pixels.amber).toBeGreaterThan(18);
 	expect(pixels.ratio).toBeLessThanOrEqual(1.5);
 	return pixels;
@@ -67,6 +73,10 @@ test('desktop WebGL draws animated facets, freezes on keyboard pause and stops o
 	await keepPixels(page);
 	await page.goto('./');
 	await inspectLayout(page);
+	const art = await canvas(page).boundingBox();
+	expect(art.x).toBe(0);
+	expect(art.width).toBe(1440);
+	expect(art.height).toBeGreaterThan(660);
 	await inspectPixels(page);
 	const initial = await frame(page);
 	await expect.poll(() => frame(page), { timeout: 2000 }).not.toBe(initial);
