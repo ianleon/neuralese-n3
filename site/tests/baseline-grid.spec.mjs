@@ -34,9 +34,9 @@ async function capture(page, name) {
 	if (process.env.N3_SCREENSHOTS) await page.screenshot({ path: resolve(process.env.N3_SCREENSHOTS, name) });
 }
 
-for (const { width, height, inset, heroInset, labInset } of [
-	{ width: 1440, height: 900, inset: 88, heroInset: 88, labInset: 22 },
-	{ width: 390, height: 844, inset: 66, heroInset: 22, labInset: 22 },
+for (const { width, height, inset, labInset } of [
+	{ width: 1440, height: 900, inset: 88, labInset: 22 },
+	{ width: 390, height: 844, inset: 66, labInset: 22 },
 ]) {
 	test.describe(`${width}px viewport`, () => {
 		test.use({ viewport: { width, height }, isMobile: width === 390, hasTouch: width === 390 });
@@ -71,7 +71,6 @@ for (const { width, height, inset, heroInset, labInset } of [
 				}
 			}
 			await expect(page.locator('.lab-top')).toHaveCSS('padding-top', `${labInset}px`);
-			await expect(page.locator('.hero-content')).toHaveCSS('padding-top', `${heroInset}px`);
 			await expect(page.locator('#format p').first()).toHaveCSS('line-height', '22px');
 
 			await expect(page.getByRole('heading', { level: 1 })).toBeInViewport({ ratio: 1 });

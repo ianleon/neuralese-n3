@@ -71,7 +71,9 @@ test('calibrates native rows and stacked peers, ignores hidden content, and batc
 		addEventListener: browser.listen,
 	};
 	const padding = (box) => [...box.padding.values()];
-	const schedule = startBaselineLayout(root);
+	let layouts = 0;
+	const schedule = startBaselineLayout(root, () => { layouts++; });
+	assert.equal(layouts, 1);
 	assert.deepEqual(padding(solo), ['7px', '15px']);
 	assert.deepEqual(padding(shared), ['12px', '9px']);
 	assert.deepEqual(padding(stacked.querySelectorAll()[0]), ['5px', '17px']);
@@ -94,6 +96,7 @@ test('calibrates native rows and stacked peers, ignores hidden content, and batc
 	assert.equal(root.dataset.rhythmReady, undefined);
 	browser.frames.shift()();
 	assert.equal(browser.probeCount(), 10);
+	assert.equal(layouts, 2);
 
 	schedule();
 	assert.equal(browser.frames.length, 1);

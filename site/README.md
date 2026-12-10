@@ -32,6 +32,12 @@ padding, and recalibrates after font, size, and content changes. It does not
 run in either renderer's animation loop. Canvas lettering, pointer-following
 graph tooltips, and decorative artwork are not tied to document baselines.
 
+The hero section rounds the viewport height up to the next 22px track,
+independently of the masthead. On a height-only resize, the text briefly
+glides between guide lines, then lands on the grid. Reduced motion skips
+the glide. Opening the manual install disclosure can grow the hero by
+whole tracks without moving keyboard focus.
+
 The list and message cards are
 native HTML and render without JavaScript. With JavaScript, choosing an agent
 opens its first outgoing handoff, or its first incoming one if it has no

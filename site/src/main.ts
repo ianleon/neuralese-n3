@@ -1,15 +1,18 @@
 import './main.css';
 import './figures.css';
 import { startBaselineLayout } from './baseline-layout.ts';
+import { centerHero } from './hero-center.ts';
 import { controlHeroMotion } from './hero-motion.ts';
 import { revealFigures } from './figures-reveal.ts';
 import { copyCommand } from './copy-command.ts';
 import { agentName, eventTitle, firstHandoff, handoffs, type Selection } from './trace.ts';
 
-const refreshRhythm = startBaselineLayout(document.documentElement);
+const hero = document.querySelector<HTMLElement>('.hero')!;
+const heroContent = document.querySelector<HTMLElement>('.hero-content')!;
+const refreshRhythm = startBaselineLayout(document.documentElement, centerHero(hero, heroContent));
 
 controlHeroMotion(
-	document.querySelector<HTMLElement>('.hero')!,
+	hero,
 	document.querySelector<HTMLCanvasElement>('.hero-scene')!,
 	document.querySelector<HTMLButtonElement>('#hero-motion')!,
 	document.querySelector<HTMLElement>('#hero-motion span')!,

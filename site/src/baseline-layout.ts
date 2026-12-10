@@ -43,7 +43,11 @@ function calibrate(root: HTMLElement) {
 	root.dataset.rhythmReady = '';
 }
 
-export function startBaselineLayout(root: HTMLElement) {
+export function startBaselineLayout(root: HTMLElement, afterLayout?: () => void) {
+	function layout() {
+		calibrate(root);
+		afterLayout?.();
+	}
 	let pending = false;
 	function schedule() {
 		if (pending) return;
@@ -51,7 +55,7 @@ export function startBaselineLayout(root: HTMLElement) {
 		delete root.dataset.rhythmReady;
 		requestAnimationFrame(() => {
 			pending = false;
-			calibrate(root);
+			layout();
 		});
 	}
 
@@ -71,6 +75,6 @@ export function startBaselineLayout(root: HTMLElement) {
 	document.body.append(scale);
 	new ResizeObserver(schedule).observe(scale);
 
-	calibrate(root);
+	layout();
 	return schedule;
 }

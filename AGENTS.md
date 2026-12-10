@@ -11,7 +11,7 @@ the Pages demo in its own directory.
 - `site/src/trace.ts` contains only fictional examples.
 - `site/scripts/` renders native HTML and bundles local browser assets.
 - `site/src/main.ts` coordinates list and inspector selection.
-- `site/src/baseline-layout.ts` calibrates the CSS rhythm using in-flow baseline probes.
+- `site/src/baseline-layout.ts` calibrates the CSS rhythm using in-flow baseline probes. After calibration, `site/src/hero-center.ts` measures the text block for the hero grid and animates height-only row changes.
 - `site/src/copy-command.ts` handles install command copying and manual selection.
 - `site/scripts/figures.mjs` counts bytes in the fictional figures comparison.
 - `site/src/figures-reveal.ts` enables the optional once-visible figures animation.
