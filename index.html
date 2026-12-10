@@ -271,11 +271,41 @@ c keep the original pattern unchanged</code></pre>
 			<p><strong>Rejected.</strong> Missing required field p. The parser does not infer a permission ceiling. Ask for the original Agent English.</p></details>
       </div>
     </section>
-    <section class="field-notes" id="cost" aria-labelledby="cost-heading">
-      <div class="section-tag">02 / TOKEN ECONOMICS</div>
-      <div><h2 id="cost-heading">Less repetition.<br> More to measure.</h2>
-        <p>A shared field order and short tags can replace repeated prose across handoffs. The model’s tokenizer, the number of times you reuse the format, the guide you include in context, and clarification or fallback retries all affect the total. Measure end to end on the model and workflow you use. This trace measures no token savings.</p>
+    <section class="figures" id="cost" aria-labelledby="cost-heading">
+      <header class="figures-header">
+        <div class="section-tag">02 / N3 IN FIGURES</div>
+        <h2 id="cost-heading" data-figures-reveal>What a handoff carries.</h2>
+        <p data-figures-reveal>Keep the details the next agent needs. Short tags and a shared field order do the work of repeated labels.</p>
+      </header>
+      <div class="figures-grid">
+        <div class="figures-stat">
+          <h3 data-figures-reveal><span class="figures-number">5</span> Required fields</h3>
+          <p>Action, exact target, decision or outcome, constraints, and permission ceiling.</p>
+        </div>
+        <div class="figures-stat">
+          <h3 data-figures-reveal><span class="figures-number">4</span> Route types</h3>
+          <p>Peer coordination, lead assignment, worker result to lead, and worker escalation to lead.</p>
+        </div>
+        <div class="figures-stat">
+          <h3 data-figures-reveal><span class="figures-number figures-pair">135 <span>vs</span> <span>147</span></span> UTF-8 bytes in one fictional handoff</h3>
+          <p>N3 first, Agent English second. Same task, evidence, limits, and next owner.</p>
+        </div>
       </div>
+      <details class="figures-method">
+        <summary>Read both messages and the counting method</summary>
+        <p>Counts cover the exact message text below, including the N3 header and line breaks (LF), with no trailing newline. They exclude the guide, event envelope, and retries. These are bytes, not model tokens or an estimate of typical savings.</p>
+        <dl class="figures-examples">
+          <div><dt>N3 · 135 bytes</dt><dd><pre><code>N3 RV
+a checked fit
+o café sign mockup
+d fits at 320 px
+c simulator only
+p review only, do not publish
+f layout@2
+n Bench reviews next</code></pre></dd></div>
+          <div><dt>Agent English · 147 bytes</dt><dd><pre><code>Verified result to lead: Checked the café sign mockup at 320 px (layout@2). Fits, simulator only. Review only, do not publish. Bench reviews next.</code></pre></dd></div>
+        </dl>
+      </details>
     </section>
     <section class="field-notes" aria-labelledby="audit-heading">
       <div class="section-tag">03 / AUDIT &amp; CONTROL</div>
@@ -285,6 +315,6 @@ c keep the original pattern unchanged</code></pre>
       </div>
     </section>
   </main>
-  <footer class="frame footer"><span>NEURALESE N3 / WORKSHOP STUDY</span><a href="#cost">Token cost</a><a href="#top">BACK TO TOP ↑</a></footer>
+  <footer class="frame footer"><span>NEURALESE N3 / WORKSHOP STUDY</span><a href="#cost">N3 in figures</a><a href="#top">BACK TO TOP ↑</a></footer>
 </body>
 </html>
