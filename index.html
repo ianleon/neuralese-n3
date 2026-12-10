@@ -9,13 +9,13 @@
   <title>Neuralese N3 — Install the Codex skill</title>
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <script>if (new URLSearchParams(location.search).get('grid') === '1') document.documentElement.dataset.baselineGrid = '';</script>
-  <link rel="stylesheet" href="./assets/main-7VMSCUBB.css">
-  <script type="module" src="./assets/main-KQ3IVJ5M.js"></script>
+  <link rel="stylesheet" href="./assets/main-LA7SDOI3.css">
+  <script type="module" src="./assets/main-F3HHASTN.js"></script>
 </head>
 <body id="top">
   <a class="skip" href="#trace-list">Skip to trace list</a>
   <header class="masthead frame" data-box>
-    <a class="brand" href="#top" data-box><img src="./mark.svg" width="44" height="44" alt="" data-box><span class="brand-name" data-rhythm>Neuralese <span>N3</span></span></a>
+    <a class="brand" href="#top" data-box><img src="./mark.svg" width="44" height="60" alt="" data-box><span class="brand-name" data-rhythm>Neuralese <span>N3</span></span></a>
     <nav data-box aria-label="Page sections">
       <a href="#install" data-rhythm>Install</a><a href="#trace" data-rhythm>Trace</a><a href="#format" data-rhythm>Format</a>
     </nav>
@@ -151,28 +151,16 @@
       <canvas class="hero-scene" aria-hidden="true"></canvas>
       <div class="hero-content frame" data-box>
         <div class="intro" data-box>
-          <div class="kicker" data-rhythm>A TEXT PROTOCOL FOR AGENT HANDOFFS</div>
           <h1 id="title" data-rhythm>NEURALESE <span>N3</span></h1>
-          <div class="intro-copy"><p data-rhythm><strong>A structured language for agents. A readable trail for people.</strong> N3 gives agents a shared format for handing off work. People can inspect the same messages with a decoder.</p></div>
+          <p class="intro-copy" data-rhythm>Structured handoffs for agents, decoded for people.</p>
         </div>
         <section class="install" data-box id="install" aria-labelledby="install-heading">
-          <div class="install-head">
-            <h2 id="install-heading" data-rhythm>Install for Codex</h2>
-            <p data-rhythm>Run this from your Git project with a <a href="https://cli.github.com/">GitHub CLI</a> that supports <code>gh skill install</code>. It installs the skill for that project.</p>
-          </div>
+          <h2 id="install-heading" data-rhythm>Install for Codex</h2>
           <div class="command" data-box>
             <pre data-rhythm data-face><code id="install-command">gh skill install ianleon/neuralese-n3 neuralese-n3@v1.0.0 <span class="command-option">--agent codex</span></code></pre>
-            <button class="copy-button" type="button" id="copy-install" data-box data-face hidden><span data-rhythm>Copy command</span></button>
+            <button class="copy-button" type="button" id="copy-install" data-box data-face hidden><span data-rhythm>Copy</span></button>
           </div>
           <p class="copy-status" id="copy-status" data-rhythm role="status"></p>
-          <p class="first-use" data-rhythm>Open Codex in the project and ask <code>$neuralese-n3</code> to explain its fictional <code>N3 XM</code> example. If the skill isn’t listed, restart Codex.</p>
-          <div class="install-links" data-box>
-            <details class="manual-install" data-box>
-              <summary data-rhythm><span data-line>Install manually</span></summary>
-              <p data-rhythm><a href="https://github.com/ianleon/neuralese-n3/releases/download/v1.0.0/neuralese-n3.zip">Download the skill ZIP</a> and extract <code>neuralese-n3</code> into your project’s <code>.agents/skills/</code>, or use <code>~/.agents/skills/</code> for all projects. The <a href="https://github.com/ianleon/neuralese-n3/releases/tag/v1.0.0">release</a> includes a SHA-256 checksum.</p>
-            </details>
-            <a class="source-link" data-rhythm href="https://github.com/ianleon/neuralese-n3">View on GitHub ↗</a>
-          </div>
         </section>
         <div class="hero-controls" data-box>
           <button type="button" class="motion-toggle" id="hero-motion" data-box data-face hidden>
@@ -186,6 +174,20 @@
       </div>
     </section>
     <div class="frame">
+      <section class="field-notes setup" data-box id="setup" aria-labelledby="setup-heading">
+        <header class="notes-head" data-rhythm><div class="section-tag" data-line>GETTING STARTED</div><h2 id="setup-heading" data-line>Setup details</h2></header>
+        <div class="notes-body">
+          <p data-rhythm>Sign in with <code>gh auth login</code> using a <a href="https://cli.github.com/">GitHub CLI</a> that supports <code>gh skill install</code>. Run the <a href="#install">install command</a> from your Git project to install the skill there.</p>
+          <p data-rhythm>Open Codex in the project and ask <code>$neuralese-n3</code> to explain its fictional <code>N3 XM</code> example. If the skill isn’t listed, restart Codex.</p>
+          <div class="install-links" data-box>
+            <details class="manual-install" data-box>
+              <summary data-rhythm><span data-line>Install manually</span></summary>
+              <p data-rhythm><a href="https://github.com/ianleon/neuralese-n3/releases/download/v1.0.0/neuralese-n3.zip">Download the skill ZIP</a> and extract <code>neuralese-n3</code> into your project’s <code>.agents/skills/</code>, or use <code>~/.agents/skills/</code> for all projects. The <a href="https://github.com/ianleon/neuralese-n3/releases/tag/v1.0.0">release</a> includes a SHA-256 checksum.</p>
+            </details>
+            <a class="source-link" data-rhythm href="https://github.com/ianleon/neuralese-n3">View on GitHub ↗</a>
+          </div>
+        </div>
+      </section>
       <section class="field-notes" data-box aria-labelledby="why-heading">
         <header class="notes-head" data-rhythm><div class="section-tag" data-line>THE MOTIVATION</div><h2 id="why-heading" data-line>Why N3?</h2></header>
         <div class="notes-body">
