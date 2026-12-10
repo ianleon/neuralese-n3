@@ -109,14 +109,24 @@ details[open] > summary::before { clip-path: polygon(0 0, 100% 0, 50% 100%); }
 .skip:focus { position: fixed; z-index: 11; top: var(--track); left: var(--track); background: var(--paper); padding: var(--half-track); }
 .frame { width: min(1240px, calc(100% - 88px)); margin-inline: auto; }
 
-.masthead, .brand, nav {
+.masthead, nav {
 	display: grid;
 	grid-auto-flow: column;
 	align-items: start;
 }
 .masthead { justify-content: space-between; padding-block: var(--track) 0; box-shadow: inset 0 -1px var(--line); gap: 8px; }
 .brand { gap: 7px; font-size: 1.25rem; font-weight: var(--semibold); letter-spacing: -.055em; white-space: nowrap; }
-.brand img { padding: 7px 8px 20px 0; object-fit: contain; object-position: left top; }
+.brand-lockup {
+	display: grid;
+	grid-auto-flow: column;
+	align-items: first baseline;
+	gap: inherit;
+	min-block-size: calc(2 * var(--track));
+}
+/* The empty slot shares the wordmark's baseline without sizing its row.
+ * The painted square fills its SVG viewBox. Center it on the wordmark ink. */
+.brand-mark { position: relative; inline-size: 44px; block-size: 0; }
+.brand-mark img { position: absolute; inset: 0 auto auto 0; translate: 0 calc(-50% - .36em); }
 .brand-name { display: block; }
 .brand-name > span { color: var(--accent); }
 nav { gap: clamp(10px, 3vw, 36px); font: var(--semibold) .75rem/var(--track) var(--font); }
