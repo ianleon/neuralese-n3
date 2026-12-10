@@ -5,7 +5,7 @@ type MapNode = NodeObject & { id: string; name: string; mark: string };
 type MapLink = LinkObject<MapNode> & { id: string; title: string; evidence: string };
 type Actions = { onAgent: (agentId: string) => void; onHandoff: (eventId: string) => void };
 
-const colors = { ink: '#1d2420', paper: '#e1e9e1', active: '#ff693b', line: '#84978b', accentLine: '#ab3819', ring: '#b4c4b7' };
+const colors = { ink: '#1a221c', paper: '#e1f0df', active: '#ff845e', line: '#94ae99', accentLine: '#ff9b7e', ring: '#668573' };
 
 function circle(ctx: CanvasRenderingContext2D, x: number, y: number, radius: number) {
 	ctx.beginPath();
@@ -21,6 +21,8 @@ function drawAgent(ctx: CanvasRenderingContext2D, node: MapNode, selected: boole
 	circle(ctx, x, y, 16);
 	ctx.fillStyle = selected ? colors.active : colors.ink;
 	ctx.fill();
+	ctx.strokeStyle = selected ? colors.accentLine : colors.ring;
+	ctx.stroke();
 	ctx.textAlign = 'center';
 	ctx.textBaseline = 'middle';
 	ctx.font = '700 12px ui-monospace, monospace';
@@ -28,9 +30,9 @@ function drawAgent(ctx: CanvasRenderingContext2D, node: MapNode, selected: boole
 	ctx.fillText(node.mark, x, y + 1);
 	ctx.font = '700 12px system-ui, sans-serif';
 	ctx.lineWidth = 4;
-	ctx.strokeStyle = colors.paper;
+	ctx.strokeStyle = colors.ink;
 	ctx.strokeText(node.name, x, y + 33);
-	ctx.fillStyle = colors.ink;
+	ctx.fillStyle = colors.paper;
 	ctx.fillText(node.name, x, y + 33);
 }
 
