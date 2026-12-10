@@ -32,6 +32,15 @@ padding, and recalibrates after font, size, and content changes. It does not
 run in either renderer's animation loop. Canvas lettering, pointer-following
 graph tooltips, and decorative artwork are not tied to document baselines.
 
+Use `data-face` for a painted surface inside a calibrated row, such as a
+button, selection highlight, or code well. At default hero type the face
+ends 8.25px before the row ends. This compensates for extra space below the
+letters. The bias scales with font size and reverses when a taller line moves
+the ink toward the lower half of the row. Neither the baseline nor the row
+height, click area, or focus ring moves. Half tracks set the horizontal inset
+and quarter tracks set small icon gaps. Structural rules such as the
+inspector and map dividers still run to the full track boundary.
+
 The hero section rounds the viewport height up to the next 22px track,
 independently of the masthead. On a height-only resize, the text briefly
 glides between guide lines, then lands on the grid. Reduced motion skips

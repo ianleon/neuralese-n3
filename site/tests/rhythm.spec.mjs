@@ -122,6 +122,9 @@ async function verifyRhythm(page, state) {
 	await expect(async () => {
 		result = await readRhythm(page);
 		expect(result.errors, state).toEqual([]);
+		expect(result, state).toMatchObject({
+			maxBaselineError: 0, maxStartError: 0, maxHeightError: 0, maxPeerError: 0,
+		});
 	}).toPass({ timeout: 2500 });
 	expect(result.width).toBe(page.viewportSize().width);
 	expect(result.baselines).toBeGreaterThan(65);

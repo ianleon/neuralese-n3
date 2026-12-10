@@ -7,7 +7,7 @@ import { parseWire } from '../src/n3.ts';
 
 test('the fictional pair displays exact UTF-8 byte counts and preserves the handoff details', () => {
 	const html = renderPage(readFileSync(new URL('../index.html', import.meta.url), 'utf8'));
-	const examples = [...html.matchAll(/<dt data-rhythm>(N3|Agent English) · (\d+) bytes<\/dt><dd><pre data-rhythm><code>([^<]*)<\/code>/g)];
+	const examples = [...html.matchAll(/<dt data-rhythm>(N3|Agent English) · (\d+) bytes<\/dt><dd><pre data-rhythm data-face><code>([^<]*)<\/code>/g)];
 	assert.equal(examples.length, 2);
 	const [[, , n3Bytes, n3], [, , englishBytes, english]] = examples;
 

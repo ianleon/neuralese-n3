@@ -36,8 +36,8 @@
             <p data-rhythm>Run this from your Git project with a <a href="https://cli.github.com/">GitHub CLI</a> that supports <code>gh skill install</code>. It installs the skill for that project.</p>
           </div>
           <div class="command" data-box>
-            <pre data-rhythm><code id="install-command">gh skill install ianleon/neuralese-n3 neuralese-n3@v1.0.0 <span class="command-option">--agent codex</span></code></pre>
-            <button class="copy-button" type="button" id="copy-install" data-box hidden><span data-rhythm>Copy command</span></button>
+            <pre data-rhythm data-face><code id="install-command">gh skill install ianleon/neuralese-n3 neuralese-n3@v1.0.0 <span class="command-option">--agent codex</span></code></pre>
+            <button class="copy-button" type="button" id="copy-install" data-box data-face hidden><span data-rhythm>Copy command</span></button>
           </div>
           <p class="copy-status" id="copy-status" data-rhythm role="status"></p>
           <p class="first-use" data-rhythm>Open Codex in the project and ask <code>$neuralese-n3</code> to explain its fictional <code>N3 XM</code> example. If the skill isn’t listed, restart Codex.</p>
@@ -50,7 +50,7 @@
           </div>
         </section>
         <div class="hero-controls" data-box>
-          <button type="button" class="motion-toggle" id="hero-motion" data-box hidden>
+          <button type="button" class="motion-toggle" id="hero-motion" data-box data-face hidden>
             <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
               <path class="motion-pause" d="M4 2v8m4-8v8" fill="none" stroke="currentColor" stroke-width="1.5"/>
               <path class="motion-play" d="m4 2 6 4-6 4Z" fill="currentColor"/>
@@ -128,8 +128,8 @@
           <summary data-rhythm><span data-line>Read both messages and the counting method</span></summary>
           <p data-rhythm>This example counts the exact text below, including the N3 header and line breaks (LF), with no trailing newline. It excludes the guide, event envelope, and retries. Bytes do not predict token savings. To compare costs, count the tokens for the model you use, including any retries.</p>
           <dl class="figures-examples">
-            <div data-box><dt data-rhythm>N3 · <!-- N3_BYTES --> bytes</dt><dd><pre data-rhythm><code><!-- N3_EXAMPLE --></code></pre></dd></div>
-            <div data-box><dt data-rhythm>Agent English · <!-- ENGLISH_BYTES --> bytes</dt><dd><pre data-rhythm><code><!-- ENGLISH_EXAMPLE --></code></pre></dd></div>
+            <div data-box><dt data-rhythm>N3 · <!-- N3_BYTES --> bytes</dt><dd><pre data-rhythm data-face><code><!-- N3_EXAMPLE --></code></pre></dd></div>
+            <div data-box><dt data-rhythm>Agent English · <!-- ENGLISH_BYTES --> bytes</dt><dd><pre data-rhythm data-face><code><!-- ENGLISH_EXAMPLE --></code></pre></dd></div>
           </dl>
         </details>
       </section>

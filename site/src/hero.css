@@ -103,22 +103,24 @@
 }
 
 .motion-toggle {
+	--face-rule: inset 0 0 0 1px var(--line);
+	--face-fill: #070a12d9;
 	display: grid;
 	grid-auto-flow: column;
 	align-items: center;
-	gap: 8px;
-	padding: 0 10px;
+	gap: var(--quarter-track);
+	padding: 0 var(--half-track);
 	border: 0;
 	min-block-size: calc(2 * var(--track));
-	box-shadow: inset 0 0 0 1px var(--line);
 	border-radius: 3px;
-	background: #070a12d9;
+	background: transparent;
 	color: var(--muted);
 	cursor: pointer;
 	font: var(--semibold) 1rem/var(--hero-label-leading) var(--font);
 }
 
-.motion-toggle:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent); }
+.motion-toggle:hover { color: var(--ink); --face-rule: inset 0 0 0 1px var(--accent); }
+.motion-toggle svg { translate: 0 calc(var(--face-bias) / -2); }
 .motion-play, .hero[data-motion="paused"] .motion-pause { display: none; }
 .hero[data-motion="paused"] .motion-play { display: initial; }
 

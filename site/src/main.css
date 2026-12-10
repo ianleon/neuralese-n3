@@ -12,6 +12,8 @@
 	--deep: #0a1420;
 	--raised: #142c38;
 	--track: 22px;
+	--half-track: calc(var(--track) / 2);
+	--quarter-track: calc(var(--track) / 4);
 	--section-inset: 88px;
 	--lab-gutter: clamp(12px, 3vw, 33px);
 	--masthead-height: 88px;
@@ -39,6 +41,24 @@ body { margin: 0; position: relative; overflow-wrap: anywhere; }
 [data-rhythm], [data-line] {
 	padding-block: calc(var(--track-before, 0px) + var(--rhythm-before, 6px))
 		calc(var(--track-after, 0px) + var(--rhythm-after, 16px));
+}
+/* Trim only the painted frame. At the default leading, the measured ink
+ * sits high. Larger type adds ink above the baseline, but when the leading
+ * grows by a track the baseline moves down a track and the bias reverses. */
+[data-face] {
+	--face-bias: calc(3 * var(--track) / 8 + (1em - var(--face-reference, 12px)) / 2 - (1lh - var(--track)));
+	position: relative;
+	isolation: isolate;
+}
+[data-face]::after {
+	content: "";
+	position: absolute;
+	inset: max(0px, calc(-1 * var(--face-bias))) 0 max(0px, var(--face-bias));
+	z-index: -1;
+	border-radius: inherit;
+	background: var(--face-fill, transparent);
+	box-shadow: var(--face-rule, none);
+	pointer-events: none;
 }
 [data-line] { --rhythm-before: 0px; --rhythm-after: 0px; --track-before: 0px; --track-after: 0px; }
 .baseline-probe {
@@ -111,7 +131,7 @@ nav a:hover, .footer a:hover { text-decoration: underline; }
 	background: var(--bright);
 	border-radius: 50%;
 }
-.badge::before { inset: 8px auto auto 7px; width: 6px; height: 6px; }
+.badge::before { inset: 50% auto auto var(--quarter-track); width: 6px; height: 6px; translate: 0 -50%; }
 
 .lab { box-shadow: inset 0 0 0 1px var(--line); border-radius: 5px; background: var(--panel); margin-block-end: var(--section-inset); }
 .lab-top { padding: 22px var(--lab-gutter) 0; box-shadow: inset 0 -1px var(--line); }
@@ -119,7 +139,7 @@ nav a:hover, .footer a:hover { text-decoration: underline; }
 .lab-top h2 { font-size: 1.1875rem; line-height: round(up, 1.12em, var(--track)); font-weight: var(--semibold); letter-spacing: -.03em; }
 .index, .badge, .map-top, .map-bottom, .inspector-head span, .event-meta, .wire-label, .decode-label, .footer { font: var(--semibold) .625rem/var(--track) var(--font); letter-spacing: .075em; }
 .index { color: var(--gold); }
-.badge { padding-inline-end: 7px; border-radius: 30px; box-shadow: inset 0 0 0 1px var(--line); }
+.badge { padding-inline: calc(6px + 2 * var(--quarter-track)) var(--quarter-track); border-radius: 30px; box-shadow: inset 0 0 0 1px var(--line); }
 .lab-grid { display: grid; grid-template-columns: minmax(0, 1.56fr) minmax(0, 1fr); align-items: start; }
 .map-column { min-width: 0; }
 .map-frame {
@@ -143,12 +163,12 @@ nav a:hover, .footer a:hover { text-decoration: underline; }
 .trace-list h3, .inspector-head h3 { font-size: .9375rem; line-height: round(up, max(22px, 1.15em), var(--track)); font-weight: var(--semibold); letter-spacing: -.02em; }
 .agents, .events { margin: 0; padding: 0; list-style: none; }
 .agents { display: flex; align-items: start; flex-wrap: wrap; gap: 0 7px; margin-block: 0 22px; }
-.agents a { display: block; box-shadow: inset 0 0 0 1px var(--line); border-radius: 25px; padding-inline: 10px; font-size: .75rem; font-weight: var(--semibold); }
-.agents a:hover, .events a:hover { background: var(--raised); }
-.agents [aria-current] { background: var(--raised); box-shadow: inset 0 0 0 1px var(--accent); }
+.agents a { --face-rule: inset 0 0 0 1px var(--line); display: block; border-radius: 25px; padding-inline: var(--half-track); font-size: .75rem; font-weight: var(--semibold); }
+.agents a:hover, .events a:hover { --face-fill: var(--raised); }
+.agents [aria-current] { --face-fill: var(--raised); --face-rule: inset 0 0 0 1px var(--accent); }
 .events li { box-shadow: inset 0 1px var(--line); }
-.events a { grid-template-columns: 26px minmax(0, 1fr) auto auto; gap: 7px; padding-inline: 8px; font-size: .8125rem; font-weight: var(--semibold); }
-.events [aria-current] { background: var(--raised); box-shadow: inset 3px 0 var(--accent); }
+.events a { grid-template-columns: 26px minmax(0, 1fr) auto auto; gap: 7px; padding-inline: var(--half-track); font-size: .8125rem; font-weight: var(--semibold); }
+.events [aria-current] { --face-fill: var(--raised); --face-rule: inset 3px 0 var(--accent); }
 .event-id, .events code { font: var(--semibold) .625rem/var(--track) var(--font); color: var(--accent); }
 .inspector { min-width: 0; box-shadow: inset 1px 0 var(--line); align-self: stretch; }
 .inspector-head { box-shadow: inset 0 -1px var(--line); }
@@ -159,8 +179,9 @@ nav a:hover, .footer a:hover { text-decoration: underline; }
 .event-meta { color: var(--accent); }
 .handoff h4 { font-size: clamp(1.4375rem, 3vw, 2.4375rem); letter-spacing: -.048em; line-height: 44px; line-height: round(up, 1.12em, var(--track)); }
 .meta-caption { font-size: .6875rem; }
-.wire-label { padding-inline: 12px; color: var(--accent); background: var(--raised); border-radius: 7px 7px 0 0; }
-pre { background: var(--deep); color: var(--ink); padding-inline: 12px; border-radius: 0 0 7px 7px; white-space: pre-wrap; font: 400 .75rem/var(--track) var(--font); }
+.wire-label { --face-fill: var(--raised); padding-inline: var(--half-track); color: var(--accent); border-radius: 4px; }
+pre { background: var(--deep); color: var(--ink); padding-inline: var(--half-track); border-radius: 4px; white-space: pre-wrap; font: 400 .75rem/var(--track) var(--font); }
+pre[data-face] { --face-fill: var(--deep); background: transparent; }
 code { font-family: var(--font); }
 p code, pre code, .decoded dt code, .decoded small { line-height: 0; }
 .decode-label { margin-block-start: 22px; }
@@ -208,10 +229,11 @@ p code, pre code, .decoded dt code, .decoded small { line-height: 0; }
 .manual-install summary:hover { color: var(--ink); }
 .command { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: stretch; gap: 0 8px; }
 .command-option { white-space: nowrap; }
-.command pre { font-size: 1rem; line-height: var(--hero-label-leading); box-shadow: inset 0 0 0 1px var(--line); border-radius: 4px; background: #09131ff2; }
-.copy-button { display: grid; align-content: start; min-height: 44px; padding: 0 14px; border: 0; border-radius: 4px; color: var(--paper); background: var(--accent); font: var(--semibold) 1rem/var(--hero-label-leading) var(--font); cursor: pointer; }
+.command [data-face], .motion-toggle { --face-reference: 16px; }
+.command pre[data-face] { font-size: 1rem; line-height: var(--hero-label-leading); --face-rule: inset 0 0 0 1px var(--line); --face-fill: #09131ff2; }
+.copy-button { --face-fill: var(--accent); display: grid; align-self: start; align-content: start; min-height: calc(2 * var(--track)); padding: 0 var(--half-track); border: 0; border-radius: 4px; color: var(--paper); background: transparent; font: var(--semibold) 1rem/var(--hero-label-leading) var(--font); cursor: pointer; }
 .copy-button > span, .motion-toggle > span { display: block; }
-.copy-button:hover { background: var(--ink); }
+.copy-button:hover { --face-fill: var(--ink); }
 .install .copy-status { color: var(--accent); }
 .first-use { max-width: 68ch; margin-block-end: calc(-1 * var(--track)); }
 .first-use code { color: var(--ink); }

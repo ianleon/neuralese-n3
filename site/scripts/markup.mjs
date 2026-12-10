@@ -9,10 +9,10 @@ const escape = (text) => text.replace(/[&<>"']/g, (character) => ({
 function traceList() {
 	const agentLinks = agents.map(({ id, name, role }) => {
 		const first = firstHandoff(id);
-		return `<li><a href="#event-${first.envelope.id}" data-agent="${id}" data-rhythm title="${role}">${name}</a></li>`;
+		return `<li><a href="#event-${first.envelope.id}" data-agent="${id}" data-rhythm data-face title="${role}">${name}</a></li>`;
 	}).join('');
 	const eventLinks = handoffs.map(({ envelope, route, evidence }) =>
-		`<li><a href="#event-${envelope.id}" data-event="${envelope.id}" data-rhythm><span class="event-id" data-line>${envelope.id}</span><span data-line>${eventTitle(envelope)}</span><code data-line>N3 ${route.code}${evidence.code}</code><span data-line aria-hidden="true">↗</span></a></li>`,
+		`<li><a href="#event-${envelope.id}" data-event="${envelope.id}" data-rhythm data-face><span class="event-id" data-line>${envelope.id}</span><span data-line>${eventTitle(envelope)}</span><code data-line>N3 ${route.code}${evidence.code}</code><span data-line aria-hidden="true">↗</span></a></li>`,
 	).join('');
 	return `<h3 data-rhythm>Explore the trace</h3>
 		<ul class="agents" data-box aria-label="Agents">${agentLinks}</ul>
@@ -27,8 +27,8 @@ function handoffCard({ envelope, wire, route, evidence, fields }) {
 		<div class="event-meta" data-rhythm><span data-line>EVENT ${envelope.id}</span><time data-line datetime="${envelope.timestamp}">${eventTime(envelope.timestamp)}</time></div>
 		<h4 data-rhythm>${eventTitle(envelope)}</h4>
 		<p class="meta-caption" data-rhythm>Event envelope · ${envelope.timestamp.slice(0, 10)}</p>
-		<div class="wire-label" data-rhythm><span data-line>RAW N3</span><span data-line>PLAIN TEXT</span></div>
-		<pre data-rhythm><code>${escape(wire)}</code></pre>
+		<div class="wire-label" data-rhythm data-face><span data-line>RAW N3</span><span data-line>PLAIN TEXT</span></div>
+		<pre data-rhythm data-face><code>${escape(wire)}</code></pre>
 		<div class="decode-label" data-rhythm>FIELD BY FIELD</div>
 		<dl class="decoded" data-box>
 			<div data-rhythm><dt data-line><code>${route.code}</code> Route</dt><dd data-line>${route.label}</dd></div>
@@ -44,7 +44,7 @@ function malformedExample() {
 		parseWire(wire);
 	} catch (error) {
 		return `<details class="rejection" data-box><summary data-rhythm><span data-line>See a rejected workshop payload</span></summary>
-			<pre data-rhythm><code>${escape(wire)}</code></pre>
+			<pre data-rhythm data-face><code>${escape(wire)}</code></pre>
 			<p data-rhythm><strong>Rejected.</strong> ${escape(error.message)} The parser does not infer a permission ceiling. Ask for the original Agent English.</p></details>`;
 	}
 	throw new Error('Expected the malformed workshop payload to be rejected.');
