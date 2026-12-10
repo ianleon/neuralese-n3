@@ -74,7 +74,7 @@
 	line-height: round(up, 1.07em, var(--track));
 }
 
-.intro-copy strong { color: var(--ink); font-weight: 650; }
+.intro-copy strong { color: var(--ink); font-weight: var(--semibold); }
 
 .install {
 	width: min(100%, 710px);
@@ -101,7 +101,7 @@
 	background: #070a12d9;
 	color: var(--muted);
 	cursor: pointer;
-	font: 600 .6875rem/var(--track) var(--mono);
+	font: var(--semibold) .6875rem/var(--track) var(--font);
 }
 
 .motion-toggle:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--accent); }

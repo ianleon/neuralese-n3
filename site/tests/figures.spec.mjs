@@ -47,7 +47,7 @@ test.describe('reduced motion', () => {
 		await expect(figures(page).getByText('Agent English · 147 bytes')).toBeVisible();
 		const payloads = await figures(page).locator('pre code').allTextContents();
 		expect(payloads.map((payload) => Buffer.byteLength(payload, 'utf8'))).toEqual([135, 147]);
-		await expect(figures(page).getByText(/These are bytes, not model tokens/)).toBeVisible();
+		await expect(figures(page).getByText(/Bytes do not predict token savings.*model you use, including any retries/)).toBeVisible();
 
 		if (process.env.N3_FIGURES_SCREENSHOT) {
 			await method(page).blur();

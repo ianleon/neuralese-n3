@@ -28,23 +28,23 @@
         <div class="intro" data-box>
           <div class="kicker" data-rhythm>A TEXT PROTOCOL FOR AGENT HANDOFFS</div>
           <h1 id="title" data-rhythm>NEURALESE <span>N3</span></h1>
-          <div class="intro-copy"><p data-rhythm><strong>A structured language for agents. A readable trail for people.</strong> Agents exchange rich, machine-oriented messages. Tools decode them into handoffs people can inspect.</p></div>
+          <div class="intro-copy"><p data-rhythm><strong>A structured language for agents. A readable trail for people.</strong> N3 gives agents a shared format for handing off work. People can inspect the same messages with a decoder.</p></div>
         </div>
         <section class="install" data-box id="install" aria-labelledby="install-heading">
           <div class="install-head">
             <h2 id="install-heading" data-rhythm>Install for Codex</h2>
-            <p data-rhythm>Run from your Git project with a signed-in <a href="https://cli.github.com/">GitHub CLI</a> that supports <code>gh skill install</code>.</p>
+            <p data-rhythm>Run this from your Git project with a <a href="https://cli.github.com/">GitHub CLI</a> that supports <code>gh skill install</code>. It installs the skill for that project.</p>
           </div>
           <div class="command" data-box>
-            <pre data-rhythm><code id="install-command">gh skill install ianleon/neuralese-n3 neuralese-n3@v1.0.0 --agent codex</code></pre>
+            <pre data-rhythm><code id="install-command">gh skill install ianleon/neuralese-n3 neuralese-n3@v1.0.0 <span class="command-option">--agent codex</span></code></pre>
             <button class="copy-button" type="button" id="copy-install" data-box hidden><span data-rhythm>Copy command</span></button>
           </div>
           <p class="copy-status" id="copy-status" data-rhythm role="status"></p>
-          <p class="first-use" data-rhythm>Open Codex in that project and mention <code>$neuralese-n3</code>. Try asking it to explain the skill’s fictional <code>N3 XM</code> example. If the skill isn’t listed, restart Codex.</p>
+          <p class="first-use" data-rhythm>Open Codex in the project and ask <code>$neuralese-n3</code> to explain its fictional <code>N3 XM</code> example. If the skill isn’t listed, restart Codex.</p>
           <div class="install-links" data-box>
             <details class="manual-install" data-box>
               <summary data-rhythm>Install manually</summary>
-              <p data-rhythm><a href="https://github.com/ianleon/neuralese-n3/releases/download/v1.0.0/neuralese-n3.zip">Download the skill ZIP</a> and extract the <code>neuralese-n3</code> folder into <code>.agents/skills/</code> in your project, or into <code>~/.agents/skills/</code> for all your projects. The <a href="https://github.com/ianleon/neuralese-n3/releases/tag/v1.0.0">release</a> includes a SHA-256 checksum.</p>
+              <p data-rhythm><a href="https://github.com/ianleon/neuralese-n3/releases/download/v1.0.0/neuralese-n3.zip">Download the skill ZIP</a> and extract <code>neuralese-n3</code> into your project’s <code>.agents/skills/</code>, or use <code>~/.agents/skills/</code> for all projects. The <a href="https://github.com/ianleon/neuralese-n3/releases/tag/v1.0.0">release</a> includes a SHA-256 checksum.</p>
             </details>
             <a class="source-link" data-rhythm href="https://github.com/ianleon/neuralese-n3">View on GitHub ↗</a>
           </div>
@@ -64,9 +64,9 @@
       <section class="field-notes" data-box aria-labelledby="why-heading">
         <header class="notes-head" data-rhythm><div class="section-tag" data-line>THE MOTIVATION</div><h2 id="why-heading" data-line>Why N3?</h2></header>
         <div class="notes-body">
-          <p data-rhythm>Agents need to pass on more than a status update. N3 uses a shared field order to keep the action, intent, evidence, permission limits, and next step explicit.</p>
-          <p data-rhythm>In a fictional handoff, “tests passed” might become “UI tests passed for Moth build 12 at <code>a1b2c3d</code> on the iPhone 16 simulator only. Bench reviews next. Do not deploy.”</p>
-          <p data-rhythm>Tools decode the fields and join them with sender, receiver, and time. The graph below maps those exchanges so people can follow who handed off what, and when.</p>
+          <p data-rhythm>N3 is built for frequent handoffs without making each message read like an email. The receiving agent gets the action, exact target, decision, constraints, and permission limit. Include evidence and a next owner when needed.</p>
+          <p data-rhythm>In handoff 04 below, Spool pauses work on the lantern’s hanging loop because the cord rating is missing. Spool may ask only Bench for the rating. Work resumes only after the rating is confirmed.</p>
+          <p data-rhythm>The parser reads the N3 fields and matches them with the sender, receiver, and time recorded separately. The graph shows who handed off what and when.</p>
           <a class="hero-cta" href="#trace" data-rhythm>Try the graph <span aria-hidden="true">↓</span></a>
         </div>
       </section>
@@ -98,8 +98,8 @@
         <header class="notes-head" data-rhythm><div class="section-tag" data-line>01 / READING N3</div><h2 id="format-heading" data-line>Two layers.<br> Different jobs.</h2></header>
         <div class="notes-body">
           <div class="note-grid">
-            <article data-box><h3 data-rhythm>The event envelope</h3><p data-rhythm>The sender, receiver, and timestamp belong to the event envelope. They are not in the raw N3 text. The map joins each parsed payload to its envelope so the direction and timing are explicit.</p></article>
-            <article data-box><h3 data-rhythm>The wire payload</h3><p data-rhythm>The two letters after <code>N3</code> give the route and the stated evidence state. Required fields record action, target, outcome, constraints and the permission ceiling. Optional fields, when present, keep their exact values.</p></article>
+            <article data-box><h3 data-rhythm>The event envelope</h3><p data-rhythm>The event envelope records who sent the message, who received it, and when. Those details stay outside the N3 text.</p></article>
+            <article data-box><h3 data-rhythm>The wire payload</h3><p data-rhythm>The first letter after <code>N3</code> gives the route. The second reports the evidence state, such as missing or verified. Required fields say what to do, what it applies to, what was decided, what limits apply, and how much permission the receiver has. Optional fields keep their exact values when included.</p></article>
           </div>
           <!-- REJECTION -->
         </div>
@@ -108,7 +108,7 @@
         <header class="figures-header" data-box>
           <div class="section-tag" data-rhythm>02 / N3 IN FIGURES</div>
           <div class="figures-lede" data-rhythm><h2 id="cost-heading" data-line data-figures-reveal>What a handoff carries.</h2>
-          <p data-line data-figures-reveal>Keep the details the next agent needs. Short tags and a shared field order do the work of repeated labels.</p></div>
+          <p data-line data-figures-reveal>Short tags take the place of repeated labels. When handoffs reuse the same guide, they share its setup cost.</p></div>
         </header>
         <div class="figures-grid" data-box>
           <div class="figures-stat" data-box>
@@ -126,7 +126,7 @@
         </div>
         <details class="figures-method" data-box>
           <summary data-rhythm>Read both messages and the counting method</summary>
-          <p data-rhythm>Counts cover the exact message text below, including the N3 header and line breaks (LF), with no trailing newline. They exclude the guide, event envelope, and retries. These are bytes, not model tokens or an estimate of typical savings.</p>
+          <p data-rhythm>This example counts the exact text below, including the N3 header and line breaks (LF), with no trailing newline. It excludes the guide, event envelope, and retries. Bytes do not predict token savings. To compare costs, count the tokens for the model you use, including any retries.</p>
           <dl class="figures-examples">
             <div data-box><dt data-rhythm>N3 · <!-- N3_BYTES --> bytes</dt><dd><pre data-rhythm><code><!-- N3_EXAMPLE --></code></pre></dd></div>
             <div data-box><dt data-rhythm>Agent English · <!-- ENGLISH_BYTES --> bytes</dt><dd><pre data-rhythm><code><!-- ENGLISH_EXAMPLE --></code></pre></dd></div>
@@ -136,8 +136,8 @@
       <section class="field-notes" data-box aria-labelledby="audit-heading">
         <header class="notes-head" data-rhythm><div class="section-tag" data-line>03 / AUDIT &amp; CONTROL</div><h2 id="audit-heading" data-line>Visible is not authorized.</h2></header>
         <div class="notes-body">
-          <p data-rhythm>The graph is a view of the supplied trace, not a complete audit log. Retain the original Agent English and its version for authorized participants. Use N3 only after the receiver confirms support. For unsupported or mismatched input, pause and request or resend the original once.</p>
-          <p data-rhythm>A handoff can narrow permission, never grant it. Verify authority and evidence independently and keep existing approval, review, and logging controls. This demo loads only a made-up workshop, with no live logs, tracking, or service connections.</p>
+          <p data-rhythm>The graph shows only the events it receives. Keep the original Agent English and its version available to authorized participants. Use N3 only when the receiver confirms support. Otherwise, use Agent English. If the version is unsupported or the format does not match, pause and request or resend the original once.</p>
+          <p data-rhythm>A handoff can narrow permission but cannot grant it. Check authority and evidence independently. Keep existing approval, review, and logging controls. This demo uses only fictional data and does not track visitors or connect to services.</p>
         </div>
       </section>
     </div>

@@ -38,7 +38,7 @@
 	align-items: start;
 	font-size: 1.0625rem;
 	line-height: round(up, max(22px, 1.15em), var(--track));
-	font-weight: 650;
+	font-weight: var(--semibold);
 }
 .figures-stat p { align-self: start; }
 .figures-number {
@@ -62,7 +62,7 @@
 	width: fit-content;
 	color: var(--accent);
 	cursor: pointer;
-	font: 650 .8125rem/var(--track) var(--mono);
+	font: var(--semibold) .8125rem/var(--track) var(--font);
 }
 .figures-method p { max-width: 75ch; }
 .figures-examples {
@@ -75,7 +75,7 @@
 	padding-inline: 12px;
 	border-radius: 4px 4px 0 0;
 	box-shadow: inset 0 1px var(--line), inset 1px 0 var(--line), inset -1px 0 var(--line);
-	font: 650 .75rem/var(--track) var(--mono);
+	font: var(--semibold) .75rem/var(--track) var(--font);
 }
 .figures-examples pre { box-shadow: inset 0 0 0 1px var(--line); }
 @media (max-width: 770px) {

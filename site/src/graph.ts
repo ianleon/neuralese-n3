@@ -12,7 +12,7 @@ function circle(ctx: CanvasRenderingContext2D, x: number, y: number, radius: num
 	ctx.arc(x, y, radius, 0, Math.PI * 2);
 }
 
-function drawAgent(ctx: CanvasRenderingContext2D, node: MapNode, selected: boolean, scale: number) {
+function drawAgent(ctx: CanvasRenderingContext2D, node: MapNode, selected: boolean, scale: number, font: string) {
 	const { x = 0, y = 0 } = node;
 	circle(ctx, x, y, 23);
 	ctx.strokeStyle = selected ? colors.accentLine : colors.ring;
@@ -25,10 +25,9 @@ function drawAgent(ctx: CanvasRenderingContext2D, node: MapNode, selected: boole
 	ctx.stroke();
 	ctx.textAlign = 'center';
 	ctx.textBaseline = 'middle';
-	ctx.font = '700 12px ui-monospace, monospace';
+	ctx.font = font;
 	ctx.fillStyle = selected ? colors.ink : colors.paper;
 	ctx.fillText(node.mark, x, y + 1);
-	ctx.font = '700 12px system-ui, sans-serif';
 	ctx.lineWidth = 4;
 	ctx.strokeStyle = colors.ink;
 	ctx.strokeText(node.name, x, y + 33);
@@ -52,11 +51,13 @@ function graphData() {
 export function createGraph(host: HTMLElement, actions: Actions) {
 	if (!document.createElement('canvas').getContext('2d')) throw new Error('Canvas is unavailable.');
 	const motion = matchMedia('(prefers-reduced-motion: reduce)');
+	const type = getComputedStyle(host);
+	const font = `${type.getPropertyValue('--semibold')} 12px ${type.fontFamily}`;
 	let selectedAgent: string | undefined;
 	const graph = new ForceGraph<MapNode, MapLink>(host)
 		.nodeRelSize(16)
 		.nodeLabel((node) => node.name)
-		.nodeCanvasObject((node, ctx, scale) => drawAgent(ctx, node, selectedAgent === node.id, scale))
+		.nodeCanvasObject((node, ctx, scale) => drawAgent(ctx, node, selectedAgent === node.id, scale, font))
 		.nodePointerAreaPaint((node, fill, ctx) => {
 			circle(ctx, node.x!, node.y!, 25);
 			ctx.fillStyle = fill;
