@@ -14,6 +14,8 @@
 	--track: 22px;
 	--half-track: calc(var(--track) / 2);
 	--quarter-track: calc(var(--track) / 4);
+	--face-inset-small: calc(3 * var(--quarter-track));
+	--face-inset-standard: var(--track);
 	--section-inset: 88px;
 	--lab-gutter: clamp(12px, 3vw, 33px);
 	--masthead-height: 88px;
@@ -46,10 +48,18 @@ body { margin: 0; position: relative; overflow-wrap: anywhere; }
  * sits high. Larger type adds ink above the baseline, but when the leading
  * grows by a track the baseline moves down a track and the bias reverses. */
 [data-face] {
-	--face-bias: calc(3 * var(--track) / 8 + (1em - var(--face-reference, 12px)) / 2 - (1lh - var(--track)));
+	--face-bias: calc(3 * var(--track) / 8 + (1em - var(--face-reference, 12px)) / 2 - (1lh - var(--track)) - var(--face-extra-track, 0px));
 	position: relative;
 	isolation: isolate;
 }
+/* Put the extra layout track before the first baseline, then rebalance the
+ * painted face. The glyphs, box edges and following rows all stay on-grid. */
+.command [data-face], pre[data-face] {
+	--face-extra-track: var(--track);
+	padding-inline: var(--face-inset-standard);
+}
+pre[data-face], .copy-button > span { --track-before: var(--track); }
+
 [data-face]::after {
 	content: "";
 	position: absolute;
@@ -179,7 +189,7 @@ nav a:hover, .footer a:hover { text-decoration: underline; }
 .event-meta { color: var(--accent); }
 .handoff h4 { font-size: clamp(1.4375rem, 3vw, 2.4375rem); letter-spacing: -.048em; line-height: 44px; line-height: round(up, 1.12em, var(--track)); }
 .meta-caption { font-size: .6875rem; }
-.wire-label { --face-fill: var(--raised); padding-inline: var(--half-track); color: var(--accent); border-radius: 4px; }
+.wire-label { --face-fill: var(--raised); padding-inline: var(--face-inset-standard); color: var(--accent); border-radius: 4px; }
 pre { background: var(--deep); color: var(--ink); padding-inline: var(--half-track); border-radius: 4px; white-space: pre-wrap; font: 400 .75rem/var(--track) var(--font); }
 pre[data-face] { --face-fill: var(--deep); background: transparent; }
 code { font-family: var(--font); }
@@ -231,7 +241,7 @@ p code, pre code, .decoded dt code, .decoded small { line-height: 0; }
 .command-option { white-space: nowrap; }
 .command [data-face], .motion-toggle { --face-reference: 16px; }
 .command pre[data-face] { font-size: 1rem; line-height: var(--hero-label-leading); --face-rule: inset 0 0 0 1px var(--line); --face-fill: #09131ff2; }
-.copy-button { --face-fill: var(--accent); display: grid; align-self: start; align-content: start; min-height: calc(2 * var(--track)); padding: 0 var(--half-track); border: 0; border-radius: 4px; color: var(--paper); background: transparent; font: var(--semibold) 1rem/var(--hero-label-leading) var(--font); cursor: pointer; }
+.copy-button { --face-fill: var(--accent); display: grid; align-self: start; align-content: start; min-height: calc(3 * var(--track)); padding-block: 0; border: 0; border-radius: 4px; color: var(--paper); background: transparent; font: var(--semibold) 1rem/var(--hero-label-leading) var(--font); cursor: pointer; }
 .copy-button > span, .motion-toggle > span { display: block; }
 .copy-button:hover { --face-fill: var(--ink); }
 .install .copy-status { color: var(--accent); }

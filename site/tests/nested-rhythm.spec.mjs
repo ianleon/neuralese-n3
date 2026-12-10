@@ -27,7 +27,7 @@ async function tail(locator) {
 	});
 }
 
-for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 }]) {
+for (const viewport of [{ width: 1440, height: 810 }, { width: 390, height: 844 }]) {
 	test(`nested faces preserve ink balance and full hit areas at ${viewport.width}px`, async ({ page }) => {
 		await page.setViewportSize(viewport);
 		await page.goto('./?grid=1');
@@ -35,7 +35,13 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
 		const command = await expectFace(page, '.command pre', viewport.width === 390 ? 2 : 1);
 		expect(command.lines.length).toBe(viewport.width === 390 ? 2 : 1);
 		const copy = await expectFace(page, '.copy-button', 1);
-		expect(copy.height).toBe(44);
+		expect(copy.height).toBe(66);
+		expect(command.height).toBe(viewport.width === 390 ? 88 : 66);
+		for (const face of [command, copy]) {
+			expect(Math.min(...face.air)).toBeGreaterThanOrEqual(16);
+			expect(Math.min(...face.inlineAir)).toBeGreaterThanOrEqual(21);
+		}
+		await expect(page.locator('.copy-button')).toBeInViewport({ ratio: 1 });
 		if (viewport.width === 1440) expect(copy.lines[0]).toBe(command.lines[0]);
 		await expect(page.locator('.command pre')).toBeInViewport({ ratio: 1 });
 
@@ -77,9 +83,16 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
 		await expect(page.locator('.figures-examples pre').first()).toBeHidden();
 
 		if (viewport.width === 390) {
+			await page.setViewportSize({ width: 320, height: 760 });
+			await expect.poll(async () => (await page.locator('.command pre').boundingBox()).height).toBe(110);
+			const narrow = await expectFace(page, '.command pre', 3);
+			expect(Math.min(...narrow.inlineAir)).toBeGreaterThanOrEqual(21);
+			expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+
+			await page.setViewportSize(viewport);
 			await page.evaluate(() => { document.documentElement.style.fontSize = '150%'; });
 			await expect(page.locator('.copy-button')).toHaveCSS('font-size', '24px');
-			await expect.poll(async () => (await page.locator('.copy-button').boundingBox()).height).toBe(66);
+			await expect.poll(async () => (await page.locator('.copy-button').boundingBox()).height).toBe(88);
 			for (const [selector, lines] of [['.copy-button', 1], ['.command pre', 2], ['.motion-toggle', 1]]) {
 				const enlarged = await expectFace(page, selector, lines);
 				expect(enlarged.face[0]).toBeGreaterThan(0);

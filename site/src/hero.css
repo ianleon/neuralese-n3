@@ -91,7 +91,7 @@
 .intro-copy strong { color: var(--ink); font-weight: var(--semibold); }
 
 .install {
-	width: min(100%, 710px);
+	width: min(100%, 754px);
 	scroll-margin-top: 22px;
 }
 
@@ -109,7 +109,7 @@
 	grid-auto-flow: column;
 	align-items: center;
 	gap: var(--quarter-track);
-	padding: 0 var(--half-track);
+	padding: 0 var(--face-inset-small);
 	border: 0;
 	min-block-size: calc(2 * var(--track));
 	border-radius: 3px;
@@ -130,8 +130,14 @@
 	}
 	.hero-art { top: 22%; height: 78%; }
 	.hero-scene { inset: auto 0 0; width: 100%; height: 198px; }
-	/* Keep the lower scene clear of the install card without changing its scale. */
-	.hero-controls { margin-block-start: calc(4 * var(--track)); }
+	/* Keep the control in view while reserving room below the install card. */
+	.hero-controls {
+		margin-block-start: calc(3 * var(--track));
+		padding-block-end: var(--track);
+	}
+	/* 3 tracks before the control, 2 for its hit area, 4 after it, and
+	 * the hero's final track leave 220px for the 198px scene and its gap. */
+	.hero[data-scene="webgl"] .hero-controls { padding-block-end: calc(4 * var(--track)); }
 	.hero[data-scene="webgl"] {
 		background: radial-gradient(ellipse 128% 37% at 88% 96%, #112533, transparent), var(--paper);
 	}

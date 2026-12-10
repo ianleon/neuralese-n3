@@ -8,6 +8,8 @@ export function readInk(selector) {
 	const range = document.createRange();
 	const walker = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
 	const lines = new Map();
+	let left = Infinity;
+	let right = -Infinity;
 	for (let node; (node = walker.nextNode());) {
 		const style = getComputedStyle(node.parentElement);
 		context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
@@ -19,6 +21,8 @@ export function readInk(selector) {
 			const fragment = range.getBoundingClientRect();
 			if (!fragment.width) continue;
 			const metrics = context.measureText(character);
+			left = Math.min(left, fragment.left - metrics.actualBoundingBoxLeft - origin.left);
+			right = Math.max(right, fragment.left + metrics.actualBoundingBoxRight - origin.left);
 			const baseline = fragment.top + metrics.fontBoundingBoxAscent;
 			const track = Math.round((baseline + scrollY) / 22);
 			const edges = lines.get(track) ?? [Infinity, -Infinity];
@@ -38,6 +42,7 @@ export function readInk(selector) {
 		height: origin.height,
 		leading: parseFloat(getComputedStyle(box).lineHeight),
 		raw: [first[0], origin.height - last[1]],
+		inlineAir: [left, origin.width - right],
 		air: [first[0] - before, origin.height - last[1] - after],
 		face: [before, after],
 		lines: ordered.map(([track]) => track),
