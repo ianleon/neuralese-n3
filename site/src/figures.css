@@ -61,7 +61,6 @@
 .figures-method summary {
 	width: fit-content;
 	color: var(--accent);
-	cursor: pointer;
 	font: var(--semibold) .8125rem/var(--track) var(--font);
 }
 .figures-method p { max-width: 75ch; }

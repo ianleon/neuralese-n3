@@ -63,6 +63,25 @@ a { color: var(--accent); text-decoration: none; text-underline-offset: 4px; }
 a:hover { text-decoration: underline; }
 b, strong, h3, h4, summary { font-weight: var(--semibold); }
 a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex="-1"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+/* Reserve one track for the marker and align it to the first text line. */
+summary {
+	display: grid;
+	grid-template-columns: calc(var(--track) / 2) minmax(0, 1fr);
+	column-gap: calc(var(--track) / 2);
+	list-style: none;
+	cursor: pointer;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before {
+	content: "";
+	width: 9px;
+	height: 9px;
+	justify-self: end;
+	margin-block-start: calc((var(--track) - 9px) / 2);
+	background: currentColor;
+	clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+details[open] > summary::before { clip-path: polygon(0 0, 100% 0, 50% 100%); }
 [hidden], #copy-status:empty { display: none !important; }
 .sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip:focus { position: fixed; z-index: 11; top: 22px; left: 22px; background: var(--paper); padding: 11px; }
@@ -167,7 +186,7 @@ p code, pre code, .decoded dt code, .decoded small { line-height: 0; }
 .note-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
 .note-grid h3 { font-size: 1rem; }
 .rejection { margin-block-start: 22px; padding-inline: 16px; background: var(--raised); border-radius: 8px; max-width: 38rem; }
-.rejection summary { cursor: pointer; font-size: .875rem; font-weight: var(--semibold); }
+.rejection summary { font-size: .875rem; font-weight: var(--semibold); }
 .rejection pre { border-radius: 5px; }
 .rejection p { font-size: .875rem; }
 .footer { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; column-gap: 16px; }
@@ -201,7 +220,7 @@ p code, pre code, .decoded dt code, .decoded small { line-height: 0; }
 .install-links { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 18px; align-items: start; }
 .manual-install { font-size: .8125rem; }
 .manual-install summary, .rejection summary { color: var(--accent); }
-.manual-install summary, .source-link { width: fit-content; cursor: pointer; }
+.manual-install summary, .source-link { width: fit-content; }
 .manual-install p { max-width: 68ch; }
 .source-link { font: var(--semibold) .6875rem/var(--track) var(--font); }
 

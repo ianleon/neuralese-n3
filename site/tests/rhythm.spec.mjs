@@ -83,10 +83,10 @@ async function readRhythm(page) {
 		const firstY = new Map(anchors.map((anchor, index) => [anchor, baselines[index].y]));
 		const shared = groups.filter((group) => getComputedStyle(group).display !== 'contents')
 			.map((group) => [...group.querySelectorAll('[data-line]')]);
-		for (const selector of ['.brand-name, nav a', '.manual-install summary, .source-link', '.footer > *', '.command pre, .copy-button > span', '.figures-number', '.figures-stat h3 > span:last-child', '.figures-stat > p', '.figures-examples dt']) {
+		for (const selector of ['.brand-name, nav a', '.manual-install summary > [data-line], .source-link', '.footer > *', '.command pre, .copy-button > span', '.figures-number', '.figures-stat h3 > span:last-child', '.figures-stat > p', '.figures-examples dt']) {
 			const peers = [...document.querySelectorAll(selector)].filter((element) => firstY.has(element));
-			const top = Math.min(...peers.map((element) => element.getBoundingClientRect().top));
-			shared.push(peers.filter((element) => Math.abs(element.getBoundingClientRect().top - top) < 1));
+			const top = Math.min(...peers.map((element) => (element.closest('summary') ?? element).getBoundingClientRect().top));
+			shared.push(peers.filter((element) => Math.abs((element.closest('summary') ?? element).getBoundingClientRect().top - top) < 1));
 		}
 		const peerDifferences = shared.filter((peers) => peers.length > 1 && peers.every((peer) => firstY.has(peer)))
 			.map((peers) => {
@@ -131,6 +131,48 @@ async function verifyRhythm(page, state) {
 	return result;
 }
 
+async function disclosureGeometry(summary) {
+	return summary.evaluate((element) => {
+		const label = element.querySelector('[data-line]');
+		const box = element.getBoundingClientRect();
+		const text = label.getBoundingClientRect();
+		const style = getComputedStyle(element);
+		const marker = getComputedStyle(element, '::before');
+		const markerTrack = parseFloat(style.gridTemplateColumns);
+		const markerRight = box.left + markerTrack;
+		const markerCenter = box.top + parseFloat(style.paddingTop)
+			+ parseFloat(marker.marginTop) + parseFloat(marker.height) / 2;
+		return {
+			gap: text.left - markerRight,
+			slot: text.left - box.left,
+			center: markerCenter - text.top,
+			height: box.height,
+			label: [text.left - box.left, text.top - box.top, text.height],
+			direction: marker.clipPath,
+		};
+	});
+}
+
+async function openDisclosure(page, selector, keyboard = false) {
+	const summary = page.locator(selector);
+	const before = await disclosureGeometry(summary);
+	expect(before).toMatchObject({
+		gap: 11, slot: 22, center: 11, direction: 'polygon(0px 0px, 100% 50%, 0px 100%)',
+	});
+	expect(before.height % 22).toBe(0);
+	if (keyboard) {
+		await summary.focus();
+		await summary.press('Space');
+	} else {
+		await summary.click();
+	}
+	await expect(summary.locator('..')).toHaveAttribute('open', '');
+	await expect(page.locator('html')).toHaveAttribute('data-rhythm-ready', '');
+	await expect.poll(() => disclosureGeometry(summary)).toEqual({
+		...before, direction: 'polygon(0px 0px, 100% 0px, 50% 100%)',
+	});
+}
+
 for (const viewport of viewports) {
 	test(`measured tracks at ${viewport.width} × ${viewport.height}`, async ({ page }) => {
 		await page.setViewportSize(viewport);
@@ -154,11 +196,11 @@ for (const viewport of viewports) {
 		}
 
 		// Native disclosure and selection must change content without changing phase.
-		await page.getByText('Install manually', { exact: true }).click();
+		await openDisclosure(page, '.manual-install summary', true);
 		await page.locator('[data-event="04"]').click();
 		await expect(page.locator('[data-event="04"]')).toHaveAttribute('aria-current', 'true');
-		await page.locator('.rejection summary').click();
-		await page.locator('.figures-method summary').click();
+		await openDisclosure(page, '.rejection summary');
+		await openDisclosure(page, '.figures-method summary');
 		const open = await verifyRhythm(page, 'expanded and event 04');
 		expect(open.rows).toBeGreaterThan(normal.rows);
 		if (process.env.N3_SCREENSHOTS) {
@@ -171,6 +213,9 @@ for (const viewport of viewports) {
 		if (viewport.width === 320) {
 			await page.evaluate(() => { document.documentElement.style.fontSize = '150%'; });
 			await verifyRhythm(page, 'expanded at 150% text');
+			const wrapped = await disclosureGeometry(page.locator('.figures-method summary'));
+			expect(wrapped.label[2]).toBeGreaterThan(22);
+			expect(wrapped).toMatchObject({ gap: 11, slot: 22, center: 11 });
 		}
 	});
 }

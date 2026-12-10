@@ -43,7 +43,7 @@ function malformedExample() {
 	try {
 		parseWire(wire);
 	} catch (error) {
-		return `<details class="rejection" data-box><summary data-rhythm>See a rejected workshop payload</summary>
+		return `<details class="rejection" data-box><summary data-rhythm><span data-line>See a rejected workshop payload</span></summary>
 			<pre data-rhythm><code>${escape(wire)}</code></pre>
 			<p data-rhythm><strong>Rejected.</strong> ${escape(error.message)} The parser does not infer a permission ceiling. Ask for the original Agent English.</p></details>`;
 	}
