@@ -9,7 +9,7 @@
   <title>Neuralese N3 — Install the Codex skill</title>
   <link rel="icon" href="./mark.svg" type="image/svg+xml">
   <script>if (new URLSearchParams(location.search).get('grid') === '1') document.documentElement.dataset.baselineGrid = '';</script>
-  <link rel="stylesheet" href="./assets/main-2BRBAVKN.css">
+  <link rel="stylesheet" href="./assets/main-UQDDDTPX.css">
   <script type="module" src="./assets/main-TNRMR7EM.js"></script>
 </head>
 <body id="top">
@@ -168,7 +168,7 @@
           <p class="first-use" data-rhythm>Open Codex in the project and ask <code>$neuralese-n3</code> to explain its fictional <code>N3 XM</code> example. If the skill isn’t listed, restart Codex.</p>
           <div class="install-links" data-box>
             <details class="manual-install" data-box>
-              <summary data-rhythm>Install manually</summary>
+              <summary data-rhythm><span data-line>Install manually</span></summary>
               <p data-rhythm><a href="https://github.com/ianleon/neuralese-n3/releases/download/v1.0.0/neuralese-n3.zip">Download the skill ZIP</a> and extract <code>neuralese-n3</code> into your project’s <code>.agents/skills/</code>, or use <code>~/.agents/skills/</code> for all projects. The <a href="https://github.com/ianleon/neuralese-n3/releases/tag/v1.0.0">release</a> includes a SHA-256 checksum.</p>
             </details>
             <a class="source-link" data-rhythm href="https://github.com/ianleon/neuralese-n3">View on GitHub ↗</a>
@@ -305,7 +305,7 @@ n Bench</code></pre>
             <article data-box><h3 data-rhythm>The event envelope</h3><p data-rhythm>The event envelope records who sent the message, who received it, and when. Those details stay outside the N3 text.</p></article>
             <article data-box><h3 data-rhythm>The wire payload</h3><p data-rhythm>The first letter after <code>N3</code> gives the route. The second reports the evidence state, such as missing or verified. Required fields say what to do, what it applies to, what was decided, what limits apply, and how much permission the receiver has. Optional fields keep their exact values when included.</p></article>
           </div>
-          <details class="rejection" data-box><summary data-rhythm>See a rejected workshop payload</summary>
+          <details class="rejection" data-box><summary data-rhythm><span data-line>See a rejected workshop payload</span></summary>
 			<pre data-rhythm><code>N3 LV
 a draft
 o paper lantern pattern
@@ -335,7 +335,7 @@ c keep the original pattern unchanged</code></pre>
           </div>
         </div>
         <details class="figures-method" data-box>
-          <summary data-rhythm>Read both messages and the counting method</summary>
+          <summary data-rhythm><span data-line>Read both messages and the counting method</span></summary>
           <p data-rhythm>This example counts the exact text below, including the N3 header and line breaks (LF), with no trailing newline. It excludes the guide, event envelope, and retries. Bytes do not predict token savings. To compare costs, count the tokens for the model you use, including any retries.</p>
           <dl class="figures-examples">
             <div data-box><dt data-rhythm>N3 · 135 bytes</dt><dd><pre data-rhythm><code>N3 RV
