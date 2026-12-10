@@ -25,5 +25,6 @@ const [template, artwork, { metafile }] = await Promise.all([
 await Promise.all([
 	writeFile('dist/index.html', renderPage(renderLandingAssets(template, artwork, metafile.outputs))),
 	copyFile('mark.svg', 'dist/mark.svg'),
+	copyFile('node_modules/three/LICENSE', 'dist/assets/THREE-THIRD-PARTY-NOTICE.txt'),
 	writeFile('dist/.nojekyll', ''),
 ]);

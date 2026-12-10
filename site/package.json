@@ -2,14 +2,24 @@
   "name": "n3-landing-preview",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=26" },
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "typecheck": "tsc --noEmit",
-    "test": "node --test --experimental-test-coverage --test-coverage-include=src/n3.ts --test-coverage-include=src/copy-command.ts --test-coverage-include=src/figures-reveal.ts --test-coverage-include=scripts/figures.mjs --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 tests/*.test.mjs",
+    "test": "node --test --experimental-test-coverage --test-coverage-include=src/n3.ts --test-coverage-include=src/copy-command.ts --test-coverage-include=src/figures-reveal.ts --test-coverage-include=src/hero-motion.ts --test-coverage-include=src/hero/*.ts --test-coverage-include=scripts/figures.mjs --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 tests/*.test.mjs",
     "preview": "python3 -m http.server 4173 --bind 127.0.0.1 --directory dist",
     "test:browser": "playwright test"
   },
-  "dependencies": { "force-graph": "1.52.1" },
-  "devDependencies": { "@playwright/test": "1.65.2", "esbuild": "0.28.2", "typescript": "7.0.2" }
+  "dependencies": {
+    "force-graph": "1.52.1",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "@types/three": "0.187.0",
+    "esbuild": "0.28.2",
+    "typescript": "7.0.2"
+  }
 }

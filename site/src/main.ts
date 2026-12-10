@@ -7,6 +7,7 @@ import { agentName, eventTitle, firstHandoff, handoffs, type Selection } from '.
 
 controlHeroMotion(
 	document.querySelector<HTMLElement>('.hero')!,
+	document.querySelector<HTMLCanvasElement>('.hero-scene')!,
 	document.querySelector<HTMLButtonElement>('#hero-motion')!,
 	document.querySelector<HTMLElement>('#hero-motion span')!,
 );

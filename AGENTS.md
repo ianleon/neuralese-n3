@@ -6,7 +6,7 @@ the Pages demo in its own directory.
 
 - `skills/neuralese-n3/` holds the wire spec and Codex invocation metadata.
 - `site/index.html` and `site/src/hero.css` lay out the landing hero.
-- `site/hero.svg` is the static hero artwork. `site/src/hero-motion.ts` enables optional ambient motion.
+- `site/hero.svg` is the static fallback. `site/src/hero-motion.ts` starts and pauses the optional Three.js scene in `site/src/hero/`. The scene uses the fictional orbit and symbol paths in `orbits.ts`.
 - `site/src/n3.ts` validates the wire and joins it to a separate event envelope.
 - `site/src/trace.ts` contains only fictional examples.
 - `site/scripts/` renders native HTML and bundles local browser assets.
@@ -25,6 +25,8 @@ flowchart LR
     Parser --> Graph[Browser graph]
     Graph <--> Selection[Inspector selection]
     HTML <--> Selection
+    Orbits[Fictional relay paths] --> Scene[Optional Three.js hero]
+    Motion[Visibility and motion preferences] --> Scene
 ```
 
 Run the parser tests, type check, build, and browser tests in

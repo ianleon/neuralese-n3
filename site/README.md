@@ -4,7 +4,9 @@
 builds the static site. It does not install or change the
 [skill package](../skills/neuralese-n3/). Every agent, event, scope and evidence reference in the trace is
 invented. There is no analytics, upload, log capture or service integration.
-ForceGraph is bundled locally from the exact lockfile.
+ForceGraph and the optional Three.js hero are bundled locally from the exact lockfile.
+The hero shows its SVG fallback without JavaScript, with reduced motion or
+when WebGL is unavailable.
 
 ## Preview locally
 
@@ -37,7 +39,9 @@ npm run test:browser
 ```
 
 Optional `N3_PREVIEW_URL` points the browser tests at an already running
-preview (include the trailing slash). Optional `N3_SCREENSHOTS` is an absolute
+preview (include the trailing slash). Optional `N3_SOFTWARE_WEBGL=1` uses
+SwiftShader for the WebGL tests. Optional `N3_HERO_CAPTURES` saves the two
+animated hero captures to an absolute directory. `N3_SCREENSHOTS` is an absolute
 directory outside the checkout where the browser tests save desktop and
 mobile captures.
 
@@ -52,6 +56,7 @@ The source stays on `main`.
 
 Build and test the intended source revision. Review `dist/` and retain the
 license notices for bundled dependencies alongside the generated assets.
+Keep existing hashed assets on `gh-pages` so older cached pages can still load.
 Publish only the resulting static files and notices to `gh-pages`. Do not
 publish the checkout, source maps, test artifacts, or local dependencies.
 After GitHub Pages deploys, run the browser checks against the live URL with

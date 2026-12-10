@@ -9,6 +9,7 @@
 }
 
 .hero-art,
+.hero-scene,
 .hero::before {
 	position: absolute;
 	inset: 0;
@@ -20,11 +21,20 @@
 
 .hero-art { overflow: hidden; }
 
+.hero-scene {
+	inset-inline-start: auto;
+	width: 62%;
+	visibility: hidden;
+}
+
+.hero[data-scene="webgl"] .hero-scene { visibility: visible; }
+.hero[data-scene="webgl"] .hero-art { visibility: hidden; }
+
 .hero::before {
 	content: "";
 	z-index: -1;
 	background:
-		linear-gradient(90deg, var(--paper) 1%, #070a12ed 27%, #070a124d 63%, transparent 91%),
+		linear-gradient(90deg, var(--paper) 1%, #070a12ed 27%, #070a124d 63%, transparent 72%),
 		linear-gradient(180deg, var(--paper), transparent 19%, transparent 87%, #070a12bd);
 }
 
@@ -36,11 +46,13 @@
 .intro h1 {
 	margin-top: 17px;
 	font-size: clamp(54px, 8.2vw, 132px);
-	font-weight: 690;
+	font-weight: 520;
 	letter-spacing: -.055em;
 	word-spacing: .035em;
 	line-height: .91;
 }
+
+.intro h1 span { color: #ff9c55; font-weight: 730; }
 
 .intro-copy {
 	max-width: 34ch;
@@ -85,58 +97,31 @@
 
 @media (max-width: 770px) {
 	.hero {
+		grid-template-rows: auto minmax(174px, 1fr) auto;
 		background: radial-gradient(ellipse at 91% 68%, #0e2939 0%, #0a1421 37%, transparent 75%), var(--paper);
 	}
 	.hero-art { top: 22%; height: 78%; }
+	.hero-scene { inset: auto 0 18px; width: 100%; height: 220px; }
+	.hero-controls { grid-row: 3; min-height: 50px; padding-bottom: 6px; }
 	.hero::before {
 		background:
 			linear-gradient(180deg, var(--paper) 17%, #070a12cf 31%, #070a125e 54%, transparent 78%, #070a1299),
 			linear-gradient(90deg, #070a12b3, #070a120d 91%);
 	}
-	.hero-content { padding-block: clamp(38px, 7svh, 72px) 28px; align-self: start; }
+	.hero-content { padding-block: clamp(23px, 3.3svh, 43px) 16px; align-self: start; }
 	.intro h1 { font-size: clamp(42px, 10.7vw, 80px); }
 	.intro-copy { margin-top: 18px; }
+	.install { margin-top: 24px; }
 }
 
 @media (max-width: 470px) {
-	.intro h1 { font-size: clamp(42px, 13.25vw, 61px); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-	.hero[data-motion] .ambient-layer {
-		transform-box: fill-box;
-		transform-origin: center;
-		animation-timing-function: ease-in-out;
-		animation-iteration-count: infinite;
-		animation-direction: alternate;
-		animation-play-state: paused;
-	}
-
-	.hero[data-motion] .ambient-distance { animation-name: distance-drift; animation-duration: 38s; }
-	.hero[data-motion] .ambient-orbit { animation-name: orbit-drift; animation-duration: 33s; }
-	.hero[data-motion] .ambient-prism { animation-name: prism-drift; animation-duration: 26s; }
-	.hero[data-motion] .ambient-foreground { animation-name: foreground-drift; animation-duration: 22s; }
-	.hero[data-motion="playing"] .ambient-layer { animation-play-state: running; }
+	.intro h1 { font-size: clamp(35px, 11.8vw, 55px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
 	.motion-toggle { display: none; }
-}
-
-@keyframes distance-drift {
-	to { transform: translate(-15px, 9px) rotate(1.5deg); }
-}
-
-@keyframes orbit-drift {
-	to { transform: translate(10px, -9px) rotate(-4deg); }
-}
-
-@keyframes prism-drift {
-	to { transform: translate(23px, -21px) rotate(6deg); }
-}
-
-@keyframes foreground-drift {
-	to { transform: translate(-18px, -30px) rotate(-3.5deg); }
+	.hero[data-scene="webgl"] .hero-scene { visibility: hidden; }
+	.hero[data-scene="webgl"] .hero-art { visibility: visible; }
 }
 
 .ambient-signal {
@@ -151,20 +136,17 @@
 .ambient-signal-intro {
 	offset-path: path("M1260 156C1355 161 1381 225 1276 274");
 	--signal-still: 48%;
-	--signal-phase: -2s;
 }
 
 .ambient-signal-relay {
 	offset-path: path("M1350 404C1390 440 1400 541 1402 660");
 	--signal-still: 41%;
-	--signal-phase: -14s;
 }
 
 .ambient-signal-reply {
 	offset-rotate: auto;
 	offset-path: path("M1378 693C1307 654 1272 576 1310 467");
 	--signal-still: 47%;
-	--signal-phase: -8s;
 }
 
 /* On phones the upper orbit sits behind the install card. Use the lower facets. */
@@ -172,20 +154,4 @@
 	.ambient-signal-intro { offset-path: path("M1037 568C1080 598 1086 655 1002 655"); }
 	.ambient-signal-relay { offset-path: path("M1002 655C1090 722 1231 721 1310 635"); }
 	.ambient-signal-reply { offset-path: path("M1352 701C1278 705 1212 649 1221 589"); }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-	.hero[data-motion] .ambient-signal {
-		animation: signal-transit 18s var(--signal-phase) linear infinite paused;
-	}
-
-	.hero[data-motion="playing"] .ambient-signal { animation-play-state: running; }
-}
-
-@keyframes signal-transit {
-	0% { offset-distance: 0%; opacity: 0; }
-	8% { opacity: .85; }
-	28% { opacity: .75; }
-	32% { offset-distance: 100%; opacity: .36; }
-	36%, 100% { offset-distance: 100%; opacity: 0; }
 }
