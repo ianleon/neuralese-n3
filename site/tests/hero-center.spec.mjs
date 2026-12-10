@@ -131,6 +131,8 @@ test('height-only resizing moves the text between exact rows and rebases a live 
 });
 
 test('setup disclosure expands below a short hero without changing its height or losing focus', async ({ page }) => {
+	// Isolate disclosure from the late-arriving WebGL controls and their reserved space.
+	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.setViewportSize({ width: 320, height: 360 });
 	await page.goto('./');
 	await ready(page);
