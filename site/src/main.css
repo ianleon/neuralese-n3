@@ -1,3 +1,5 @@
+@import './hero.css';
+
 :root {
 	--paper: #101211;
 	--ink: #eff3ed;
@@ -28,13 +30,9 @@ a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex="-1"]:fo
 nav { display: flex; gap: clamp(14px, 3vw, 36px); font: 650 12px var(--mono); }
 nav a { text-underline-offset: 4px; text-decoration: none; }
 nav a:hover, .footer a:hover { color: var(--rust); text-decoration: underline; }
-.intro { display: grid; grid-template-columns: 1fr minmax(245px, 32%); align-items: end; column-gap: 32px; padding: 47px 0 42px; }
 .kicker, .section-tag { color: var(--rust); font: 700 11px/1.5 var(--mono); letter-spacing: .11em; }
-.kicker { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.kicker { display: flex; align-items: center; gap: 10px; }
 .kicker span, .badge span { width: 7px; height: 7px; background: var(--bright); border-radius: 50%; }
-h1 { font-size: clamp(61px, 7.1vw, 104px); line-height: .88; letter-spacing: -.057em; font-weight: 740; }
-h1 span { color: var(--rust); }
-.intro p { max-width: 33ch; margin: 0 0 5px; font-size: clamp(15px, 1.65vw, 21px); line-height: 1.52; letter-spacing: -.023em; color: var(--muted); }
 .lab { border: 1px solid var(--ink); border-radius: 16px; box-shadow: 0 6px 0 #0b0d0c; background: #171b18; overflow: clip; }
 .lab-top { min-height: 61px; padding: 12px 22px; background: var(--ink); color: var(--paper); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .lab-top > div { display: flex; align-items: baseline; gap: 16px; }
@@ -98,9 +96,6 @@ code { font-family: var(--mono); }
 .footer a { white-space: nowrap; text-decoration: none; }
 @media (max-width: 770px) {
 	.frame { width: calc(100% - 36px); }
-	.intro { grid-template-columns: 1fr; padding: 37px 0 28px; }
-	h1 { font-size: clamp(43px, 10.5vw, 79px); }
-	.intro p { margin-top: 17px; max-width: 42ch; }
 	.lab-grid { grid-template-columns: minmax(0, 1fr); }
 	.inspector { border-left: 0; border-top: 1px solid var(--line); }
 	#inspect-selection { display: block; width: fit-content; margin: 12px 13px 0; color: var(--rust); font: 700 11px var(--mono); text-underline-offset: 3px; }
@@ -123,9 +118,6 @@ code { font-family: var(--mono); }
 }
 
 
-.intro { padding-block: clamp(36px, 6vw, 84px) clamp(24px, 3vw, 40px); }
-h1 { font-size: clamp(60px, 9vw, 137px); line-height: .86; font-weight: 520; letter-spacing: -.055em; }
-.intro-copy { align-self: end; padding-bottom: .15rem; }
 .hero-cta { display: inline-flex; align-items: center; gap: 1rem; margin: 12px 0 16px; padding: 10px 0; border-bottom: 1px solid var(--rust); text-decoration: none; color: var(--rust); font: 650 12px var(--mono); }
 .hero-cta:hover { color: var(--ink); border-color: currentColor; }
 .lab { border-color: var(--line); border-radius: 5px; box-shadow: none; }
@@ -136,7 +128,6 @@ h1 { font-size: clamp(60px, 9vw, 137px); line-height: .86; font-weight: 520; let
 pre { background: #101411; }
 .field-notes h2 { font-weight: 550; }
 .decoded dd { color: var(--ink); }
-@media (max-width: 770px) { h1 { font-size: clamp(52px, 12vw, 94px); }  }
 
 
 .install { padding: 16px 20px; border: 1px solid var(--line); border-radius: 5px; background: #151917; }
