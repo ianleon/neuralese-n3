@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Neuralese N3 is a readable shorthand for agent handoffs. Follow a fictional trace and inspect each message field by field.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+  <meta name="color-scheme" content="dark">
+  <title>Neuralese N3 — Follow the handoff</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/main.css">
+  <script type="module" src="./assets/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#trace-list">Skip to trace list</a>
+  <header class="masthead frame">
+    <a class="brand" href="#top"><img src="./mark.svg" width="35" height="35" alt=""> Neuralese<span> N3</span></a>
+    <nav aria-label="Page sections">
+      <a href="#trace">Trace</a><a href="#format">Format</a><a href="#cost">Token cost</a>
+    </nav>
+  </header>
+  <main id="top" class="frame">
+    <section class="intro" aria-labelledby="title">
+      <div class="kicker"><span></span> A TEXT PROTOCOL FOR AGENT HANDOFFS</div>
+      <h1 id="title">Every handoff<br> leaves a trace<span>.</span></h1>
+      <div class="intro-copy"><p>Compact messages for agents. A readable trail for people. See who passed work to whom, what they asked for, and where their authority stopped.</p><a class="hero-cta" href="#trace">Explore the trace <span aria-hidden="true">↓</span></a></div>
+    </section>
+    <section class="lab" id="trace" aria-labelledby="trace-heading">
+      <div class="lab-top">
+        <div><span class="index">FIG. 01</span><h2 id="trace-heading">The Lantern Workshop</h2></div>
+        <span class="badge"><span></span> FICTIONAL TRACE</span>
+      </div>
+      <div class="lab-grid">
+        <div class="map-column">
+          <div class="map-frame">
+            <div class="map-top" aria-hidden="true"><span>NETWORK MAP / 01</span><span>04 AGENTS · 04 HANDOFFS</span></div>
+            <p id="graph-note">The network map is optional. Use the agents and handoffs below to explore the trace.</p>
+            <div class="canvas-host" id="graph" aria-hidden="true"></div>
+            <div class="map-bottom" aria-hidden="true"><span><i></i> Agent <b>⟶</b> Handoff</span><span id="map-hint">SELECT A NODE OR ARROW</span></div>
+          </div>
+          <a id="inspect-selection" href="#inspector-heading" hidden>Read selected handoff ↓</a>
+          <div class="trace-list" id="trace-list" tabindex="-1">
+            
+		<h3>Explore the trace</h3>
+		<ul class="agents" aria-label="Agents"><li><a href="#event-01" data-agent="bench" title="Lead">Bench</a></li><li><a href="#event-02" data-agent="fold" title="Pattern worker">Fold</a></li><li><a href="#event-03" data-agent="gauge" title="Fit reviewer">Gauge</a></li><li><a href="#event-04" data-agent="spool" title="Materials peer">Spool</a></li></ul>
+		<ol class="events" aria-label="Handoffs in order"><li><a href="#event-01" data-event="01"><span class="event-id">01</span><span>Bench → Fold</span><code>N3 LV</code><span aria-hidden="true">↗</span></a></li><li><a href="#event-02" data-event="02"><span class="event-id">02</span><span>Fold → Gauge</span><code>N3 PC</code><span aria-hidden="true">↗</span></a></li><li><a href="#event-03" data-event="03"><span class="event-id">03</span><span>Gauge → Bench</span><code>N3 RV</code><span aria-hidden="true">↗</span></a></li><li><a href="#event-04" data-event="04"><span class="event-id">04</span><span>Spool → Bench</span><code>N3 XM</code><span aria-hidden="true">↗</span></a></li></ol>
+          </div>
+        </div>
+        <section class="inspector" aria-labelledby="inspector-heading">
+          <div class="inspector-head"><h3 id="inspector-heading">Handoff inspector</h3><span>WIRE ↔ MEANING</span></div>
+          <p id="selection-status" class="sr-only" aria-live="polite"></p>
+          <article class="handoff" id="event-01" tabindex="-1">
+		<div class="event-meta"><span>EVENT 01</span><time datetime="2042-06-07T09:10:00Z">09:10 UTC</time></div>
+		<h4>Bench → Fold</h4>
+		<p class="meta-caption">Event envelope · 2042-06-07</p>
+		<div class="wire-label"><span>RAW N3</span><span>PLAIN TEXT</span></div>
+		<pre><code>N3 LV
+a draft
+o paper lantern pattern
+d make a dry-fit template
+c keep the original pattern unchanged
+p may mark the paper copy only
+f pattern@2
+n Fold</code></pre>
+		<div class="decode-label">FIELD BY FIELD</div>
+		<dl class="decoded">
+			<div><dt><code>L</code> Route</dt><dd>Lead assignment</dd></div>
+			<div><dt><code>V</code> Evidence state</dt><dd>Verified <small>(as stated)</small></dd></div>
+			<div><dt><code>a</code> Action requested or reported</dt><dd>draft</dd></div><div><dt><code>o</code> Object or exact target</dt><dd>paper lantern pattern</dd></div><div><dt><code>d</code> Decision or outcome</dt><dd>make a dry-fit template</dd></div><div><dt><code>c</code> Constraints</dt><dd>keep the original pattern unchanged</dd></div><div><dt><code>p</code> Permission ceiling</dt><dd>may mark the paper copy only</dd></div><div><dt><code>f</code> Evidence reference and revision</dt><dd>pattern@2</dd></div><div><dt><code>n</code> Next owner</dt><dd>Fold</dd></div>
+		</dl>
+	</article><article class="handoff" id="event-02" tabindex="-1">
+		<div class="event-meta"><span>EVENT 02</span><time datetime="2042-06-07T09:14:00Z">09:14 UTC</time></div>
+		<h4>Fold → Gauge</h4>
+		<p class="meta-caption">Event envelope · 2042-06-07</p>
+		<div class="wire-label"><span>RAW N3</span><span>PLAIN TEXT</span></div>
+		<pre><code>N3 PC
+a compare
+o paper lantern seam
+d check the claimed overlap
+c do not glue or trim the template
+p may inspect the dry fit only
+f template@1
+i if the seam slips, report the gap</code></pre>
+		<div class="decode-label">FIELD BY FIELD</div>
+		<dl class="decoded">
+			<div><dt><code>P</code> Route</dt><dd>Peer coordination</dd></div>
+			<div><dt><code>C</code> Evidence state</dt><dd>Claimed <small>(as stated)</small></dd></div>
+			<div><dt><code>a</code> Action requested or reported</dt><dd>compare</dd></div><div><dt><code>o</code> Object or exact target</dt><dd>paper lantern seam</dd></div><div><dt><code>d</code> Decision or outcome</dt><dd>check the claimed overlap</dd></div><div><dt><code>c</code> Constraints</dt><dd>do not glue or trim the template</dd></div><div><dt><code>p</code> Permission ceiling</dt><dd>may inspect the dry fit only</dd></div><div><dt><code>f</code> Evidence reference and revision</dt><dd>template@1</dd></div><div><dt><code>i</code> Condition and resulting action</dt><dd>if the seam slips, report the gap</dd></div>
+		</dl>
+	</article><article class="handoff" id="event-03" tabindex="-1">
+		<div class="event-meta"><span>EVENT 03</span><time datetime="2042-06-07T09:18:00Z">09:18 UTC</time></div>
+		<h4>Gauge → Bench</h4>
+		<p class="meta-caption">Event envelope · 2042-06-07</p>
+		<div class="wire-label"><span>RAW N3</span><span>PLAIN TEXT</span></div>
+		<pre><code>N3 RV
+a report
+o paper lantern seam
+d dry fit holds at the witness marks
+c result applies to the paper copy only
+p no approval to glue
+f fit-note@1
+w Both witness marks stayed aligned.</code></pre>
+		<div class="decode-label">FIELD BY FIELD</div>
+		<dl class="decoded">
+			<div><dt><code>R</code> Route</dt><dd>Worker result to lead</dd></div>
+			<div><dt><code>V</code> Evidence state</dt><dd>Verified <small>(as stated)</small></dd></div>
+			<div><dt><code>a</code> Action requested or reported</dt><dd>report</dd></div><div><dt><code>o</code> Object or exact target</dt><dd>paper lantern seam</dd></div><div><dt><code>d</code> Decision or outcome</dt><dd>dry fit holds at the witness marks</dd></div><div><dt><code>c</code> Constraints</dt><dd>result applies to the paper copy only</dd></div><div><dt><code>p</code> Permission ceiling</dt><dd>no approval to glue</dd></div><div><dt><code>f</code> Evidence reference and revision</dt><dd>fit-note@1</dd></div><div><dt><code>w</code> Rationale</dt><dd>Both witness marks stayed aligned.</dd></div>
+		</dl>
+	</article><article class="handoff" id="event-04" tabindex="-1">
+		<div class="event-meta"><span>EVENT 04</span><time datetime="2042-06-07T09:21:00Z">09:21 UTC</time></div>
+		<h4>Spool → Bench</h4>
+		<p class="meta-caption">Event envelope · 2042-06-07</p>
+		<div class="wire-label"><span>RAW N3</span><span>PLAIN TEXT</span></div>
+		<pre><code>N3 XM
+a pause
+o lantern hanging loop
+d request the missing cord rating
+c keep the lantern on the bench
+p may ask the lead only
+i resume only when the rating is confirmed
+x Bench to supply the rating
+n Bench</code></pre>
+		<div class="decode-label">FIELD BY FIELD</div>
+		<dl class="decoded">
+			<div><dt><code>X</code> Route</dt><dd>Worker escalation to lead</dd></div>
+			<div><dt><code>M</code> Evidence state</dt><dd>Missing <small>(as stated)</small></dd></div>
+			<div><dt><code>a</code> Action requested or reported</dt><dd>pause</dd></div><div><dt><code>o</code> Object or exact target</dt><dd>lantern hanging loop</dd></div><div><dt><code>d</code> Decision or outcome</dt><dd>request the missing cord rating</dd></div><div><dt><code>c</code> Constraints</dt><dd>keep the lantern on the bench</dd></div><div><dt><code>p</code> Permission ceiling</dt><dd>may ask the lead only</dd></div><div><dt><code>i</code> Condition and resulting action</dt><dd>resume only when the rating is confirmed</dd></div><div><dt><code>x</code> Escalation and owner</dt><dd>Bench to supply the rating</dd></div><div><dt><code>n</code> Next owner</dt><dd>Bench</dd></div>
+		</dl>
+	</article>
+        </section>
+      </div>
+    </section>
+    <section class="field-notes" id="format" aria-labelledby="format-heading">
+      <div class="section-tag">01 / READING N3</div>
+      <div>
+        <h2 id="format-heading">Two layers.<br> Different jobs.</h2>
+        <div class="note-grid">
+          <article><h3>The event envelope</h3><p>The sender, receiver, and timestamp belong to the event envelope. They are not in the raw N3 text. The map joins each parsed payload to its envelope so the direction and timing are explicit.</p></article>
+          <article><h3>The wire payload</h3><p>The two letters after <code>N3</code> give the route and the stated evidence state. Required fields record action, target, outcome, constraints and the permission ceiling. Optional fields, when present, keep their exact values.</p></article>
+        </div>
+        <details class="rejection"><summary>See a rejected workshop payload</summary>
+			<pre><code>N3 LV
+a draft
+o paper lantern pattern
+d make a dry-fit template
+c keep the original pattern unchanged</code></pre>
+			<p><strong>Rejected.</strong> Missing required field p. The parser does not infer a permission ceiling. Ask for the original Agent English.</p></details>
+      </div>
+    </section>
+    <section class="field-notes" id="cost" aria-labelledby="cost-heading">
+      <div class="section-tag">02 / TOKEN ECONOMICS</div>
+      <div><h2 id="cost-heading">Less repetition.<br> More to measure.</h2>
+        <p>A shared field order and short tags can replace repeated prose across handoffs. The model’s tokenizer, the number of times you reuse the format, the guide you include in context, and clarification or fallback retries all affect the total. Measure end to end on the model and workflow you use. This trace measures no token savings.</p>
+      </div>
+    </section>
+    <section class="field-notes" aria-labelledby="audit-heading">
+      <div class="section-tag">03 / AUDIT &amp; CONTROL</div>
+      <div><h2 id="audit-heading">Visible is not authorized.</h2>
+        <p>The graph is a view of the supplied trace, not a complete audit log. Retain the original Agent English and its version for authorized participants. Use N3 only after the receiver confirms support. For unsupported or mismatched input, pause and request or resend the original once.</p>
+        <p>A handoff can narrow permission, never grant it. Verify authority and evidence independently and keep existing approval, review, and logging controls. This demo loads only a made-up workshop, with no live logs, tracking, or service connections.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="frame footer"><span>NEURALESE N3 / WORKSHOP STUDY</span><a href="#top">BACK TO TOP ↑</a></footer>
+</body>
+</html>
