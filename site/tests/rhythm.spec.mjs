@@ -14,7 +14,7 @@ async function readRhythm(page) {
 	return page.evaluate(() => {
 		const label = (element) => element.id || element.textContent.trim().slice(0, 44);
 		const visible = (element) => element.getBoundingClientRect().height > 0;
-		const phaseError = (y) => Math.abs(y - 22 * Math.round(y / 22));
+		const phaseError = (y) => Math.abs(y - 30 * Math.round(y / 30));
 		const probe = () => {
 			const marker = document.createElement('span');
 			marker.style.cssText = 'display:inline-block;vertical-align:baseline;width:0;height:0;padding:0;border:0';
@@ -25,7 +25,7 @@ async function readRhythm(page) {
 		// top against a separate marker once per font, then read every rendered
 		// text fragment without inserting anything into the measured prose.
 		const sample = document.createElement('span');
-		sample.style.cssText = 'position:absolute;top:0;left:0;visibility:hidden;white-space:nowrap;line-height:88px';
+		sample.style.cssText = 'position:absolute;top:0;left:0;visibility:hidden;white-space:nowrap;line-height:90px';
 		const text = document.createTextNode('Ag');
 		const marker = probe();
 		sample.append(marker, text);
@@ -160,9 +160,9 @@ async function openDisclosure(page, selector, keyboard = false) {
 	const summary = page.locator(selector);
 	const before = await disclosureGeometry(summary);
 	expect(before).toMatchObject({
-		gap: 11, slot: 22, center: 11, direction: 'polygon(0px 0px, 100% 50%, 0px 100%)',
+		gap: 15, slot: 30, center: 15, direction: 'polygon(0px 0px, 100% 50%, 0px 100%)',
 	});
-	expect(before.height % 22).toBe(0);
+	expect(before.height % 30).toBe(0);
 	if (keyboard) {
 		await summary.focus();
 		await summary.press('Space');
@@ -217,8 +217,8 @@ for (const viewport of viewports) {
 			await page.evaluate(() => { document.documentElement.style.fontSize = '150%'; });
 			await verifyRhythm(page, 'expanded at 150% text');
 			const wrapped = await disclosureGeometry(page.locator('.figures-method summary'));
-			expect(wrapped.label[2]).toBeGreaterThan(22);
-			expect(wrapped).toMatchObject({ gap: 11, slot: 22, center: 11 });
+			expect(wrapped.label[2]).toBeGreaterThan(30);
+			expect(wrapped).toMatchObject({ gap: 15, slot: 30, center: 15 });
 		}
 	});
 }

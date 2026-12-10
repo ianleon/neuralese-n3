@@ -13,11 +13,11 @@ test('centers on the baseline schedule and rebases height-only motion at its vis
 	const hero = {
 		style: { setProperty: (key, value) => style.set(key, value) },
 		dataset: {},
-		getBoundingClientRect: () => ({ top: 88 }),
+		getBoundingClientRect: () => ({ top: 90 }),
 	};
 	const content = {
-		offsetTop: 132,
-		getBoundingClientRect: () => ({ height: 484, top: 88 + content.offsetTop + offset }),
+		offsetTop: 180,
+		getBoundingClientRect: () => ({ height: 450, top: 90 + content.offsetTop + offset }),
 		animate(keyframes, options) {
 			starts++;
 			from = parseFloat(keyframes[0].translate.slice(2));
@@ -35,54 +35,54 @@ test('centers on the baseline schedule and rebases height-only motion at its vis
 	});
 	const layout = centerHero(hero, content);
 	layout();
-	assert.deepEqual([...style], [['--hero-content-size', '484px']]);
+	assert.deepEqual([...style], [['--hero-content-size', '450px']]);
 	assert.equal(hero.dataset.centered, '');
 	assert.equal(starts, 0);
 
 	viewport.innerHeight = 844;
-	content.offsetTop += 22;
+	content.offsetTop += 30;
 	layout();
-	assert.equal(from, -22);
+	assert.equal(from, -30);
 	assert.equal(starts, 1);
 	layout();
 	assert.equal(cancels, 0);
 
 	offset = -9;
 	viewport.innerHeight = 880;
-	content.offsetTop += 22;
+	content.offsetTop += 30;
 	layout();
-	assert.equal(from, -31);
+	assert.equal(from, -39);
 	assert.equal(starts, 2);
 
 	viewport.innerHeight = 844;
-	content.offsetTop -= 22;
-	offset = -22;
+	content.offsetTop -= 30;
+	offset = -30;
 	layout();
 	assert.equal(starts, 2);
 
-	content.offsetTop -= 22;
+	content.offsetTop -= 30;
 	layout();
 	assert.equal(starts, 2);
 
 	viewport.innerHeight = 880;
-	content.offsetTop += 22;
+	content.offsetTop += 30;
 	layout();
 	assert.equal(starts, 3);
 	viewport.innerWidth = 1230;
-	content.offsetTop += 22;
+	content.offsetTop += 30;
 	layout();
 	assert.equal(starts, 3);
 	assert.equal(offset, 0);
 
 	viewport.innerHeight = 960;
-	content.offsetTop += 44;
+	content.offsetTop += 60;
 	layout();
 	assert.equal(starts, 4);
 	preference.matches = true;
 	preference.dispatchEvent(new Event('change'));
 	assert.equal(offset, 0);
 	viewport.innerHeight = 670;
-	content.offsetTop -= 132;
+	content.offsetTop -= 180;
 	layout();
 	assert.equal(starts, 4);
 });

@@ -19,7 +19,8 @@ supply a new JSON profile.
 
 ## Profile
 
-Use [the N3 profile](n3.json) as a starting point. Omit unused check groups.
+Use [the N3 profile](n3.json) as an example of a 30px grid with phase 0.
+Omit unused check groups.
 
 | Key | What to supply |
 | --- | --- |

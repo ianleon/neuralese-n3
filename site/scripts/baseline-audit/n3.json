@@ -1,15 +1,19 @@
 {
-  "pitch": 22,
+  "pitch": 30,
   "phase": 0,
   "tolerance": 0.5,
   "viewports": [
-    { "width": 1440, "height": 1120 },
-    { "width": 390, "height": 844 }
+    { "width": 1440, "height": 810 },
+    { "width": 1306, "height": 1310 },
+    { "width": 390, "height": 844 },
+    { "width": 320, "height": 760 }
   ],
   "text": {
     "Hero title": "#title",
-    "Hero introduction": ".intro-copy > p",
+    "Hero introduction": ".intro-copy",
     "Install heading": "#install-heading",
+    "Setup heading": "#setup-heading",
+    "Setup instructions": ".setup .notes-body > p",
     "Why N3 body": "[aria-labelledby='why-heading'] p",
     "Lab heading": "#trace-heading",
     "List heading": "#trace .trace-list h3",
@@ -26,13 +30,18 @@
   "boxes": {
     "Masthead": { "selector": ".masthead", "checks": ["top", "height"] },
     "Hero": { "selector": ".hero", "checks": ["top", "height"] },
+    "Install command": { "selector": ".command pre", "checks": ["top", "height"] },
+    "Copy": { "selector": "#copy-install", "checks": ["top", "height"] },
+    "Setup": { "selector": "#setup", "checks": ["top", "height"] },
     "Lab header": { "selector": ".lab-top", "checks": ["top", "height"] },
-    "Inspector header": { "selector": ".inspector-head", "checks": ["top", "height"] }
+    "Inspector header": { "selector": ".inspector-head", "checks": ["top", "height"] },
+    "Network map": { "selector": ".map-frame", "checks": ["top", "height"] }
   },
   "dividers": {
     "Masthead divider": { "selector": ".masthead", "edge": "bottom", "paint": "border-or-inset" },
     "Hero divider": { "selector": ".hero", "edge": "bottom", "paint": "border-or-inset" },
     "Lab header divider": { "selector": ".lab-top", "edge": "bottom", "paint": "border-or-inset" },
-    "Inspector header divider": { "selector": ".inspector-head", "edge": "bottom", "paint": "border-or-inset" }
+    "Inspector header divider": { "selector": ".inspector-head", "edge": "bottom", "paint": "border-or-inset" },
+    "Map footer divider": { "selector": ".map-bottom", "edge": "top", "paint": "border-or-inset" }
   }
 }

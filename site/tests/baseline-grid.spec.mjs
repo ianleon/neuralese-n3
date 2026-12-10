@@ -30,13 +30,25 @@ function expectFullGuide({ guideTop, guideHeight, guideWidth, pageHeight, pageWi
 	expect(guideWidth).toBe(pageWidth);
 }
 
+async function guideColumn(page, height) {
+	const png = await page.screenshot({ scale: 'css', clip: { x: 0, y: 0, width: 1, height } });
+	return page.evaluate(async (base64) => {
+		const bitmap = await createImageBitmap(new Blob([Uint8Array.fromBase64(base64)], { type: 'image/png' }));
+		const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+		const context = canvas.getContext('2d');
+		context.drawImage(bitmap, 0, 0);
+		const { data } = context.getImageData(0, 0, bitmap.width, bitmap.height);
+		return Array.from({ length: bitmap.height }, (_, y) => data[y * 4]);
+	}, png.toString('base64'));
+}
+
 async function capture(page, name) {
 	if (process.env.N3_SCREENSHOTS) await page.screenshot({ path: resolve(process.env.N3_SCREENSHOTS, name) });
 }
 
 for (const { width, height, inset, labInset } of [
-	{ width: 1440, height: 900, inset: 88, labInset: 22 },
-	{ width: 390, height: 844, inset: 66, labInset: 22 },
+	{ width: 1440, height: 900, inset: 90, labInset: 30 },
+	{ width: 390, height: 844, inset: 60, labInset: 30 },
 ]) {
 	test.describe(`${width}px viewport`, () => {
 		test.use({ viewport: { width, height }, isMobile: width === 390, hasTouch: width === 390 });
@@ -49,6 +61,7 @@ for (const { width, height, inset, labInset } of [
 			expect(normal.enabled).toBe(false);
 			expect(normal.gradient).toBe('none');
 			await capture(page, `editorial-${width}-hero.png`);
+			const unpainted = await guideColumn(page, height);
 
 			await page.goto('./?grid=0');
 			expect((await geometry(page)).gradient).toBe('none');
@@ -57,28 +70,37 @@ for (const { width, height, inset, labInset } of [
 			await expect(graph).toBeVisible();
 			const guided = await geometry(page);
 			expect(guided.enabled).toBe(true);
-			expect(guided.gradient.replaceAll('rgba(0, 0, 0, 0)', 'transparent')).toMatch(/^repeating-linear-gradient\(rgba\(255, 48, 48, 0\.\d+\) 0px, rgba\(255, 48, 48, 0\.\d+\) 1px, transparent 1px, transparent 22px\)$/);
+			expect(guided.gradient.replaceAll('rgba(0, 0, 0, 0)', 'transparent')).toMatch(/^repeating-linear-gradient\(rgba\(255, 48, 48, 0\.\d+\) 0px, rgba\(255, 48, 48, 0\.\d+\) 1px, transparent 1px, transparent 30px\)$/);
 			expect(guided.pointerEvents).toBe('none');
 			expect(guided.pageWidth).toBe(width);
 			expect(guided.pageHeight).toBe(normal.pageHeight);
 			expect(guided.assets).toEqual(normal.assets);
 			expectFullGuide(guided);
+			const painted = await guideColumn(page, height);
+			const redRows = painted.flatMap((red, y) => red > unpainted[y] ? [y] : []);
+			expect(redRows).toEqual(Array.from({ length: Math.ceil(height / 30) }, (_, row) => row * 30));
 
-			for (const selector of ['.field-notes', '.figures', '.footer']) {
+			for (const selector of ['.field-notes:not(.setup)', '.figures', '.footer']) {
 				for (const block of await page.locator(selector).all()) {
 					await expect(block).toHaveCSS('padding-top', `${inset}px`);
 					await expect(block).toHaveCSS('padding-bottom', `${inset}px`);
 				}
 			}
+			await expect(page.locator('.setup')).toHaveCSS('padding-block', '60px');
 			await expect(page.locator('.lab-top')).toHaveCSS('padding-top', `${labInset}px`);
-			await expect(page.locator('#format p').first()).toHaveCSS('line-height', '22px');
+			await expect(page.locator('#format p').first()).toHaveCSS('line-height', '30px');
 
 			await expect(page.getByRole('heading', { level: 1 })).toBeInViewport({ ratio: 1 });
 			await expect(page.locator('#install-command')).toBeInViewport({ ratio: 1 });
 			await capture(page, `editorial-${width}-guide.png`);
-			await expect(page.getByRole('button', { name: 'Copy command' })).toBeInViewport({ ratio: 1 });
-			await page.getByRole('button', { name: 'Copy command' }).click();
+			await expect(page.getByRole('button', { name: 'Copy', exact: true })).toBeInViewport({ ratio: 1 });
+			await page.getByRole('button', { name: 'Copy', exact: true }).click();
 			await expect(page.locator('#copy-status')).toHaveText(/Command (copied|selected)\./);
+
+			await page.locator('.manual-install summary').click();
+			await expect(page.getByRole('link', { name: 'Download the skill ZIP' })).toBeVisible();
+			await page.locator('#setup').evaluate((element) => element.scrollIntoView());
+			await capture(page, `editorial-${width}-setup.png`);
 
 			await page.goto('./?grid=1#trace');
 			await expect(graph).toBeVisible();

@@ -55,9 +55,9 @@ async function inspectLayout(page) {
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('NEURALESE N3');
 	await expect(page.locator('#title')).toHaveCSS('font-weight', '520');
 	await expect(page.locator('#title span')).toHaveCSS('color', 'rgb(255, 156, 85)');
-	await expect(page.getByText('A structured language for agents. A readable trail for people.')).toBeVisible();
+	await expect(page.getByText('Structured handoffs for agents, decoded for people.')).toBeVisible();
 	await expect(page.locator('#install-command')).toBeInViewport({ ratio: 1 });
-	await expect(page.getByRole('button', { name: 'Copy command' })).toBeInViewport({ ratio: 1 });
+	await expect(page.getByRole('button', { name: 'Copy', exact: true })).toBeInViewport({ ratio: 1 });
 }
 
 async function capture(page, name) {

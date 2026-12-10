@@ -11,13 +11,20 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
 		test('keeps the project install in view and explains what event 04 shows', async ({ page }) => {
 			await page.goto('./');
 			const install = page.getByRole('region', { name: 'Install for Codex' });
-			await expect(install.getByText(/from your Git project/)).toBeInViewport({ ratio: 1 });
+			await expect(install.getByText(/from your Git project/)).toHaveCount(0);
+			const setup = page.getByRole('region', { name: 'Setup details' });
+			await expect(setup).toContainText('gh auth login');
+			await expect(setup).toContainText('$neuralese-n3');
 			const command = install.locator('#install-command');
 			await expect(command).toHaveText(installCommand);
 			await expect(command).toBeInViewport({ ratio: 1 });
 			expect(await command.locator('.command-option').evaluate((option) => option.getClientRects().length)).toBe(1);
-			await expect(install.getByRole('button', { name: 'Copy command' })).toBeInViewport({ ratio: 1 });
-			await expect(page.locator('.intro-copy')).toContainText('People can inspect the same messages with a decoder.');
+			await expect(install.getByRole('button', { name: 'Copy', exact: true })).toBeInViewport({ ratio: 1 });
+			await expect(page.locator('#title')).toHaveText('NEURALESE N3');
+			await expect(page.locator('.intro-copy')).toHaveText('Structured handoffs for agents, decoded for people.');
+			await setup.getByRole('link', { name: 'install command' }).click();
+			await expect(page).toHaveURL(/#install$/);
+			await expect(command).toBeInViewport({ ratio: 1 });
 			await expect(page.locator('main')).not.toContainText('Moth build');
 			await expect(page.getByRole('region', { name: 'Why N3?' })).toContainText('the cord rating is missing');
 			await page.locator('[data-event="04"]').click();

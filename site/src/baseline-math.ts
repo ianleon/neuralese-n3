@@ -1,4 +1,4 @@
-export const TRACK = 22;
+export const TRACK = 30;
 
 /** Match the browser's layout precision without rounding down real content. */
 function nextTrack(value: number) {

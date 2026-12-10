@@ -5,14 +5,15 @@ The installable Codex skill lives in `skills/neuralese-n3/`. Treat its
 the Pages demo in its own directory.
 
 - `skills/neuralese-n3/` holds the wire spec and Codex invocation metadata.
-- `site/index.html` and `site/src/hero.css` lay out the landing hero.
+- `site/index.html` and `site/src/hero.css` lay out the landing hero. The setup
+  details live in the first editorial section below it.
 - `site/hero.svg` is the static fallback. `site/src/hero-motion.ts` starts and pauses the optional Three.js scene in `site/src/hero/`. The scene uses the fictional orbit and symbol paths in `orbits.ts`.
 - `site/src/n3.ts` validates the wire and joins it to a separate event envelope.
 - `site/src/trace.ts` contains only fictional examples.
 - `site/scripts/` renders native HTML and bundles local browser assets.
 - `site/src/main.ts` coordinates list and inspector selection.
 - `site/src/baseline-layout.ts` calibrates the CSS rhythm using in-flow baseline probes. After calibration, `site/src/hero-center.ts` measures the text block for the hero grid and animates height-only row changes.
-- `site/src/main.css` defines the 22px structural grid and the nested `data-face` paint layer for controls and code wells.
+- `site/src/main.css` defines the 30px structural grid and the nested `data-face` paint layer for controls and code wells.
 - `site/src/copy-command.ts` handles install command copying and manual selection.
 - `site/scripts/figures.mjs` counts bytes in the fictional figures comparison.
 - `site/src/figures-reveal.ts` enables the optional once-visible figures animation.

@@ -2,7 +2,7 @@
 	--fig-number-size: clamp(3rem, 6.2vw, 6rem);
 	scroll-margin-top: var(--section-inset);
 }
-.figures-header { margin-block-end: 22px; }
+.figures-header { margin-block-end: var(--track); }
 .figures-lede {
 	grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
 	column-gap: 32px;
@@ -10,11 +10,11 @@
 .figures h2 {
 	font-size: clamp(2.375rem, 6vw, 5.5rem);
 	font-weight: 550;
-	line-height: 88px;
+	line-height: calc(3 * var(--track));
 	line-height: round(up, 1.15em, var(--track));
 	letter-spacing: -.06em;
 }
-.figures p { line-height: round(up, max(22px, 1.15em), var(--track)); max-width: 46ch; color: var(--muted); }
+.figures p { line-height: round(up, 1.15em, var(--track)); max-width: 46ch; color: var(--muted); }
 .figures-grid {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.45fr);
@@ -25,11 +25,11 @@
 	grid-row: span 3;
 	min-width: 0;
 	box-shadow: inset 0 1px var(--line), inset 0 -1px var(--line);
-	padding: 22px 22px 44px 0;
+	padding: var(--track) var(--track) calc(2 * var(--track)) 0;
 }
 .figures-stat + .figures-stat {
 	box-shadow: inset 1px 0 var(--line), inset 0 1px var(--line), inset 0 -1px var(--line);
-	padding-inline-start: 22px;
+	padding-inline-start: var(--track);
 }
 .figures-stat h3 {
 	display: grid;
@@ -37,14 +37,14 @@
 	grid-row: span 2;
 	align-items: start;
 	font-size: 1.0625rem;
-	line-height: round(up, max(22px, 1.15em), var(--track));
+	line-height: round(up, 1.15em, var(--track));
 	font-weight: var(--semibold);
 }
 .figures-stat p { align-self: start; }
 .figures-number {
 	font-size: var(--fig-number-size);
 	font-weight: 530;
-	line-height: 88px;
+	line-height: calc(3 * var(--track));
 	line-height: round(up, 1em, var(--track));
 	letter-spacing: -.085em;
 	font-variant-numeric: lining-nums tabular-nums;
@@ -57,7 +57,7 @@
 	letter-spacing: -.025em;
 }
 .figures-pair span:last-child { font-size: .53em; }
-.figures-method { margin-block-start: 22px; }
+.figures-method { margin-block-start: var(--track); }
 .figures-method summary {
 	width: fit-content;
 	color: var(--accent);
@@ -67,7 +67,7 @@
 .figures-examples {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 22px 16px;
+	gap: var(--track) 16px;
 	align-items: start;
 }
 .figures-examples dt {
@@ -81,7 +81,7 @@
 	.figures { --fig-number-size: clamp(3.75rem, 11vw, 5rem); }
 	.figures-lede { display: contents; }
 	.figures-grid, .figures-examples { grid-template-columns: minmax(0, 1fr); }
-	.figures-stat { padding-block-end: 22px; }
+	.figures-stat { padding-block-end: var(--track); }
 	.figures-stat + .figures-stat { box-shadow: inset 0 -1px var(--line); padding-inline-start: 0; }
 }
 @media (prefers-reduced-motion: no-preference) {

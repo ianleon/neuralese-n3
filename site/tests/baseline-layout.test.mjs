@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { startBaselineLayout } from '../src/baseline-layout.ts';
 
-function mockElement({ top = 0, height = 22, baseline = 17, hidden = false, display = 'block', peers = [] } = {}) {
+function mockElement({ top = 0, height = 30, baseline = 23, hidden = false, display = 'block', peers = [] } = {}) {
 	const padding = new Map();
 	return {
 		display, padding,
@@ -59,9 +59,9 @@ function mockBrowser(t) {
 
 test('calibrates native rows and stacked peers, ignores hidden content, and batches refreshes', async (t) => {
 	const browser = mockBrowser(t);
-	const solo = mockElement({ top: 22, baseline: 37 });
-	const shared = mockElement({ top: 44, height: 45, peers: [mockElement({ baseline: 76 })] });
-	const stacked = mockElement({ display: 'contents', peers: [mockElement(), mockElement({ top: 66, baseline: 88 })] });
+	const solo = mockElement({ top: 30, baseline: 50 });
+	const shared = mockElement({ top: 60, height: 61, peers: [mockElement({ baseline: 102 })] });
+	const stacked = mockElement({ display: 'contents', peers: [mockElement(), mockElement({ top: 90, baseline: 120 })] });
 	const hidden = mockElement({ hidden: true });
 	const motion = {};
 	const root = {
@@ -74,9 +74,9 @@ test('calibrates native rows and stacked peers, ignores hidden content, and batc
 	let layouts = 0;
 	const schedule = startBaselineLayout(root, () => { layouts++; });
 	assert.equal(layouts, 1);
-	assert.deepEqual(padding(solo), ['7px', '15px']);
-	assert.deepEqual(padding(shared), ['12px', '9px']);
-	assert.deepEqual(padding(stacked.querySelectorAll()[0]), ['5px', '17px']);
+	assert.deepEqual(padding(solo), ['10px', '20px']);
+	assert.deepEqual(padding(shared), ['18px', '11px']);
+	assert.deepEqual(padding(stacked.querySelectorAll()[0]), ['7px', '23px']);
 	assert.deepEqual(padding(stacked.querySelectorAll()[1]), ['0px', '0px']);
 	assert.deepEqual(padding(hidden), ['0px', '0px']);
 	assert.equal(browser.probeCount(), 5);

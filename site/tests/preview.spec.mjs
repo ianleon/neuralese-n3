@@ -11,7 +11,7 @@ async function expectInstallAboveFold(page) {
 	await expect(page.getByRole('heading', { name: 'Install for Codex' })).toBeInViewport({ ratio: 1 });
 	await expect(page.locator('#install-command')).toHaveText(installCommand);
 	await expect(page.locator('#install-command')).toBeInViewport({ ratio: 1 });
-	await expect(page.getByRole('button', { name: 'Copy command' })).toBeInViewport({ ratio: 1 });
+	await expect(page.getByRole('button', { name: 'Copy', exact: true })).toBeInViewport({ ratio: 1 });
 }
 
 async function expectManualInstall(page) {
@@ -57,7 +57,7 @@ test('desktop canvas and native list stay in sync with only local requests', asy
 	await expectInstallAboveFold(page);
 	await saveScreenshot(page, 'desktop.png');
 	await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-	await page.getByRole('button', { name: 'Copy command' }).click();
+	await page.getByRole('button', { name: 'Copy', exact: true }).click();
 	await expect(page.locator('#copy-status')).toHaveText('Command copied.');
 	expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(installCommand);
 	await expectManualInstall(page);
@@ -107,7 +107,7 @@ test.describe('small touch viewport', () => {
 		await expectInstallAboveFold(page);
 		await saveScreenshot(page, 'mobile.png');
 		await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-		await page.getByRole('button', { name: 'Copy command' }).tap();
+		await page.getByRole('button', { name: 'Copy', exact: true }).tap();
 		await expect(page.locator('#copy-status')).toHaveText('Command copied.');
 		expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(installCommand);
 		await page.evaluate(() => {
@@ -115,7 +115,7 @@ test.describe('small touch viewport', () => {
 				value: { writeText: () => Promise.reject(new Error('Denied for this test')) },
 			});
 		});
-		await page.getByRole('button', { name: 'Copy command' }).tap();
+		await page.getByRole('button', { name: 'Copy', exact: true }).tap();
 		await expect(page.locator('#copy-status')).toHaveText('Command selected. Copy it manually.');
 		expect(await page.evaluate(() => getSelection().toString())).toBe(installCommand);
 		await expectManualInstall(page);

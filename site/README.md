@@ -22,8 +22,8 @@ npm run preview
 
 Open `http://127.0.0.1:4173/`. The output is `dist/`, with relative assets
 that also work under a repository subpath. Add `?grid=1` to the page URL to show
-a red 22 CSS pixel baseline guide. Remove the query to hide the guide.
-The grid has a fixed 22 CSS pixel step from document y = 0, including at
+a red 30 CSS pixel baseline guide. Remove the query to hide the guide.
+The grid has a fixed 30 CSS pixel step from document y = 0, including at
 larger text sizes. CSS Grid shares first baselines across paired text.
 `data-rhythm` marks a text block or a shared row, `data-line` marks the peers
 inside a shared row, and `data-box` marks structural boxes for the browser
@@ -33,19 +33,19 @@ run in either renderer's animation loop. Canvas lettering, pointer-following
 graph tooltips, and decorative artwork are not tied to document baselines.
 
 Use `data-face` for a painted surface inside a calibrated row, such as a
-button, selection highlight, or code well. At default hero type the face
-ends 8.25px before the row ends. This compensates for extra space below the
-letters. The bias scales with font size and reverses when a taller line moves
-the ink toward the lower half of the row. Neither the baseline nor the row
-height, click area, or focus ring moves. Half tracks set the horizontal inset
-and quarter tracks set small icon gaps. Structural rules such as the
+button, selection highlight, or code well. The surface is trimmed independently of its
+structural row to balance visible space above and below the text. Neither the
+baseline nor the row height, click area, or focus ring moves. The install
+actions use a 60px minimum row, and a wrapped command adds 30px per line.
+Track fractions set optical insets and icon gaps. Structural rules such as the
 inspector and map dividers still run to the full track boundary.
 
-The hero section rounds the viewport height up to the next 22px track,
+The hero section rounds the viewport height up to the next 30px track,
 independently of the masthead. On a height-only resize, the text briefly
 glides between guide lines, then lands on the grid. Reduced motion skips
-the glide. Opening the manual install disclosure can grow the hero by
-whole tracks without moving keyboard focus.
+the glide. The setup details below the hero include the CLI prerequisite, first-use
+prompt and manual ZIP. Expanding the manual instructions grows that section
+by whole tracks without resizing the hero or moving keyboard focus.
 
 The list and message cards are
 native HTML and render without JavaScript. With JavaScript, choosing an agent

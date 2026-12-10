@@ -24,7 +24,7 @@ export function readInk(selector) {
 			left = Math.min(left, fragment.left - metrics.actualBoundingBoxLeft - origin.left);
 			right = Math.max(right, fragment.left + metrics.actualBoundingBoxRight - origin.left);
 			const baseline = fragment.top + metrics.fontBoundingBoxAscent;
-			const track = Math.round((baseline + scrollY) / 22);
+			const track = Math.round((baseline + scrollY) / 30);
 			const edges = lines.get(track) ?? [Infinity, -Infinity];
 			edges[0] = Math.min(edges[0], baseline - metrics.actualBoundingBoxAscent - origin.top);
 			edges[1] = Math.max(edges[1], baseline + metrics.actualBoundingBoxDescent - origin.top);
