@@ -1,9 +1,12 @@
 import './main.css';
 import './figures.css';
+import { startBaselineLayout } from './baseline-layout.ts';
 import { controlHeroMotion } from './hero-motion.ts';
 import { revealFigures } from './figures-reveal.ts';
 import { copyCommand } from './copy-command.ts';
 import { agentName, eventTitle, firstHandoff, handoffs, type Selection } from './trace.ts';
+
+const refreshRhythm = startBaselineLayout(document.documentElement);
 
 controlHeroMotion(
 	document.querySelector<HTMLElement>('.hero')!,
@@ -34,6 +37,7 @@ function select(next: Selection, focus = false) {
 	const selectedAgent = next.agentId && agentName(next.agentId);
 	status.textContent = `${selectedAgent ? `${selectedAgent} selected. ` : ''}Showing event ${next.eventId}, ${eventTitle(handoff.envelope)}.`;
 	updateGraph?.(next);
+	refreshRhythm();
 	if (focus) card.focus();
 }
 
@@ -83,6 +87,7 @@ async function mountGraph() {
 		host.hidden = true;
 		note.textContent = 'The network map could not load. The trace list and handoff inspector still work.';
 	}
+	refreshRhythm();
 }
 
 
@@ -90,8 +95,10 @@ const installCommand = document.querySelector<HTMLElement>('#install-command')!;
 const copyButton = document.querySelector<HTMLButtonElement>('#copy-install')!;
 const copyStatus = document.querySelector<HTMLElement>('#copy-status')!;
 copyButton.hidden = false;
+refreshRhythm();
 copyButton.addEventListener('click', async () => {
 	copyStatus.textContent = await copyCommand(installCommand.textContent!, navigator.clipboard, selectInstallCommand);
+	refreshRhythm();
 });
 
 function selectInstallCommand() {

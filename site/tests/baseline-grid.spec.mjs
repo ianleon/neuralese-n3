@@ -4,6 +4,7 @@ import { expect, test } from '@playwright/test';
 test.use({ reducedMotion: 'reduce' });
 
 async function geometry(page) {
+	await expect(page.locator('html')).toHaveAttribute('data-rhythm-ready', '');
 	return page.evaluate(() => {
 		const root = document.documentElement;
 		const guide = getComputedStyle(document.body, '::after');
@@ -34,8 +35,8 @@ async function capture(page, name) {
 }
 
 for (const { width, height, inset, heroInset, labInset } of [
-	{ width: 1440, height: 900, inset: 88, heroInset: 88, labInset: 33 },
-	{ width: 390, height: 844, inset: 55, heroInset: 33, labInset: 22 },
+	{ width: 1440, height: 900, inset: 88, heroInset: 88, labInset: 22 },
+	{ width: 390, height: 844, inset: 66, heroInset: 22, labInset: 22 },
 ]) {
 	test.describe(`${width}px viewport`, () => {
 		test.use({ viewport: { width, height }, isMobile: width === 390, hasTouch: width === 390 });

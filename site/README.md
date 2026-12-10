@@ -23,6 +23,15 @@ npm run preview
 Open `http://127.0.0.1:4173/`. The output is `dist/`, with relative assets
 that also work under a repository subpath. Add `?grid=1` to the page URL to show
 a red 22 CSS pixel baseline guide. Remove the query to hide the guide.
+The grid has a fixed 22 CSS pixel step from document y = 0, including at
+larger text sizes. CSS Grid shares first baselines across paired text.
+`data-rhythm` marks a text block or a shared row, `data-line` marks the peers
+inside a shared row, and `data-box` marks structural boxes for the browser
+audit. The baseline adapter measures natural font metrics, adds in-flow
+padding, and recalibrates after font, size, and content changes. It does not
+run in either renderer's animation loop. Canvas lettering, pointer-following
+graph tooltips, and decorative artwork are not tied to document baselines.
+
 The list and message cards are
 native HTML and render without JavaScript. With JavaScript, choosing an agent
 opens its first outgoing handoff, or its first incoming one if it has no
