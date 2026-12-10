@@ -40,7 +40,7 @@
 
 .hero-content {
 	align-self: center;
-	padding-block: clamp(48px, 9svh, 112px) 34px;
+	padding-block: var(--section-inset) calc(6 * var(--editorial-step));
 }
 
 .intro h1 {
@@ -108,10 +108,13 @@
 			linear-gradient(180deg, var(--paper) 17%, #070a12cf 31%, #070a125e 54%, transparent 78%, #070a1299),
 			linear-gradient(90deg, #070a12b3, #070a120d 91%);
 	}
-	.hero-content { padding-block: clamp(23px, 3.3svh, 43px) 16px; align-self: start; }
-	.intro h1 { font-size: clamp(42px, 10.7vw, 80px); }
+	.hero-content {
+		padding-block: clamp(calc(3 * var(--editorial-step)), calc(100svh - 825px), var(--section-inset)) var(--line-prose);
+		align-self: start;
+	}
+	.intro h1 { font-size: clamp(42px, 10.7vw, 80px); margin-top: var(--editorial-step); }
 	.intro-copy { margin-top: 18px; }
-	.install { margin-top: 24px; }
+	.install { margin-top: var(--line-prose); }
 }
 
 @media (max-width: 470px) {

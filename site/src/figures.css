@@ -2,7 +2,6 @@
 	--fig-number-size: clamp(3.75rem, 10vw, 9rem);
 	--fig-number-line: round(up, var(--fig-number-size), var(--baseline));
 	color: var(--ink);
-	margin-block-start: var(--section-space);
 	scroll-margin-top: var(--section-inset);
 }
 
@@ -43,12 +42,12 @@
 	min-width: 0;
 	border-top: 1px solid var(--line);
 	border-bottom: 1px solid var(--line);
-	padding: var(--section-inset) calc(2 * var(--space)) var(--section-inset) 0;
+	padding: var(--lab-inset) var(--line-prose) calc(2 * var(--line-prose)) 0;
 }
 
 .figures-stat + .figures-stat {
 	border-left: 1px solid var(--line);
-	padding-inline-start: calc(2 * var(--space));
+	padding-inline-start: var(--line-prose);
 }
 
 .figures-stat h3 {
@@ -91,7 +90,7 @@
 
 .figures-pair span:last-child { font-size: .59em; }
 
-.figures-method { margin-block-start: var(--space); }
+.figures-method { margin-block-start: var(--line-prose); }
 
 .figures-method summary {
 	width: fit-content;

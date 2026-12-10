@@ -30,12 +30,14 @@ function expectOnGrid(distance, unit) {
 }
 
 function expectParagraphRhythm({ unit, paragraphs }) {
+	const proseStep = 5.5 * unit;
 	for (const [index, paragraph] of paragraphs.entries()) {
 		const previous = paragraphs[index - 1];
-		expectOnGrid(paragraph.bottom - paragraph.top, unit);
+		expect(paragraph.line).toBeCloseTo(proseStep);
+		expectOnGrid(paragraph.bottom - paragraph.top, proseStep);
 		if (previous) {
-			expect(paragraph.top - previous.bottom).toBeCloseTo(4 * unit);
-			expectOnGrid(paragraph.baseline - previous.baseline, unit);
+			expect(paragraph.top - previous.bottom).toBeCloseTo(proseStep);
+			expectOnGrid(paragraph.baseline - previous.baseline, proseStep);
 		}
 	}
 }
@@ -48,14 +50,14 @@ test('editorial typography shares a desktop baseline and separates the graph', a
 	const { unit, label, heading, paragraphs, link, heroEnd, graphStart } = rhythm;
 	expect(label.right).toBeLessThan(heading.left);
 	expect(label.baseline).toBeCloseTo(heading.baseline);
-	expect(heading.top - heroEnd).toBeCloseTo(16 * unit);
-	expect(graphStart - link.bottom).toBeCloseTo(16 * unit);
+	expect(heading.top - heroEnd).toBeCloseTo(22 * unit);
+	expect(graphStart - link.bottom).toBeCloseTo(22 * unit);
 	expect(link.left).toBeCloseTo(heading.left);
 	expect(paragraphs[0].left).toBeCloseTo(heading.left);
 	expectParagraphRhythm(rhythm);
-	for (const element of [label, heading, ...paragraphs, link]) expectOnGrid(element.line, unit);
+	for (const element of [label, heading, link]) expectOnGrid(element.line, unit);
 
-	for (const selector of ['#format h2', '#format h3', '#cost h2', '#cost p', '#cost summary', '.footer', '#trace pre']) {
+	for (const selector of ['#format h2', '#format h3', '#cost h2', '#cost summary', '.footer', '#trace pre']) {
 		const line = await page.locator(selector).first().evaluate((element) => parseFloat(getComputedStyle(element).lineHeight));
 		expectOnGrid(line, unit);
 	}
@@ -70,13 +72,12 @@ test('the stacked editorial layout keeps its track at mobile width and larger te
 		const rhythm = await readRhythm(page);
 		const { unit, label, heading, paragraphs, link, heroEnd, graphStart } = rhythm;
 		expect(heading.top - label.bottom).toBeCloseTo(2 * unit);
-		expect(label.top - heroEnd).toBeCloseTo(10 * unit);
-		expect(graphStart - link.bottom).toBeCloseTo(10 * unit);
+		expect(label.top - heroEnd).toBeCloseTo(13.75 * unit);
+		expect(graphStart - link.bottom).toBeCloseTo(13.75 * unit);
 		expectParagraphRhythm(rhythm);
+		for (const element of [label, heading, link]) expectOnGrid(element.line, unit);
 		for (const element of [heading, ...paragraphs, link]) {
 			expect(element.left).toBeCloseTo(label.left);
-			expectOnGrid(element.top - label.top, unit);
-			expectOnGrid(element.line, unit);
 		}
 		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 	}

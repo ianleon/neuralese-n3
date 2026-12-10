@@ -21,7 +21,9 @@ npm run preview
 ```
 
 Open `http://127.0.0.1:4173/`. The output is `dist/`, with relative assets
-that also work under a repository subpath. The list and message cards are
+that also work under a repository subpath. Add `?grid=1` to the page URL to show
+a red 22 CSS pixel baseline guide. Remove the query to hide the guide.
+The list and message cards are
 native HTML and render without JavaScript. With JavaScript, choosing an agent
 opens its first outgoing handoff, or its first incoming one if it has no
 outgoing handoffs. Choosing a directed edge opens that exact event.
