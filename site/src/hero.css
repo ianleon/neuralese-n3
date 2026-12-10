@@ -138,3 +138,54 @@
 @keyframes foreground-drift {
 	to { transform: translate(-18px, -30px) rotate(-3.5deg); }
 }
+
+.ambient-signal {
+	transform-box: fill-box;
+	offset-anchor: center;
+	offset-rotate: 0deg;
+	offset-distance: var(--signal-still);
+	opacity: .68;
+}
+
+/* The relay runs from the distant facet to the prism, then out and back. */
+.ambient-signal-intro {
+	offset-path: path("M1260 156C1355 161 1381 225 1276 274");
+	--signal-still: 48%;
+	--signal-phase: -2s;
+}
+
+.ambient-signal-relay {
+	offset-path: path("M1350 404C1390 440 1400 541 1402 660");
+	--signal-still: 41%;
+	--signal-phase: -14s;
+}
+
+.ambient-signal-reply {
+	offset-rotate: auto;
+	offset-path: path("M1378 693C1307 654 1272 576 1310 467");
+	--signal-still: 47%;
+	--signal-phase: -8s;
+}
+
+/* On phones the upper orbit sits behind the install card. Use the lower facets. */
+@media (max-width: 770px) {
+	.ambient-signal-intro { offset-path: path("M1037 568C1080 598 1086 655 1002 655"); }
+	.ambient-signal-relay { offset-path: path("M1002 655C1090 722 1231 721 1310 635"); }
+	.ambient-signal-reply { offset-path: path("M1352 701C1278 705 1212 649 1221 589"); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.hero[data-motion] .ambient-signal {
+		animation: signal-transit 18s var(--signal-phase) linear infinite paused;
+	}
+
+	.hero[data-motion="playing"] .ambient-signal { animation-play-state: running; }
+}
+
+@keyframes signal-transit {
+	0% { offset-distance: 0%; opacity: 0; }
+	8% { opacity: .85; }
+	28% { opacity: .75; }
+	32% { offset-distance: 100%; opacity: .36; }
+	36%, 100% { offset-distance: 100%; opacity: 0; }
+}

@@ -150,6 +150,7 @@ test('trace and deep links work without JavaScript', async ({ browser }) => {
 		await expect(page.locator('.hero-art')).toHaveAttribute('aria-hidden', 'true');
 		await expect(page.locator('#hero-motion')).toBeHidden();
 		await expect(page.locator('.hero')).not.toHaveAttribute('data-motion');
+		await expectSignalStills(page);
 		expect(await animationStates(page)).toEqual([]);
 		await expectManualInstall(page);
 		await expect(page.locator('#graph-note')).toBeVisible();
@@ -170,6 +171,17 @@ test('optional graph asset can fail without breaking list selection', async ({ p
 	await page.locator('[data-event="04"]').click();
 	await expectSelection(page, '04', 'Spool → Bench', 'N3 XM');
 });
+
+const signals = (page) => page.locator('.ambient-signal');
+
+async function expectSignalStills(page) {
+	await expect(signals(page)).toHaveCount(3);
+	for (const signal of await signals(page).all()) {
+		await expect(signal).toBeInViewport({ ratio: 1 });
+		await expect(signal).toHaveCSS('opacity', '0.68');
+		await expect(signal).toHaveCSS('animation-name', 'none');
+	}
+}
 
 const ambient = (page) => page.locator('.hero-art .ambient-prism');
 const animationStates = (page) => page.locator('.hero-art')
@@ -207,7 +219,7 @@ test('ambient artwork fills the viewport and pauses in place by keyboard or offs
 	await page.keyboard.press('Space');
 	const play = page.getByRole('button', { name: 'Play background' });
 	await expect(play).toBeFocused();
-	await expect.poll(() => animationStates(page)).toEqual(Array(4).fill('paused'));
+	await expect.poll(() => animationStates(page)).toEqual(Array(7).fill('paused'));
 	await ambient(page).evaluate(async (layer) => {
 		await Promise.all(layer.getAnimations().map((animation) => animation.ready));
 	});
@@ -219,25 +231,55 @@ test('ambient artwork fills the viewport and pauses in place by keyboard or offs
 	await page.locator('#trace').evaluate((section) => section.scrollIntoView());
 	await page.evaluate(() => window.scrollTo(0, 0));
 	await expect(play).toBeVisible();
-	await expect.poll(() => animationStates(page)).toEqual(Array(4).fill('paused'));
+	await expect.poll(() => animationStates(page)).toEqual(Array(7).fill('paused'));
 	await play.click();
 	await expect.poll(() => transform(page)).not.toBe(paused);
 
 	await page.locator('#trace').evaluate((section) => section.scrollIntoView());
-	await expect.poll(() => animationStates(page)).toEqual(Array(4).fill('paused'));
+	await expect.poll(() => animationStates(page)).toEqual(Array(7).fill('paused'));
 	await page.evaluate(() => window.scrollTo(0, 0));
-	await expect.poll(() => animationStates(page)).toEqual(Array(4).fill('running'));
+	await expect.poll(() => animationStates(page)).toEqual(Array(7).fill('running'));
+});
+
+test('symbols travel in relay order before the reply crosses back', async ({ page }) => {
+	await page.goto('./');
+	await expect(page.locator('.hero')).toHaveAttribute('data-motion', 'playing');
+	await page.getByRole('button', { name: 'Pause background' }).click();
+
+	const frames = await signals(page).evaluateAll(async (glyphs) => {
+		const animations = glyphs.flatMap((glyph) => glyph.getAnimations());
+		await Promise.all(animations.map((animation) => animation.ready));
+
+		return [0, 3200, 6000, 9200, 12000, 15200].map((time) => {
+			for (const animation of animations) animation.currentTime = time;
+			return glyphs.map((glyph) => {
+				const { x, y } = glyph.getBoundingClientRect();
+				const { opacity } = getComputedStyle(glyph);
+				return { x, y, visible: Number(opacity) > .4 };
+			});
+		});
+	});
+
+	const phases = [[frames[0], frames[1]], [frames[2], frames[3]], [frames[4], frames[5]]];
+	for (const [index, [early, late]] of phases.entries()) {
+		const visible = [0, 1, 2].map((candidate) => candidate === index);
+		expect(early.map((glyph) => glyph.visible)).toEqual(visible);
+		expect(late.map((glyph) => glyph.visible)).toEqual(visible);
+		const dy = late[index].y - early[index].y;
+		expect(index === 2 ? -dy : dy).toBeGreaterThan(35);
+	}
 });
 
 test('reduced motion is static immediately and responds to preference changes', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.goto('./');
 	await expect(ambient(page)).toBeVisible();
+	await expectSignalStills(page);
 	await expect(page.locator('#hero-motion')).toBeHidden();
 	expect(await animationStates(page)).toEqual([]);
 	await page.emulateMedia({ reducedMotion: 'no-preference' });
 	await expect(page.getByRole('button', { name: 'Pause background' })).toBeVisible();
-	await expect.poll(() => animationStates(page)).toEqual(Array(4).fill('running'));
+	await expect.poll(() => animationStates(page)).toEqual(Array(7).fill('running'));
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await expect(page.locator('#hero-motion')).toBeHidden();
 	expect(await animationStates(page)).toEqual([]);
@@ -249,9 +291,15 @@ test.describe('ambient artwork on touch devices', () => {
 	test('fills the mobile viewport with an immediately usable install command', async ({ page }) => {
 		await page.goto('./');
 		await expectFullHeightHero(page);
-		await expect.poll(() => animationStates(page)).toEqual(Array(4).fill('running'));
+		await expect.poll(() => animationStates(page)).toEqual(Array(7).fill('running'));
 		await expect(page.getByRole('button', { name: 'Pause background' })).toBeInViewport({ ratio: 1 });
 		await saveScreenshot(page, 'ambient-phone.png');
+		await page.emulateMedia({ reducedMotion: 'reduce' });
+		await expectSignalStills(page);
+		const install = await page.locator('.install').boundingBox();
+		for (const signal of await signals(page).all()) {
+			expect((await signal.boundingBox()).y).toBeGreaterThan(install.y + install.height);
+		}
 	});
 
 	test('content extends the hero on a short, narrow viewport', async ({ page }) => {
