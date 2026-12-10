@@ -1,18 +1,17 @@
 .figures {
-	--fig-number-size: clamp(60px, 10vw, 144px);
-	border-top: 1px solid var(--line);
+	--fig-number-size: clamp(3.75rem, 10vw, 9rem);
+	--fig-number-line: round(up, var(--fig-number-size), var(--baseline));
 	color: var(--ink);
-	margin-top: clamp(68px, 10vw, 144px);
-	padding-top: clamp(24px, 4vw, 52px);
-	scroll-margin-top: 24px;
+	margin-block-start: var(--section-space);
+	scroll-margin-top: var(--section-inset);
 }
 
 .figures-header {
 	display: grid;
 	grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
 	align-items: end;
-	gap: 16px 32px;
-	margin-bottom: clamp(32px, 6vw, 78px);
+	gap: calc(2 * var(--space)) calc(4 * var(--space));
+	margin-block-end: var(--section-inset);
 }
 
 .figures-header .section-tag {
@@ -21,17 +20,18 @@
 }
 
 .figures h2 {
-	font-size: clamp(38px, 6vw, 88px);
+	font-size: clamp(2.375rem, 6vw, 5.5rem);
 	font-weight: 550;
-	line-height: .98;
+	line-height: 1.08;
+	line-height: round(up, 1.04em, var(--baseline));
 	letter-spacing: -.06em;
 }
 
 .figures p {
 	max-width: 46ch;
 	color: var(--muted);
-	font-size: 15px;
-	line-height: 1.6;
+	font-size: 1rem;
+	line-height: var(--line-prose);
 }
 
 .figures-grid {
@@ -43,29 +43,31 @@
 	min-width: 0;
 	border-top: 1px solid var(--line);
 	border-bottom: 1px solid var(--line);
-	padding: 24px clamp(14px, 3vw, 40px) 28px 0;
+	padding: var(--section-inset) calc(2 * var(--space)) var(--section-inset) 0;
 }
 
 .figures-stat + .figures-stat {
 	border-left: 1px solid var(--line);
-	padding-left: clamp(14px, 3vw, 40px);
+	padding-inline-start: calc(2 * var(--space));
 }
 
 .figures-stat h3 {
 	display: grid;
-	grid-template-rows: minmax(calc(var(--fig-number-size) * .9), auto) auto;
-	gap: 10px;
-	font-size: 17px;
+	grid-template-rows: minmax(var(--fig-number-line), auto) auto;
+	gap: var(--space);
+	font-size: 1.0625rem;
+	line-height: var(--line-body);
 	font-weight: 650;
 }
 
-.figures-stat p { margin-top: 8px; }
+.figures-stat p { margin-block-start: var(--space); }
 
 .figures-number {
 	align-self: end;
 	font-size: var(--fig-number-size);
 	font-weight: 530;
-	line-height: .9;
+	line-height: 1;
+	line-height: round(up, 1em, var(--baseline));
 	letter-spacing: -.085em;
 	font-variant-numeric: lining-nums tabular-nums;
 }
@@ -76,26 +78,27 @@
 	flex-wrap: wrap;
 	gap: .3em;
 	color: var(--accent);
-	font-size: clamp(34px, 5.35vw, 77px);
+	font-size: clamp(2.125rem, 5.35vw, 4.8125rem);
 	letter-spacing: -.07em;
 }
 
 .figures-pair span {
 	color: var(--muted);
 	font-size: .43em;
+	line-height: inherit;
 	letter-spacing: -.025em;
 }
 
 .figures-pair span:last-child { font-size: .59em; }
 
-.figures-method { margin-top: 14px; }
+.figures-method { margin-block-start: var(--space); }
 
 .figures-method summary {
 	width: fit-content;
-	padding-block: 12px;
+	padding-block: var(--space);
 	color: var(--accent);
 	cursor: pointer;
-	font: 650 13px/1.5 var(--mono);
+	font: 650 .8125rem/var(--line-body) var(--mono);
 }
 
 .figures-method p { max-width: 75ch; }
@@ -103,16 +106,16 @@
 .figures-examples {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 12px;
-	margin-top: 14px;
+	gap: calc(2 * var(--space));
+	margin-block-start: calc(2 * var(--space));
 }
 
 .figures-examples dt {
-	padding: 8px 10px;
+	padding: var(--space) calc(2 * var(--space));
 	border: 1px solid var(--line);
 	border-bottom: 0;
 	border-radius: 4px 4px 0 0;
-	font: 650 12px/1.5 var(--mono);
+	font: 650 .75rem/var(--line-code) var(--mono);
 }
 
 .figures-examples pre {
@@ -122,11 +125,11 @@
 	background: var(--deep);
 }
 
-@media (max-width: 700px) {
+@media (max-width: 770px) {
 	.figures-header, .figures-grid, .figures-examples { grid-template-columns: minmax(0, 1fr); }
-	.figures-stat + .figures-stat { border-left: 0; border-top: 0; padding-left: 0; }
+	.figures-stat + .figures-stat { border-left: 0; border-top: 0; padding-inline-start: 0; }
 	.figures-stat h3 { grid-template-rows: auto auto; }
-	.figures-pair { font-size: clamp(44px, 11vw, 64px); }
+	.figures-pair { font-size: clamp(2.75rem, 11vw, 4rem); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
