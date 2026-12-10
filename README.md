@@ -4,11 +4,14 @@ Neuralese N3 is a Codex skill for writing and reading compact, versioned
 handoffs between agents. It keeps the requested action, exact target, evidence
 state, and permission limits visible in plain text.
 
+[Explore the live demo](https://ianleon.github.io/neuralese-n3/) to follow a
+fictional workshop trace and inspect each handoff. The demo source is in
+[site/](site/).
+
 ## Install
 
-With GitHub access to this private repository, clone it into a new user skill
-directory. If that directory already holds a skill, review it before replacing
-anything.
+Clone the repository into a new user skill directory. If that directory
+already holds a skill, review it before replacing anything.
 
 ```sh
 mkdir -p ~/.agents/skills
@@ -59,7 +62,5 @@ w The source link resolves to an empty stub.
 
 ## License
 
-This is a private release candidate. No applicable upstream license was
-identified for the source skill. License selection is pending confirmation
-from the rights holder. No new license or redistribution permission is
-granted here.
+No license has been selected for Neuralese N3. No license or redistribution
+permission is granted here. The demo dependencies retain their own licenses.

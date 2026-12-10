@@ -1,6 +1,7 @@
-# N3 landing page preview
+# Neuralese N3 landing page
 
-This source builds a static preview. It does not install or change the root
+[Open the live demo](https://ianleon.github.io/neuralese-n3/). This directory
+builds the static site. It does not install or change the root
 skill. Every agent, event, scope and evidence reference in the trace is
 invented. There is no analytics, upload, log capture or service integration.
 ForceGraph is bundled locally from the exact lockfile.
@@ -40,23 +41,16 @@ preview (include the trailing slash). Optional `N3_SCREENSHOTS` is an absolute
 directory outside the checkout where the browser tests save desktop and
 mobile captures.
 
-## Future GitHub Pages publication
+## GitHub Pages
 
-Only after the owner approves public distribution and resolves licensing,
-review the build output and the repository visibility and Pages access
-settings. A private repository does not by itself guarantee a private Pages
-site.
+The site is served from the root of the `gh-pages` branch with `.nojekyll`.
+The source stays on `main`.
 
-1. Build with `npm ci && npm run build` in `site/`, then review only the
-   files inside `site/dist/`. Do not publish the entire checkout.
-2. At the time of release, select **Settings → Pages → Source → GitHub
-   Actions**. Add a reviewed workflow that runs only via
-   `workflow_dispatch`. Build in `site/`, upload `site/dist/` as the Pages
-   artifact, then deploy through the protected `github-pages` environment.
-   Use GitHub's maintained instructions for the actions and permissions.
-3. Dispatch from the approved release revision and check the deployed
-   `/neuralese-n3/` URL and local assets.
-
-There is no Pages workflow or deployment in this preview.
+Build and test the intended source revision. Review `dist/` and retain the
+license notices for bundled dependencies alongside the generated assets.
+Publish only the resulting static files and notices to `gh-pages`. Do not
+publish the checkout, source maps, test artifacts, or local dependencies.
+After GitHub Pages deploys, run the browser checks against the live URL with
+`N3_PREVIEW_URL=https://ianleon.github.io/neuralese-n3/`.
 
 [GitHub Pages publishing instructions](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages)
