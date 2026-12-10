@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Install Neuralese N3 for Codex and explore a fictional agent handoff, field by field.">
+  <meta name="description" content="Install Neuralese N3 for Codex to write richer agent handoffs in compact text. Follow a fictional handoff chain in the demo.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
   <meta name="color-scheme" content="dark">
   <title>Neuralese N3 — Install the Codex skill</title>
@@ -23,7 +23,7 @@
     <section class="intro" aria-labelledby="title">
       <div class="kicker"><span></span> A TEXT PROTOCOL FOR AGENT HANDOFFS</div>
       <h1 id="title">Every handoff<br> leaves a trace<span>.</span></h1>
-      <div class="intro-copy"><p>A Codex skill for compact agent handoffs. See who passed work to whom, what they asked for, and where their authority stopped.</p></div>
+      <div class="intro-copy"><p>We built N3 to move real projects faster with richer handoffs between lead and worker agents. Pass on the intent, evidence, and limits in compact text.</p></div>
     </section>
     <section class="install" id="install" aria-labelledby="install-heading">
       <div class="install-head">
@@ -44,7 +44,16 @@
         <a class="source-link" href="https://github.com/ianleon/neuralese-n3">View on GitHub ↗</a>
       </div>
     </section>
-    <a class="hero-cta" href="#trace">Try the graph <span aria-hidden="true">↓</span></a>
+    <section class="field-notes" aria-labelledby="why-heading">
+      <div class="section-tag">THE MOTIVATION</div>
+      <div>
+        <h2 id="why-heading">Why N3?</h2>
+        <p>When leads and workers pass work back and forth, prose can repeat the same context and still leave gaps. A terse status like “tests passed” can hide what was tested or who should act next.</p>
+        <p>N3 gives agents a shared way to state the action, target, outcome, constraints, and permission limits. It can carry exact evidence references, when to pause or escalate, and who owns the next step. In a fictional handoff, “tests passed” might become “UI tests passed for Moth build 12 at <code>a1b2c3d</code> on the iPhone 16 simulator only. Bench reviews next. Do not deploy.”</p>
+        <p>The compact text is what agents send. The graph below combines parsed messages with sender, receiver, and time so people can follow the whole handoff chain.</p>
+        <a class="hero-cta" href="#trace">Try the graph <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
     <section class="lab" id="trace" aria-labelledby="trace-heading">
       <div class="lab-top">
         <div><span class="index">FIG. 01</span><h2 id="trace-heading">The Lantern Workshop</h2></div>
