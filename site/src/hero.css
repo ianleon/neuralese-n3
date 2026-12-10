@@ -3,7 +3,8 @@
 	isolation: isolate;
 	display: grid;
 	/* The masthead is separate. Both the viewport floor and extra room use whole tracks. */
-	--hero-floor: round(up, 100dvh, var(--track));
+	/* Normalize viewport-unit float noise to layout precision before rounding up. */
+	--hero-floor: round(up, round(nearest, 100dvh, .015625px), var(--track));
 	--hero-height: max(var(--hero-floor), round(up, calc(var(--hero-content-size, 0px) + 2 * var(--track)), var(--track)));
 	min-block-size: 100vh;
 	min-block-size: var(--hero-height);
@@ -11,6 +12,11 @@
 	grid-template-rows: minmax(var(--track), 1fr) auto minmax(var(--track), 1fr);
 	background: radial-gradient(ellipse at 80% 59%, #0e2939 0%, #0a1523 37%, transparent 72%), var(--paper);
 	box-shadow: inset 0 -1px var(--line);
+}
+
+/* Where supported, also round intrinsic overflow in the static fallback. */
+.hero:not([data-centered]) {
+	block-size: calc-size(max-content, round(up, size, var(--track)));
 }
 
 /* Calibrated rows are laid out on the grid, even while the text is in flight. */
@@ -121,6 +127,8 @@
 	}
 	.hero-art { top: 22%; height: 78%; }
 	.hero-scene { inset: auto 0 0; width: 100%; height: 198px; }
+	/* Keep the lower scene clear of the install card without changing its scale. */
+	.hero-controls { margin-block-start: calc(4 * var(--track)); }
 	.hero[data-scene="webgl"] {
 		background: radial-gradient(ellipse 128% 37% at 88% 96%, #112533, transparent), var(--paper);
 	}

@@ -46,6 +46,7 @@ function expectResting(sample, height) {
 }
 
 async function ready(page) {
+	await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
 	await expect(page.locator('html')).toHaveAttribute('data-rhythm-ready', '');
 }
 
@@ -159,5 +160,9 @@ test.describe('static hero', () => {
 		await expect(page.locator('.hero-art')).toBeVisible();
 		await page.locator('.manual-install summary').click();
 		await expect(page.getByRole('link', { name: 'Download the skill ZIP' })).toBeVisible();
+		await page.setViewportSize({ width: 320, height: 360 });
+		const expanded = (await page.locator('.hero').boundingBox()).height;
+		expect(expanded).toBeGreaterThan(374);
+		expect(expanded % cssTrack).toBe(0);
 	});
 });
