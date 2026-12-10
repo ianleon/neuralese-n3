@@ -1,4 +1,6 @@
 import './main.css';
+import './figures.css';
+import { revealFigures } from './figures-reveal.ts';
 import { copyCommand } from './copy-command.ts';
 import { agentName, eventTitle, firstHandoff, handoffs, type Selection } from './trace.ts';
 
@@ -57,6 +59,7 @@ const jump = document.querySelector<HTMLAnchorElement>('#inspect-selection')!;
 jump.hidden = false;
 activate(jump, () => select(selection, true));
 mountGraph();
+revealFigures(document.querySelectorAll('[data-figures-reveal]'));
 
 async function mountGraph() {
 	try {

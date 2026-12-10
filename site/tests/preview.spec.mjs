@@ -129,7 +129,7 @@ test.describe('small touch viewport', () => {
 		await expect(page).toHaveURL(/#format$/);
 		await page.getByText('See a rejected workshop payload').tap();
 		await expect(page.getByText('Missing required field p.', { exact: false })).toBeVisible();
-		await page.getByRole('link', { name: 'Token cost' }).tap();
+		await page.getByRole('link', { name: 'N3 in figures' }).tap();
 		await expect(page).toHaveURL(/#cost$/);
 		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 		await page.setViewportSize({ width: 320, height: 760 });

@@ -11,6 +11,8 @@ the Pages demo in its own directory.
 - `site/scripts/` renders native HTML and bundles local browser assets.
 - `site/src/main.ts` coordinates list and inspector selection.
 - `site/src/copy-command.ts` handles install command copying and manual selection.
+- `site/scripts/figures.mjs` counts bytes in the fictional figures comparison.
+- `site/src/figures-reveal.ts` enables the optional once-visible figures animation.
 - `site/src/graph.ts` provides the optional ForceGraph view.
 - `site/tests/` covers parsing and browser behavior.
 

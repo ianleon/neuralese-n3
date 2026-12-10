@@ -1,3 +1,4 @@
+import { renderFigures } from './figures.mjs';
 import { parseWire } from '../src/n3.ts';
 import { agents, eventTime, eventTitle, firstHandoff, handoffs } from '../src/trace.ts';
 
@@ -51,7 +52,7 @@ function malformedExample() {
 }
 
 export function renderPage(template) {
-	return template
+	return renderFigures(template, escape)
 		.replace('<!-- TRACE_LIST -->', traceList)
 		.replace('<!-- HANDOFFS -->', () => handoffs.map(handoffCard).join(''))
 		.replace('<!-- REJECTION -->', malformedExample);
