@@ -1,0 +1,114 @@
+<svg class="hero-art" viewBox="0 0 1440 850" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="grid-fade" cx=".72" cy=".68" r=".64" gradientTransform="translate(0 .27) scale(1 .68)">
+      <stop stop-color="#8deaf1" stop-opacity=".24"/><stop offset="1" stop-color="#8deaf1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="orbit-cyan" x1="0" y1="1" x2="1" y2=".1">
+      <stop stop-color="#6ec2d4" stop-opacity="0"/><stop offset=".38" stop-color="#40afc5" stop-opacity=".23"/>
+      <stop offset=".7" stop-color="#6ff7ff" stop-opacity=".83"/><stop offset="1" stop-color="#29b3c7" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="orbit-ghost" x1="0" y1=".16" x2="1" y2=".84">
+      <stop stop-color="#51a2c5" stop-opacity=".05"/><stop offset=".62" stop-color="#3ec6d8" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#36a4b8" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="facet-light" x1=".15" y1=".05" x2=".7" y2="1">
+      <stop stop-color="#4be2e7" stop-opacity=".43"/><stop offset=".43" stop-color="#176e84" stop-opacity=".41"/>
+      <stop offset="1" stop-color="#0b2640" stop-opacity=".74"/>
+    </linearGradient>
+    <linearGradient id="facet-shadow" x1="0" y1=".1" x2="1" y2=".8">
+      <stop stop-color="#237d8d" stop-opacity=".49"/><stop offset="1" stop-color="#0a2441" stop-opacity=".85"/>
+    </linearGradient>
+    <linearGradient id="facet-deep" x1="0" y1=".15" x2=".9" y2="1">
+      <stop stop-color="#0a3555" stop-opacity=".68"/><stop offset=".65" stop-color="#0c4b5e" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#59dde4" stop-opacity=".29"/>
+    </linearGradient>
+    <linearGradient id="facet-edge" x1="0" y1="0" x2="1" y2=".8">
+      <stop stop-color="#9cfcff" stop-opacity=".88"/><stop offset=".55" stop-color="#47e2ed" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#4aabc5" stop-opacity=".28"/>
+    </linearGradient>
+    <linearGradient id="facet-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffce80" stop-opacity=".81"/><stop offset="1" stop-color="#91502f" stop-opacity=".23"/>
+    </linearGradient>
+  </defs>
+
+  <!-- A floor plane puts the drifting elements on separate depth layers. -->
+  <g fill="none" stroke="url(#grid-fade)" stroke-width="1">
+    <path d="M387 542h1053M330 558h1110M262 580h1178M182 610h1258M70 653h1370M0 713h1440M0 802h1440"/>
+    <path d="m1010 530-910 320m939-320-728 320m767-320-518 320m552-320-314 320m349-320-100 320m132-320 129 320m-94-320 322 320m-286-320 556 320m-520-320 775 320"/>
+  </g>
+  <g class="ambient-layer ambient-distance">
+    <g fill="none" stroke="#4ba5c0" stroke-width=".85" opacity=".33">
+      <path d="m671 349 107-91 149 35 44-128 143-63 191 98 82-72 102 56M778 258l95 134 54-99 121 24 66-215m191 98 38 136 130 48"/>
+      <path d="m509 638 202-47 135 60 112-98 200 82 118-96 226 29m-344 67 101 126 132-55 46 55m-591-110 65 132 112-47"/>
+    </g>
+    <g fill="#81d9e8">
+      <circle cx="778" cy="258" r="1.7" opacity=".58"/><circle cx="971" cy="165" r="1.5" opacity=".7"/>
+      <circle cx="1114" cy="102" r="1.7" opacity=".6"/><circle cx="1387" cy="128" r="1.4" opacity=".7"/>
+      <circle cx="1343" cy="336" r="2" opacity=".68"/><circle cx="1276" cy="539" r="1.5" opacity=".58"/>
+      <circle cx="846" cy="651" r="1.4" opacity=".62"/><circle cx="1259" cy="761" r="1.9" opacity=".7"/>
+      <circle cx="1391" cy="706" r="1.4" opacity=".66"/><circle cx="916" cy="106" r="1.2" opacity=".36"/>
+      <circle cx="1262" cy="72" r="1.5" opacity=".43"/><circle cx="1358" cy="224" r="1.1" opacity=".36"/>
+      <circle cx="1023" cy="736" r="1.5" opacity=".64"/><circle cx="740" cy="679" r="1.3" opacity=".35"/>
+      <circle cx="1440" cy="472" r="1.5" opacity=".45"/><circle cx="956" cy="468" r="1.2" opacity=".4"/>
+    </g>
+    <g fill="none" stroke="url(#orbit-ghost)">
+      <ellipse cx="1096" cy="442" rx="495" ry="113" transform="rotate(-22 1096 442)"/>
+      <path d="M692 449c-51-102 122-250 369-283s465 31 478 142M646 696c166 123 603 62 880-105" stroke-dasharray="1 6"/>
+      <path d="M943 251c179-101 467-128 596-12" stroke-dasharray="39 6 2 8 17 12"/>
+    </g>
+    <g fill="url(#facet-shadow)" stroke="url(#facet-edge)" stroke-width=".9">
+      <path d="m1234 105 54 10 25 48-38 34-56-43Z"/>
+      <path d="m1234 105 22 47 32-37m-69 39 37-2 19 45m-19-45 57 11"/>
+      <path d="m879 547 33-16 37 19-3 38-39 14-32-24Z" opacity=".58"/>
+      <path d="m879 547 33 14 37-11m-37-19v30l34 27m-34-27-5 41" opacity=".58"/>
+    </g>
+    <g fill="none" stroke="#ffbc58" stroke-opacity=".38">
+      <path d="M1305 200l51 62M1158 635l34 52-82 16"/><circle cx="1356" cy="262" r="6"/>
+    </g>
+    <circle cx="1356" cy="262" r="2.4" fill="#ffc575"/>
+    <circle cx="1192" cy="687" r="2.1" fill="#ffbc58" opacity=".8"/>
+    <circle cx="790" cy="490" r="1.6" fill="#ffbc58" opacity=".75"/>
+  </g>
+
+  <g class="ambient-layer ambient-orbit" fill="none">
+    <ellipse cx="1097" cy="434" rx="514" ry="140" transform="rotate(21 1097 434)" stroke="url(#orbit-cyan)" stroke-width="1.15"/>
+    <path d="M629 572c88 76 596-39 833-220 80-61 110-117 79-146" stroke="url(#orbit-ghost)" stroke-width="1.1"/>
+    <path d="M725 383c56-49 147-85 260-105M1324 575l106 47" stroke="#69d3e7" stroke-opacity=".43" stroke-dasharray="2 5"/>
+  </g>
+
+  <g class="ambient-layer ambient-prism">
+    <!-- The broken diagonals show rear edges through the front planes. -->
+    <path d="m1113 222 148 48 91 135-131 184-184-21-95-126 41-129Z" fill="#0a273a" fill-opacity=".63" stroke="url(#facet-edge)" stroke-width="1.3"/>
+    <path d="m1113 222 97 178 51-130Z" fill="url(#facet-light)"/>
+    <path d="m1261 270 91 135-142-5Z" fill="url(#facet-shadow)"/>
+    <path d="m1352 405-131 184-11-189Z" fill="url(#facet-deep)"/>
+    <path d="m1221 589-184-21 173-168Z" fill="url(#facet-shadow)"/>
+    <path d="m1037 568-95-126 115-48Z" fill="url(#facet-deep)"/>
+    <path d="m942 442 41-129 74 81Z" fill="url(#facet-shadow)"/>
+    <path d="m983 313 130-91-56 172Z" fill="url(#facet-light)"/>
+    <path d="m1113 222 97 178-153-6Z" fill="url(#facet-deep)"/>
+    <path d="m1057 394 153 6-173 168Z" fill="url(#facet-light)"/>
+    <path d="m983 313 205 44 164 48m-164-48 33 232m-33-232-246 85m246-85 73-87" fill="none" stroke="#69dbe5" stroke-opacity=".2" stroke-dasharray="3 4"/>
+    <path d="m1113 222 97 178 51-130m91 135-142-5 11 189m-184-21 173-168-153-6-74-81m-41 129 115-48 56-172m-56 172-20 174" fill="none" stroke="url(#facet-edge)" stroke-width="1.1"/>
+    <path d="m983 313 130-91 148 48m-148-48-56 172 153 6" fill="none" stroke="#a1ffff" stroke-opacity=".39"/>
+    <g fill="#b6ffff">
+      <circle cx="1113" cy="222" r="2.6"/><circle cx="983" cy="313" r="1.8" opacity=".7"/>
+      <circle cx="1057" cy="394" r="2.1" opacity=".63"/><circle cx="1210" cy="400" r="2.6" opacity=".87"/>
+      <circle cx="1221" cy="589" r="1.8" opacity=".65"/>
+    </g>
+  </g>
+
+  <g class="ambient-layer ambient-foreground">
+    <path d="M630 571c56 47 221 31 405-14 170-41 337-114 427-205" fill="none" stroke="url(#orbit-cyan)" stroke-width="1.25"/>
+    <path d="M893 593c81-11 150-35 216-56" fill="none" stroke="#78f7ff" stroke-opacity=".12" stroke-width="5"/>
+    <path d="m1267 693 43-58 95 12 51 95-86 48-89-37Z" fill="url(#facet-shadow)" stroke="url(#facet-edge)" stroke-width="1.05"/>
+    <path d="m1310 635 42 80-85-22m85 22 53-68 51 95-104-27 18 75-89-37Z" fill="url(#facet-light)" stroke="url(#facet-edge)" stroke-width=".85"/>
+    <path d="m1310 635 42 80 104 27m-175 11 71-38 18 75" fill="none" stroke="#71e8ed" stroke-opacity=".43" stroke-width="1.1"/>
+    <g transform="translate(1002 655) rotate(-14)" stroke="#ffcb7b" stroke-width=".85">
+      <path d="m0-15 13 17-11 12-12-12Z" fill="url(#facet-gold)"/>
+      <path d="M0-15 3 3l10-1M3 3l-1 11M3 3l-13-1" fill="none" stroke-opacity=".66"/>
+    </g>
+    <circle cx="1035" cy="557" r="2.5" fill="#a5faff"/>
+    <circle cx="1410" cy="409" r="2.2" fill="#a5faff" opacity=".8"/>
+  </g>
+</svg>

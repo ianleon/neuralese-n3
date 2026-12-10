@@ -5,7 +5,8 @@ The installable Codex skill lives in `skills/neuralese-n3/`. Treat its
 the Pages demo in its own directory.
 
 - `skills/neuralese-n3/` holds the wire spec and Codex invocation metadata.
-- `site/index.html` and `site/src/hero.css` contain the SVG field note and its finite motion.
+- `site/index.html` and `site/src/hero.css` lay out the landing hero.
+- `site/hero.svg` is the static hero artwork. `site/src/hero-motion.ts` enables optional ambient motion.
 - `site/src/n3.ts` validates the wire and joins it to a separate event envelope.
 - `site/src/trace.ts` contains only fictional examples.
 - `site/scripts/` renders native HTML and bundles local browser assets.

@@ -14,8 +14,7 @@ function traceList() {
 	const eventLinks = handoffs.map(({ envelope, route, evidence }) =>
 		`<li><a href="#event-${envelope.id}" data-event="${envelope.id}"><span class="event-id">${envelope.id}</span><span>${eventTitle(envelope)}</span><code>N3 ${route.code}${evidence.code}</code><span aria-hidden="true">↗</span></a></li>`,
 	).join('');
-	return `
-		<h3>Explore the trace</h3>
+	return `<h3>Explore the trace</h3>
 		<ul class="agents" aria-label="Agents">${agentLinks}</ul>
 		<ol class="events" aria-label="Handoffs in order">${eventLinks}</ol>`;
 }

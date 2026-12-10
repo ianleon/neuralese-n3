@@ -1,143 +1,140 @@
-.intro {
-	container-type: inline-size;
-	padding: clamp(26px, 3.7vw, 51px) 0 22px;
-}
-.intro h1 {
-	margin-top: 10px;
-	color: #fff1df;
-	font-size: clamp(32px, 13.1cqw, 154px);
-	font-weight: 760;
-	line-height: .94;
-	letter-spacing: -.042em;
-	white-space: nowrap;
-}
-.intro-copy {
-	margin-top: 15px;
-	color: #c9bcb0;
-	font: 400 clamp(14px, 1.35vw, 18px)/1.45 system-ui, sans-serif;
-}
-.intro-copy strong { color: #fff1df; font-weight: 650; }
-
-.field-note {
+.hero {
 	position: relative;
-	margin: 16px 0 0;
-	overflow: hidden;
 	isolation: isolate;
-	background:
-		radial-gradient(ellipse at 52% 42%, #392218 0%, #1c1713 36%, #111210 74%);
-	border-block: 1px solid #49362a;
+	display: grid;
+	grid-template-rows: 1fr auto;
+	min-height: calc(100svh - var(--masthead-height));
+	background: radial-gradient(ellipse at 80% 59%, #0e2939 0%, #0a1523 37%, transparent 72%), var(--paper);
+	border-bottom: 1px solid var(--line);
 }
-.field-note::before {
+
+.hero-art,
+.hero::before {
 	position: absolute;
 	inset: 0;
-	z-index: -1;
-	content: "";
-	background:
-		linear-gradient(#d4906a22 1px, transparent 1px),
-		linear-gradient(90deg, #d4906a22 1px, transparent 1px);
-	background-size: 31px 31px;
-	mask-image: radial-gradient(ellipse at center, #000 12%, transparent 71%);
+	width: 100%;
+	height: 100%;
+	z-index: -2;
+	pointer-events: none;
 }
-.field-note svg {
-	display: block;
-	width: min(100%, 1080px);
-	height: auto;
-	margin: 0 auto;
-	overflow: visible;
-	font-family: var(--mono);
-}
-.field-note figcaption {
-	position: absolute;
-	inset: auto 14px 11px;
-	display: flex;
-	justify-content: space-between;
-	color: #c5a795;
-	font: 650 10px/1.35 var(--mono);
-	letter-spacing: .09em;
-}
-.field-note figcaption a { text-underline-offset: 3px; }
-.field-note figcaption a:hover { color: #fff1df; }
 
-.note-route, .note-network {
-	fill: none;
-	stroke-width: 1.2;
+.hero-art { overflow: hidden; }
+
+.hero::before {
+	content: "";
+	z-index: -1;
+	background:
+		linear-gradient(90deg, var(--paper) 1%, #070a12ed 27%, #070a124d 63%, transparent 91%),
+		linear-gradient(180deg, var(--paper), transparent 19%, transparent 87%, #070a12bd);
 }
-.note-route { stroke: #de966d; }
-.note-route-core { fill: #ffae77; stroke: none; }
-.note-network { stroke: #a46c56; }
-.note-network path { stroke-dasharray: 3 4; }
-.note-route text, .note-network text {
-	fill: #edc6a9;
-	stroke: none;
-	font-size: 13px;
-	font-weight: 650;
-	letter-spacing: 1.4px;
+
+.hero-content {
+	align-self: center;
+	padding-block: clamp(48px, 9svh, 112px) 34px;
 }
-.note-route .note-route-role, .note-network text { fill: #bb9e8c; font-size: 10px; }
-.note-carriage { transform: translate(500px, 151px); }
-.note-print { fill: #35170f; }
-.note-stamp { font-size: 24px; font-weight: 900; letter-spacing: -.9px; }
-.note-micro { font-size: 9px; font-weight: 750; letter-spacing: 1.15px; }
-.note-key { font-size: 9.5px; font-weight: 850; letter-spacing: .3px; }
-.note-value { font-size: 17px; font-weight: 850; }
-.note-scope { font-size: 12px; font-weight: 750; }
-.note-packet { opacity: 0; }
-.note-left { transform-origin: -101px -85px; }
-.note-right { transform-origin: 102px -99px; }
+
+.intro h1 {
+	margin-top: 17px;
+	font-size: clamp(54px, 8.2vw, 132px);
+	font-weight: 690;
+	letter-spacing: -.055em;
+	word-spacing: .035em;
+	line-height: .91;
+}
+
+.intro-copy {
+	max-width: 34ch;
+	margin-top: 26px;
+	color: var(--muted);
+	font-size: clamp(17px, 2vw, 24px);
+	line-height: 1.43;
+}
+
+.intro-copy strong { color: var(--ink); font-weight: 650; }
+
+.install {
+	width: min(100%, 710px);
+	margin-top: clamp(26px, 5svh, 48px);
+	scroll-margin-top: 16px;
+}
+
+.hero-controls {
+	display: flex;
+	justify-content: end;
+	min-height: 56px;
+	padding-bottom: 12px;
+}
+
+.motion-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 0 10px;
+	min-height: 44px;
+	border: 1px solid var(--line);
+	border-radius: 3px;
+	background: #070a12d9;
+	color: var(--muted);
+	cursor: pointer;
+	font: 600 11px var(--mono);
+}
+
+.motion-toggle:hover { color: var(--ink); border-color: var(--accent); }
+.motion-play, .hero[data-motion="paused"] .motion-pause { display: none; }
+.hero[data-motion="paused"] .motion-play { display: initial; }
 
 @media (max-width: 770px) {
-	.intro { padding-top: 23px; }
-	.intro h1 { letter-spacing: -.035em; }
-	.intro-copy { max-width: 46ch; }
-	.note-route text, .note-network text { display: none; }
-	.field-note svg { width: max(100%, 660px); margin-left: 50%; transform: translateX(-50%); }
+	.hero {
+		background: radial-gradient(ellipse at 91% 68%, #0e2939 0%, #0a1421 37%, transparent 75%), var(--paper);
+	}
+	.hero-art { top: 22%; height: 78%; }
+	.hero::before {
+		background:
+			linear-gradient(180deg, var(--paper) 17%, #070a12cf 31%, #070a125e 54%, transparent 78%, #070a1299),
+			linear-gradient(90deg, #070a12b3, #070a120d 91%);
+	}
+	.hero-content { padding-block: clamp(38px, 7svh, 72px) 28px; align-self: start; }
+	.intro h1 { font-size: clamp(42px, 10.7vw, 80px); }
+	.intro-copy { margin-top: 18px; }
 }
 
-@media (min-width: 771px) and (max-height: 850px) {
-	.intro { padding-top: 30px; }
-	.intro h1 { font-size: clamp(80px, 12cqw, 132px); }
-	.field-note svg { width: min(100%, 965px); }
+@media (max-width: 470px) {
+	.intro h1 { font-size: clamp(42px, 13.25vw, 61px); }
 }
 
-@media (prefers-reduced-motion: no-preference) and (min-width: 771px) {
-	.field-note { --note-duration: 4.7s; }
-	.note-carriage { animation: note-travel var(--note-duration) both; }
-	.note-packet { animation: note-shell var(--note-duration) both; }
-	.note-open { animation: note-reveal var(--note-duration) both; }
-	.note-left { animation: note-unfold-left var(--note-duration) both; }
-	.note-right { animation: note-unfold-right var(--note-duration) both; }
-	.note-glint { animation: note-glint var(--note-duration) both; }
-	.note-network { animation: note-context var(--note-duration) both; }
+@media (prefers-reduced-motion: no-preference) {
+	.hero[data-motion] .ambient-layer {
+		transform-box: fill-box;
+		transform-origin: center;
+		animation-timing-function: ease-in-out;
+		animation-iteration-count: infinite;
+		animation-direction: alternate;
+		animation-play-state: paused;
+	}
+
+	.hero[data-motion] .ambient-distance { animation-name: distance-drift; animation-duration: 38s; }
+	.hero[data-motion] .ambient-orbit { animation-name: orbit-drift; animation-duration: 33s; }
+	.hero[data-motion] .ambient-prism { animation-name: prism-drift; animation-duration: 26s; }
+	.hero[data-motion] .ambient-foreground { animation-name: foreground-drift; animation-duration: 22s; }
+	.hero[data-motion="playing"] .ambient-layer { animation-play-state: running; }
 }
 
-@keyframes note-travel {
-	0% { transform: translate(203px, 190px) rotate(11deg) scale(.23); }
-	15% { transform: translate(264px, 177px) rotate(9deg) scale(.48); }
-	42% { transform: translate(621px, 118px) rotate(-7deg) scale(.99); animation-timing-function: cubic-bezier(.2,.75,.28,1); }
-	74%, 100% { transform: translate(500px, 151px); }
+@media (prefers-reduced-motion: reduce) {
+	.motion-toggle { display: none; }
 }
-@keyframes note-shell {
-	0%, 43% { opacity: 1; }
-	51%, 100% { opacity: 0; }
+
+@keyframes distance-drift {
+	to { transform: translate(-15px, 9px) rotate(1.5deg); }
 }
-@keyframes note-reveal {
-	0%, 43% { opacity: 0; transform: rotate(-13deg) scaleY(.39); }
-	56% { opacity: 1; }
-	77%, 100% { opacity: 1; transform: none; }
+
+@keyframes orbit-drift {
+	to { transform: translate(10px, -9px) rotate(-4deg); }
 }
-@keyframes note-unfold-left {
-	0%, 45% { transform: scaleX(-.9) skewY(18deg); }
-	70%, 100% { transform: none; }
+
+@keyframes prism-drift {
+	to { transform: translate(23px, -21px) rotate(6deg); }
 }
-@keyframes note-unfold-right {
-	0%, 50% { transform: scaleX(-.84) skewY(-18deg); }
-	79%, 100% { transform: none; }
-}
-@keyframes note-glint {
-	0%, 19%, 39%, 100% { opacity: 0; }
-	30% { opacity: 1; }
-}
-@keyframes note-context {
-	0%, 71% { opacity: 0; }
-	100% { opacity: 1; }
+
+@keyframes foreground-drift {
+	to { transform: translate(-18px, -30px) rotate(-3.5deg); }
 }

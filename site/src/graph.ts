@@ -5,7 +5,7 @@ type MapNode = NodeObject & { id: string; name: string; mark: string };
 type MapLink = LinkObject<MapNode> & { id: string; title: string; evidence: string };
 type Actions = { onAgent: (agentId: string) => void; onHandoff: (eventId: string) => void };
 
-const colors = { ink: '#1a221c', paper: '#e1f0df', active: '#ff845e', line: '#94ae99', accentLine: '#ff9b7e', ring: '#668573' };
+const colors = { ink: '#0a1420', paper: '#edf7fc', active: '#00eaf4', line: '#8db5c3', accentLine: '#61edf4', ring: '#518295' };
 
 function circle(ctx: CanvasRenderingContext2D, x: number, y: number, radius: number) {
 	ctx.beginPath();

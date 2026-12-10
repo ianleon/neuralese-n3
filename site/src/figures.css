@@ -1,11 +1,7 @@
 .figures {
-	--fig-cream: #fff1dc;
-	--fig-muted: #c8beb2;
-	--fig-orange: #ff9875;
-	--fig-rule: #483b33;
 	--fig-number-size: clamp(60px, 10vw, 144px);
-	border-top: 1px solid var(--fig-rule);
-	color: var(--fig-cream);
+	border-top: 1px solid var(--line);
+	color: var(--ink);
 	margin-top: clamp(68px, 10vw, 144px);
 	padding-top: clamp(24px, 4vw, 52px);
 	scroll-margin-top: 24px;
@@ -21,7 +17,7 @@
 
 .figures-header .section-tag {
 	grid-column: 1 / -1;
-	color: var(--fig-orange);
+	color: var(--accent);
 }
 
 .figures h2 {
@@ -33,7 +29,7 @@
 
 .figures p {
 	max-width: 46ch;
-	color: var(--fig-muted);
+	color: var(--muted);
 	font-size: 15px;
 	line-height: 1.6;
 }
@@ -45,13 +41,13 @@
 
 .figures-stat {
 	min-width: 0;
-	border-top: 1px solid var(--fig-rule);
-	border-bottom: 1px solid var(--fig-rule);
+	border-top: 1px solid var(--line);
+	border-bottom: 1px solid var(--line);
 	padding: 24px clamp(14px, 3vw, 40px) 28px 0;
 }
 
 .figures-stat + .figures-stat {
-	border-left: 1px solid var(--fig-rule);
+	border-left: 1px solid var(--line);
 	padding-left: clamp(14px, 3vw, 40px);
 }
 
@@ -79,13 +75,13 @@
 	align-items: baseline;
 	flex-wrap: wrap;
 	gap: .3em;
-	color: var(--fig-orange);
+	color: var(--accent);
 	font-size: clamp(34px, 5.35vw, 77px);
 	letter-spacing: -.07em;
 }
 
 .figures-pair span {
-	color: var(--fig-muted);
+	color: var(--muted);
 	font-size: .43em;
 	letter-spacing: -.025em;
 }
@@ -97,7 +93,7 @@
 .figures-method summary {
 	width: fit-content;
 	padding-block: 12px;
-	color: var(--fig-orange);
+	color: var(--accent);
 	cursor: pointer;
 	font: 650 13px/1.5 var(--mono);
 }
@@ -113,17 +109,17 @@
 
 .figures-examples dt {
 	padding: 8px 10px;
-	border: 1px solid var(--fig-rule);
+	border: 1px solid var(--line);
 	border-bottom: 0;
 	border-radius: 4px 4px 0 0;
 	font: 650 12px/1.5 var(--mono);
 }
 
 .figures-examples pre {
-	border: 1px solid var(--fig-rule);
+	border: 1px solid var(--line);
 	border-radius: 0 0 4px 4px;
-	color: var(--fig-cream);
-	background: #171411;
+	color: var(--ink);
+	background: var(--deep);
 }
 
 @media (max-width: 700px) {

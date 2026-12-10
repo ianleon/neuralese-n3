@@ -140,13 +140,17 @@ test.describe('small touch viewport', () => {
 });
 
 test('trace and deep links work without JavaScript', async ({ browser }) => {
-	const context = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'reduce', baseURL: process.env.N3_PREVIEW_URL ?? 'http://127.0.0.1:4173/' });
+	const context = await browser.newContext({ javaScriptEnabled: false, reducedMotion: 'no-preference', baseURL: process.env.N3_PREVIEW_URL ?? 'http://127.0.0.1:4173/' });
 	try {
 		const page = await context.newPage();
 		await page.goto('./');
 		await expect(page.locator('#install-command')).toHaveText(installCommand);
 		await expect(page.locator('#copy-install')).toBeHidden();
-		await expectSettledNote(page.getByRole('img', { name: 'A folded N3 field note from Bench to Fold' }));
+		await expect(page.locator('.hero-art')).toBeVisible();
+		await expect(page.locator('.hero-art')).toHaveAttribute('aria-hidden', 'true');
+		await expect(page.locator('#hero-motion')).toBeHidden();
+		await expect(page.locator('.hero')).not.toHaveAttribute('data-motion');
+		expect(await animationStates(page)).toEqual([]);
 		await expectManualInstall(page);
 		await expect(page.locator('#graph-note')).toBeVisible();
 		await expect(page.locator('.handoff')).toHaveCount(4);
@@ -167,83 +171,99 @@ test('optional graph asset can fail without breaking list selection', async ({ p
 	await expectSelection(page, '04', 'Spool → Bench', 'N3 XM');
 });
 
-test('field note travels folded, opens at Fold, and settles into the route map', async ({ page }) => {
-	await page.setViewportSize({ width: 1440, height: 768 });
-	await page.goto('./');
+const ambient = (page) => page.locator('.hero-art .ambient-prism');
+const animationStates = (page) => page.locator('.hero-art')
+	.evaluate((artwork) => artwork.getAnimations({ subtree: true }).map(({ playState }) => playState));
+const transform = (page) => ambient(page).evaluate((layer) => getComputedStyle(layer).transform);
+
+async function expectFullHeightHero(page) {
+	const header = await page.locator('.masthead').boundingBox();
+	const hero = await page.locator('.hero').boundingBox();
+	const artwork = await page.locator('.hero-art').boundingBox();
+	const { width, height } = page.viewportSize();
+	expect(header.y).toBe(0);
+	expect(hero.y).toBe(header.height);
+	expect(hero.y + hero.height).toBeCloseTo(height);
+	expect(artwork.x).toBe(0);
+	expect(artwork.width).toBe(width);
+	expect(Math.abs(height - artwork.y - artwork.height)).toBeLessThan(2);
+	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
 	await expect(page.getByRole('heading', { level: 1 })).toHaveText('NEURALESE N3');
 	await expect(page.getByText('Every handoff leaves a trace.')).toBeVisible();
 	await expectInstallAboveFold(page);
-	const install = page.locator('#install-command');
-	const installBefore = await install.boundingBox();
-	const note = page.getByRole('img', { name: 'A folded N3 field note from Bench to Fold' });
-
-	const seek = (time) => note.evaluate((svg, time) => {
-		const animations = svg.getAnimations({ subtree: true });
-		for (const animation of animations) {
-			animation.pause();
-			animation.currentTime = time;
-		}
-		const style = (selector) => getComputedStyle(svg.querySelector(selector));
-		const matrix = new DOMMatrixReadOnly(style('.note-carriage').transform);
-		return {
-			count: animations.length,
-			x: matrix.m41,
-			packet: Number(style('.note-packet').opacity),
-			open: Number(style('.note-open').opacity),
-			hinge: style('.note-right').transform,
-			network: Number(style('.note-network').opacity),
-		};
-	}, time);
-
-	const departure = await seek(0);
-	const flight = await seek(1550);
-	expect(flight.count).toBe(7);
-	expect(flight.x).toBeGreaterThan(departure.x + 200);
-	expect(flight).toMatchObject({ packet: 1, open: 0, network: 0 });
-	await saveScreenshot(page, 'folded-flight.png');
-
-	const unfolding = await seek(2690);
-	expect(unfolding).toMatchObject({ packet: 0, open: 1, network: 0 });
-	expect(unfolding.hinge).not.toBe('none');
-	await saveScreenshot(page, 'unfolding.png');
-
-	await seek(4220);
-	await note.evaluate(async (svg) => {
-		const animations = svg.getAnimations({ subtree: true });
-		for (const animation of animations) animation.play();
-		await Promise.all(animations.map((animation) => animation.finished));
-	});
-	expect(await note.evaluate((svg) => svg.getAnimations({ subtree: true }).map(({ playState }) => playState)))
-		.toEqual(Array(7).fill('finished'));
-	await expectSettledNote(note);
-	for (const value of ['draft', 'pattern@2', 'may mark the paper copy only', 'Fold']) {
-		await expect(page.locator('#event-01 pre')).toContainText(value);
-	}
-	expect(await install.boundingBox()).toEqual(installBefore);
-	await saveScreenshot(page, 'settled-desktop.png');
-});
-
-async function expectSettledNote(note) {
-	await expect(note.locator('.note-open')).toHaveCSS('opacity', '1');
-	await expect(note.locator('.note-packet')).toHaveCSS('opacity', '0');
-	await expect(note.locator('.note-network')).toHaveCSS('opacity', '1');
-	await expect(note.locator('.note-right')).toHaveCSS('transform', 'none');
 }
 
-test('reduced motion and a small screen both use the settled artwork', async ({ page }) => {
+test('ambient artwork fills the viewport and pauses in place by keyboard or offscreen', async ({ page }) => {
+	await page.setViewportSize({ width: 1440, height: 810 });
+	await page.goto('./');
+	await expectFullHeightHero(page);
+	const originalInstall = await page.locator('#install-command').boundingBox();
+	const initial = await transform(page);
+	await expect.poll(() => transform(page)).not.toBe(initial);
+	await saveScreenshot(page, 'ambient-desktop.png');
+
+	const pause = page.getByRole('button', { name: 'Pause background' });
+	await pause.focus();
+	await page.keyboard.press('Space');
+	const play = page.getByRole('button', { name: 'Play background' });
+	await expect(play).toBeFocused();
+	await expect.poll(() => animationStates(page)).toEqual(Array(4).fill('paused'));
+	await ambient(page).evaluate(async (layer) => {
+		await Promise.all(layer.getAnimations().map((animation) => animation.ready));
+	});
+	const paused = await transform(page);
+	await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+	expect(await transform(page)).toBe(paused);
+	expect(await page.locator('#install-command').boundingBox()).toEqual(originalInstall);
+
+	await page.locator('#trace').evaluate((section) => section.scrollIntoView());
+	await page.evaluate(() => window.scrollTo(0, 0));
+	await expect(play).toBeVisible();
+	await expect.poll(() => animationStates(page)).toEqual(Array(4).fill('paused'));
+	await play.click();
+	await expect.poll(() => transform(page)).not.toBe(paused);
+
+	await page.locator('#trace').evaluate((section) => section.scrollIntoView());
+	await expect.poll(() => animationStates(page)).toEqual(Array(4).fill('paused'));
+	await page.evaluate(() => window.scrollTo(0, 0));
+	await expect.poll(() => animationStates(page)).toEqual(Array(4).fill('running'));
+});
+
+test('reduced motion is static immediately and responds to preference changes', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await page.goto('./');
-	const note = page.getByRole('img', { name: 'A folded N3 field note from Bench to Fold' });
-	await expectSettledNote(note);
-	expect(await note.evaluate((svg) => svg.getAnimations({ subtree: true }).length)).toBe(0);
-	await expectInstallAboveFold(page);
-
-	await page.setViewportSize({ width: 390, height: 844 });
+	await expect(ambient(page)).toBeVisible();
+	await expect(page.locator('#hero-motion')).toBeHidden();
+	expect(await animationStates(page)).toEqual([]);
 	await page.emulateMedia({ reducedMotion: 'no-preference' });
-	await page.reload();
-	await expectSettledNote(note);
-	expect(await note.evaluate((svg) => svg.getAnimations({ subtree: true }).length)).toBe(0);
-	await expectInstallAboveFold(page);
-	expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
-	await saveScreenshot(page, 'settled-mobile.png');
+	await expect(page.getByRole('button', { name: 'Pause background' })).toBeVisible();
+	await expect.poll(() => animationStates(page)).toEqual(Array(4).fill('running'));
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await expect(page.locator('#hero-motion')).toBeHidden();
+	expect(await animationStates(page)).toEqual([]);
+});
+
+test.describe('ambient artwork on touch devices', () => {
+	test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+	test('fills the mobile viewport with an immediately usable install command', async ({ page }) => {
+		await page.goto('./');
+		await expectFullHeightHero(page);
+		await expect.poll(() => animationStates(page)).toEqual(Array(4).fill('running'));
+		await expect(page.getByRole('button', { name: 'Pause background' })).toBeInViewport({ ratio: 1 });
+		await saveScreenshot(page, 'ambient-phone.png');
+	});
+
+	test('content extends the hero on a short, narrow viewport', async ({ page }) => {
+		await page.setViewportSize({ width: 320, height: 300 });
+		await page.goto('./');
+		const hero = page.locator('.hero');
+		const control = page.getByRole('button', { name: 'Pause background' });
+		expect((await hero.boundingBox()).height).toBeGreaterThan(300);
+		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+		await page.locator('#install-command').scrollIntoViewIfNeeded();
+		await expect(page.locator('#install-command')).toBeInViewport({ ratio: 1 });
+		await control.scrollIntoViewIfNeeded();
+		await expect(control).toBeInViewport({ ratio: 1 });
+	});
 });

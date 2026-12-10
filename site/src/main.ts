@@ -1,8 +1,15 @@
 import './main.css';
 import './figures.css';
+import { controlHeroMotion } from './hero-motion.ts';
 import { revealFigures } from './figures-reveal.ts';
 import { copyCommand } from './copy-command.ts';
 import { agentName, eventTitle, firstHandoff, handoffs, type Selection } from './trace.ts';
+
+controlHeroMotion(
+	document.querySelector<HTMLElement>('.hero')!,
+	document.querySelector<HTMLButtonElement>('#hero-motion')!,
+	document.querySelector<HTMLElement>('#hero-motion span')!,
+);
 
 const eventLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-event]'));
 const agentLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('[data-agent]'));
