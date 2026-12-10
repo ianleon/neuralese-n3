@@ -1,0 +1,7 @@
+[*.{css,mjs,ts}]
+indent_style = tab
+indent_size = 4
+
+[*.{html,json}]
+indent_style = space
+indent_size = 2

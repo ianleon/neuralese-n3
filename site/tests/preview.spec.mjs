@@ -1,0 +1,121 @@
+import { resolve } from 'node:path';
+import { expect, test } from '@playwright/test';
+
+const graph = '#graph[data-ready="true"]';
+const selectedCard = '.handoff:not([hidden])';
+
+async function saveScreenshot(page, name) {
+	if (process.env.N3_SCREENSHOTS) {
+		await page.screenshot({ path: resolve(process.env.N3_SCREENSHOTS, name), fullPage: true });
+	}
+}
+
+async function expectSelection(page, id, title, header) {
+	await expect(page.locator('[data-event][aria-current="true"]')).toHaveAttribute('data-event', id);
+	await expect(page.locator(selectedCard)).toHaveCount(1);
+	await expect(page.locator(selectedCard).getByRole('heading')).toHaveText(title);
+	await expect(page.locator(`${selectedCard} pre`)).toContainText(header);
+}
+
+test('desktop canvas and native list stay in sync with only local requests', async ({ page }) => {
+	const requests = new Set();
+	const errors = [];
+	page.on('request', (request) => requests.add(new URL(request.url()).origin));
+	page.on('pageerror', (error) => errors.push(error.message));
+	await page.emulateMedia({ reducedMotion: 'reduce' });
+	await page.goto('./');
+	await expect(page.locator(graph).locator('canvas')).toBeVisible();
+	await expect(page.locator(graph)).toHaveAttribute('data-motion', 'reduced');
+	await expectSelection(page, '01', 'Bench → Fold', 'N3 LV');
+	const canvas = page.locator(graph).locator('canvas');
+	const frame = () => canvas.evaluate((element) => element.toDataURL());
+	const stillFrame = await frame();
+	await expect.poll(frame).toBe(stillFrame);
+	await saveScreenshot(page, 'desktop.png');
+
+	// The desktop layout settles before display. Click the visible Spool disk,
+	// then the curved Fold-to-Gauge edge, without synthetic selection handlers.
+	const { x, y, width, height } = await page.locator(graph).boundingBox();
+	await page.mouse.move(x + width * 0.19, y + height * 0.57);
+	await expect(page.locator('.float-tooltip-kap')).toHaveText('Spool');
+	await page.mouse.down();
+	await page.mouse.up();
+	await expectSelection(page, '04', 'Spool → Bench', 'N3 XM');
+	await expect(page.locator('[data-agent="spool"]')).toHaveAttribute('aria-current', 'true');
+
+	await page.mouse.move(x + width * 0.687, y + height * 0.646);
+	await expect(page.locator('.float-tooltip-kap')).toHaveText('Fold → Gauge · N3 PC');
+	await page.mouse.down();
+	await page.mouse.up();
+	await expectSelection(page, '02', 'Fold → Gauge', 'N3 PC');
+	await expect(page.locator('[data-agent][aria-current]')).toHaveCount(0);
+
+	await page.locator('[data-event="03"]').focus();
+	await page.keyboard.press('Enter');
+	await expectSelection(page, '03', 'Gauge → Bench', 'N3 RV');
+	await expect(page.locator(selectedCard)).toBeFocused();
+	await page.locator('[data-agent="fold"]').click();
+	await expectSelection(page, '02', 'Fold → Gauge', 'N3 PC');
+	await expect(page.locator('[data-agent="fold"]')).toHaveAttribute('aria-current', 'true');
+
+	await page.emulateMedia({ reducedMotion: 'no-preference' });
+	await expect(page.locator(graph)).toHaveAttribute('data-motion', 'standard');
+	const movingFrame = await frame();
+	await expect.poll(frame).not.toBe(movingFrame);
+	expect(errors).toEqual([]);
+	expect([...requests]).toEqual([new URL(page.url()).origin]);
+});
+
+test.describe('small touch viewport', () => {
+	test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
+
+	test('fits the screen, links to the inspector and explains malformed wire', async ({ page }) => {
+		await page.goto('./');
+		await expect(page.locator(graph).locator('canvas')).toBeVisible();
+		await expectSelection(page, '01', 'Bench → Fold', 'N3 LV');
+		await saveScreenshot(page, 'mobile.png');
+
+		const { x, y, width, height } = await page.locator(graph).boundingBox();
+		await expect(async () => {
+			await page.touchscreen.tap(x + width * 0.16, y + height * 0.57);
+			await expect(page.locator('[data-event="04"]')).toHaveAttribute('aria-current', 'true', { timeout: 250 });
+		}).toPass({ timeout: 3000 });
+		await expectSelection(page, '04', 'Spool → Bench', 'N3 XM');
+		await page.getByRole('link', { name: 'Read selected handoff' }).tap();
+		await expect(page.locator(selectedCard)).toBeFocused();
+		await expect(page.locator(selectedCard).getByText('Permission ceiling')).toBeVisible();
+		await page.getByRole('link', { name: 'Format' }).tap();
+		await expect(page).toHaveURL(/#format$/);
+		await page.getByText('See a rejected workshop payload').tap();
+		await expect(page.getByText('Missing required field p.', { exact: false })).toBeVisible();
+		await page.getByRole('link', { name: 'Token cost' }).tap();
+		await expect(page).toHaveURL(/#cost$/);
+		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+		await page.setViewportSize({ width: 320, height: 760 });
+		expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+	});
+});
+
+test('trace and deep links work without JavaScript', async ({ browser }) => {
+	const context = await browser.newContext({ javaScriptEnabled: false, baseURL: process.env.N3_PREVIEW_URL ?? 'http://127.0.0.1:4173/' });
+	try {
+		const page = await context.newPage();
+		await page.goto('./');
+		await expect(page.locator('#graph-note')).toBeVisible();
+		await expect(page.locator('.handoff')).toHaveCount(4);
+		await page.locator('[data-event="04"]').click();
+		await expect(page).toHaveURL(/#event-04$/);
+		await expect(page.locator('#event-04 pre')).toContainText('N3 XM');
+	} finally {
+		await context.close();
+	}
+});
+
+test('optional graph asset can fail without breaking list selection', async ({ page }) => {
+	await page.route('**/assets/graph-*.js', (route) => route.abort());
+	await page.goto('./#event-03');
+	await expect(page.locator('#graph-note')).toContainText('The network map could not load.');
+	await expectSelection(page, '03', 'Gauge → Bench', 'N3 RV');
+	await page.locator('[data-event="04"]').click();
+	await expectSelection(page, '04', 'Spool → Bench', 'N3 XM');
+});

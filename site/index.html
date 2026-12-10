@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Neuralese N3 is a readable shorthand for agent handoffs. Follow a fictional trace and inspect each message field by field.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'">
+  <meta name="color-scheme" content="light">
+  <title>Neuralese N3 — The anatomy of a handoff</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/main.css">
+  <script type="module" src="./assets/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#trace-list">Skip to trace list</a>
+  <header class="masthead frame">
+    <a class="brand" href="#top"><img src="./mark.svg" width="35" height="35" alt=""> Neuralese<span> N3</span></a>
+    <nav aria-label="Page sections">
+      <a href="#trace">Trace</a><a href="#format">Format</a><a href="#cost">Token cost</a>
+    </nav>
+  </header>
+  <main id="top" class="frame">
+    <section class="intro" aria-labelledby="title">
+      <div class="kicker"><span></span> A TEXT PROTOCOL FOR AGENT HANDOFFS</div>
+      <h1 id="title">The anatomy of<br> a handoff<span>.</span></h1>
+      <p>See who passed work to whom, what they asked for, and where their authority stopped. N3 keeps handoffs compact and readable in plain text.</p>
+    </section>
+    <section class="lab" id="trace" aria-labelledby="trace-heading">
+      <div class="lab-top">
+        <div><span class="index">FIG. 01</span><h2 id="trace-heading">The Lantern Workshop</h2></div>
+        <span class="badge"><span></span> FICTIONAL TRACE</span>
+      </div>
+      <div class="lab-grid">
+        <div class="map-column">
+          <div class="map-frame">
+            <div class="map-top" aria-hidden="true"><span>NETWORK MAP / 01</span><span>04 AGENTS · 04 HANDOFFS</span></div>
+            <p id="graph-note">The network map is optional. Use the agents and handoffs below to explore the trace.</p>
+            <div class="canvas-host" id="graph" aria-hidden="true"></div>
+            <div class="map-bottom" aria-hidden="true"><span><i></i> Agent <b>⟶</b> Handoff</span><span id="map-hint">SELECT A NODE OR ARROW</span></div>
+          </div>
+          <a id="inspect-selection" href="#inspector-heading" hidden>Read selected handoff ↓</a>
+          <div class="trace-list" id="trace-list" tabindex="-1">
+            <!-- TRACE_LIST -->
+          </div>
+        </div>
+        <section class="inspector" aria-labelledby="inspector-heading">
+          <div class="inspector-head"><h3 id="inspector-heading">Handoff inspector</h3><span>WIRE ↔ MEANING</span></div>
+          <p id="selection-status" class="sr-only" aria-live="polite"></p>
+          <!-- HANDOFFS -->
+        </section>
+      </div>
+    </section>
+    <section class="field-notes" id="format" aria-labelledby="format-heading">
+      <div class="section-tag">01 / READING N3</div>
+      <div>
+        <h2 id="format-heading">Two layers.<br> Different jobs.</h2>
+        <div class="note-grid">
+          <article><h3>The event envelope</h3><p>The sender, receiver, and timestamp belong to the event envelope. They are not in the raw N3 text. The map joins each parsed payload to its envelope so the direction and timing are explicit.</p></article>
+          <article><h3>The wire payload</h3><p>The two letters after <code>N3</code> give the route and the stated evidence state. Required fields record action, target, outcome, constraints and the permission ceiling. Optional fields, when present, keep their exact values.</p></article>
+        </div>
+        <!-- REJECTION -->
+      </div>
+    </section>
+    <section class="field-notes" id="cost" aria-labelledby="cost-heading">
+      <div class="section-tag">02 / TOKEN ECONOMICS</div>
+      <div><h2 id="cost-heading">Less repetition.<br> Not a savings claim.</h2>
+        <p>A shared field order and short tags can replace repeated prose across handoffs. The model’s tokenizer, the number of times you reuse the format, the guide you include in context, and clarification or fallback retries all affect the total. Measure end to end on the model and workflow you use. This trace measures no token savings.</p>
+      </div>
+    </section>
+    <section class="field-notes" aria-labelledby="audit-heading">
+      <div class="section-tag">03 / AUDIT &amp; CONTROL</div>
+      <div><h2 id="audit-heading">Visible is not authorized.</h2>
+        <p>The graph is a view of the supplied trace, not a complete audit log. Retain the original Agent English and its version for authorized participants. Use N3 only after the receiver confirms support. For unsupported or mismatched input, pause and request or resend the original once.</p>
+        <p>A handoff can narrow permission, never grant it. Verify authority and evidence independently and keep existing approval, review, and logging controls. This demo loads only a made-up workshop, with no live logs, tracking, or service connections.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="frame footer"><span>NEURALESE N3 / WORKSHOP STUDY</span><a href="#top">BACK TO TOP ↑</a></footer>
+</body>
+</html>
