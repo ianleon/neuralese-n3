@@ -57,10 +57,12 @@ for (const viewport of [{ width: 1440, height: 900 }, { width: 390, height: 844 
 		expect(eventHit.hit).toBe(true);
 		await page.mouse.click(eventHit.x, eventHit.y);
 		await expect(event).toHaveAttribute('aria-current', 'true');
+		await expect(page.locator('#event-04')).toBeFocused();
+		// Focusing the inspector can scroll the row out from under the pointer.
+		await event.hover();
 		await expect(event).toHaveCSS('text-decoration-line', 'underline');
 		await page.mouse.move(0, 0);
 		await expect(event).toHaveCSS('text-decoration-line', 'none');
-		await expect(page.locator('#event-04')).toBeFocused();
 		await expectFace(page, '[data-event="04"]', 1);
 		await expectFace(page, '#event-04 .wire-label', 1);
 		await expectFace(page, '#event-04 pre', 7);
