@@ -1,0 +1,38 @@
+{
+  "pitch": 22,
+  "phase": 0,
+  "tolerance": 0.5,
+  "viewports": [
+    { "width": 1440, "height": 1120 },
+    { "width": 390, "height": 844 }
+  ],
+  "text": {
+    "Hero title": "#title",
+    "Hero introduction": ".intro-copy > p",
+    "Install heading": "#install-heading",
+    "Why N3 body": "[aria-labelledby='why-heading'] p",
+    "Lab heading": "#trace-heading",
+    "List heading": "#trace .trace-list h3",
+    "Inspector heading": "#inspector-heading",
+    "Format headings": "#format article h3"
+  },
+  "peers": {
+    "Navigation row": [
+      { "selector": ".masthead nav a[href='#install']", "line": 1 },
+      { "selector": ".masthead nav a[href='#trace']", "line": 1 },
+      { "selector": ".masthead nav a[href='#format']", "line": 1 }
+    ]
+  },
+  "boxes": {
+    "Masthead": { "selector": ".masthead", "checks": ["top", "height"] },
+    "Hero": { "selector": ".hero", "checks": ["top", "height"] },
+    "Lab header": { "selector": ".lab-top", "checks": ["top", "height"] },
+    "Inspector header": { "selector": ".inspector-head", "checks": ["top", "height"] }
+  },
+  "dividers": {
+    "Masthead divider": { "selector": ".masthead", "edge": "bottom", "paint": "border-or-inset" },
+    "Hero divider": { "selector": ".hero", "edge": "bottom", "paint": "border-or-inset" },
+    "Lab header divider": { "selector": ".lab-top", "edge": "bottom", "paint": "border-or-inset" },
+    "Inspector header divider": { "selector": ".inspector-head", "edge": "bottom", "paint": "border-or-inset" }
+  }
+}
